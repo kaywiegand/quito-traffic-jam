@@ -1,0 +1,31 @@
+# ROADMAP — quito-traffic-jam
+
+> Ausgangslage → Phasen → Ziel
+
+---
+
+## Ausgangslage
+
+StackFuel-Übungsaufgabe: Taxi-Wartezeiten (`wait_sec`) im Stillstand-Verkehr von Quito
+vorhersagen. Datenpipeline (Cleaning → Feature Engineering → Modell → Evaluation) wurde
+in mehreren Notebook-Durchläufen bearbeitet, dabei sind viele Duplikate/Testversionen
+entstanden. Kein Fundament (MD-Files) existierte bis zu dieser Session. Kein eigenes
+Git-Repo existierte bis zu dieser Session.
+
+---
+
+## Phasen
+
+- [x] Phase 0 — Fundament nachrüsten (CLAUDE.md · PROCESS_LOG.md · ROADMAP.md · BACKLOG.md · eigenes Git-Repo)
+- [ ] Phase 1 — Audit (`/project-review`)
+- [ ] Phase 2 — Cleanup: Notebook-Duplikate konsolidieren, Root-Junk entfernen, `exports/` aufräumen
+- [ ] Phase 3 — README + Notebook-Struktur auf Portfolio-Standard heben
+- [ ] Phase 4 — Portfolio-Case (`/project-case`)
+
+---
+
+## Ziel
+
+Portfolio-reifes DS-Projekt: nachvollziehbare Notebook-Pipeline (Exploration → Cleaning →
+Feature Engineering → Modell → Evaluation), saubere Fundament-Docs, externe Lesbarkeit
+(README + Case-Artefakte).

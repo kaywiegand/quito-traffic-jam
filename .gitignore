@@ -1,0 +1,45 @@
+# .gitignore – Python / Data Science
+
+# ── Daten ──────────────────────────────────────────────────────────────────
+data/raw/
+data/interim/
+data/processed/
+data/*.csv
+data/*.parquet
+*.feather
+*.h5
+*.hdf5
+
+# ── Modelle & Artefakte ────────────────────────────────────────────────────
+models/
+exports/
+*.pkl
+*.joblib
+
+# ── Python ─────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+*.so
+
+# ── Virtuelle Umgebung ─────────────────────────────────────────────────────
+.venv/
+.env
+*.env
+
+# ── Jupyter ────────────────────────────────────────────────────────────────
+.ipynb_checkpoints/
+
+# ── IDE & OS ───────────────────────────────────────────────────────────────
+.vscode/settings.json
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
