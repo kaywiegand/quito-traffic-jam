@@ -16,3 +16,34 @@ Metriken, Findings, Outputs gehören in Notebooks/Code — nicht hier.
   Package-Name-Typo) — noch nicht umgesetzt.
 - `src/wgnd/`-Fork-Kollision bewusst nicht angefasst — gebündelt in Workspace-BACKLOG #24.
 - Nächster Schritt: `/project-review` laufen lassen (Audit, read-only).
+
+## 2026-07-11 — Audit-Session
+
+- `/project-review` (manuell, read-only) durchgeführt. Verdict: **NEIN** für `/project-case`.
+  Hauptbefund: `03_modelling.ipynb`/`04_evaluating.ipynb` waren leer, die eigentliche
+  Modellierungs-/Auswertungsarbeit steckte in `Test Analyse.ipynb`.
+- `docs/PROJECTS.md`-Status bewusst nicht verändert (Verdict bestätigt bestehendes
+  "cleanup nötig").
+- Nächster Schritt: Cleanup laut BACKLOG.md #1–4, danach Re-Review.
+
+## 2026-07-11 — Cleanup-Session
+
+- Root-Junk (`Untitled-1.ipynb`, `block_0.txt`–`block_3.txt`) gelöscht.
+- `notebooks/outdated/` (11 Duplikate) sowie `02_processing-INT-Copy1.ipynb`,
+  `02_processing-LOG-Copy1.ipynb`, `02_processing_lab.ipynb` (Scratch-Varianten, bei
+  Inspektion zusätzlich entdeckt) gelöscht.
+- `Test Analyse.ipynb` inhaltlich aufgeteilt und migriert: Trainingslauf-Zelle →
+  `03_modelling.ipynb`, Meta-Analyse-Zellen (Top-10/Feature-Gruppen/Stabilität/Korrelation)
+  → `04_evaluating.ipynb`, jeweils mit Zweck/Input/Output-Header. Danach `Test Analyse.ipynb`
+  sowie `Test Run.ipynb` und `DSC_Verkehrsaufkommen-Quito.ipynb` (leeres StackFuel-Scaffold)
+  gelöscht.
+- `notebooks/exports/` (Zwischenstände aus 396-Läufe-Tracking, nie versioniert) komplett
+  gelöscht — finales Modell lag bereits unter `models/`, Auswertungs-Outputs sind in
+  `04_evaluating.ipynb` eingebacken erhalten.
+- `pyproject.toml`: Package-Name-Typo (`Qito` → `Quito`) sowie ein verirrtes Sonderzeichen
+  am Dateiende gefixt.
+- Neuer Fund bei Inspektion: `notebooks/Initial-Models-Featrues-All.csv` liegt direkt in
+  `notebooks/` statt `data/` — nicht angefasst (BACKLOG #9), nicht im Freigabe-Scope dieser
+  Session.
+- Nächster Schritt: Re-Review (`/project-review`), danach Entscheidung über Phase 3
+  (README + Notebook-Struktur).

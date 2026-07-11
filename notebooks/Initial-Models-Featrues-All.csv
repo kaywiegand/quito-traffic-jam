@@ -1,0 +1,289 @@
+Model,MAE,RMSE,R2,Features Name,Features Count,Features,Description
+RF_Heavy_500_Std,145.26,226.55,0.3706,all,22,"pickup_longitude, pickup_latitude, dropoff_longitude, dropoff_latitude, trip_estimated, distance_m, hour, day_of_week, month, is_midday_peak, is_morning_low, is_weekend, is_rainy_season, is_summer_holiday, dist_to_center, is_airport_trip, haversine_dist_km, distance_km, estimated_speed_kmh, planned_efficiency, weighted_peak_dist, center_impact_score",RF_Heavy_500 mit Std
+RF_Heavy_500_Std,147.36,229.11,0.3563,141_Champion_Full,14,"distance_m, trip_estimated, dist_to_center, is_midday_peak, is_morning_low, is_weekend, is_rainy_season, is_airport_trip, estimated_speed_kmh, haversine_dist_km, pickup_latitude, pickup_longitude, dropoff_latitude, dropoff_longitude",RF_Heavy_500 mit Std
+Gradient_Boosting_Std,147.71,230.11,0.3506,all,22,"pickup_longitude, pickup_latitude, dropoff_longitude, dropoff_latitude, trip_estimated, distance_m, hour, day_of_week, month, is_midday_peak, is_morning_low, is_weekend, is_rainy_season, is_summer_holiday, dist_to_center, is_airport_trip, haversine_dist_km, distance_km, estimated_speed_kmh, planned_efficiency, weighted_peak_dist, center_impact_score",Gradient_Boosting mit Std
+GBM_Standard_Std,147.9,229.44,0.3544,all,22,"pickup_longitude, pickup_latitude, dropoff_longitude, dropoff_latitude, trip_estimated, distance_m, hour, day_of_week, month, is_midday_peak, is_morning_low, is_weekend, is_rainy_season, is_summer_holiday, dist_to_center, is_airport_trip, haversine_dist_km, distance_km, estimated_speed_kmh, planned_efficiency, weighted_peak_dist, center_impact_score",GBM_Standard mit Std
+GBM_Standard_PCA,148.15,230.79,0.3468,all,22,"pickup_longitude, pickup_latitude, dropoff_longitude, dropoff_latitude, trip_estimated, distance_m, hour, day_of_week, month, is_midday_peak, is_morning_low, is_weekend, is_rainy_season, is_summer_holiday, dist_to_center, is_airport_trip, haversine_dist_km, distance_km, estimated_speed_kmh, planned_efficiency, weighted_peak_dist, center_impact_score",GBM_Standard mit PCA
+Random_Forest_Std,149.75,231.77,0.3412,all,22,"pickup_longitude, pickup_latitude, dropoff_longitude, dropoff_latitude, trip_estimated, distance_m, hour, day_of_week, month, is_midday_peak, is_morning_low, is_weekend, is_rainy_season, is_summer_holiday, dist_to_center, is_airport_trip, haversine_dist_km, distance_km, estimated_speed_kmh, planned_efficiency, weighted_peak_dist, center_impact_score",Random_Forest mit Std
+RF_Heavy_500_PCA,150.07,229.67,0.3531,all,22,"pickup_longitude, pickup_latitude, dropoff_longitude, dropoff_latitude, trip_estimated, distance_m, hour, day_of_week, month, is_midday_peak, is_morning_low, is_weekend, is_rainy_season, is_summer_holiday, dist_to_center, is_airport_trip, haversine_dist_km, distance_km, estimated_speed_kmh, planned_efficiency, weighted_peak_dist, center_impact_score",RF_Heavy_500 mit PCA
+Gradient_Boosting_PCA,150.12,231.78,0.3412,all,22,"pickup_longitude, pickup_latitude, dropoff_longitude, dropoff_latitude, trip_estimated, distance_m, hour, day_of_week, month, is_midday_peak, is_morning_low, is_weekend, is_rainy_season, is_summer_holiday, dist_to_center, is_airport_trip, haversine_dist_km, distance_km, estimated_speed_kmh, planned_efficiency, weighted_peak_dist, center_impact_score",Gradient_Boosting mit PCA
+Gradient_Boosting_Std,150.37,233.73,0.33,141_Champion_Full,14,"distance_m, trip_estimated, dist_to_center, is_midday_peak, is_morning_low, is_weekend, is_rainy_season, is_airport_trip, estimated_speed_kmh, haversine_dist_km, pickup_latitude, pickup_longitude, dropoff_latitude, dropoff_longitude",Gradient_Boosting mit Std
+Random_Forest_Std,150.63,233.49,0.3314,141_Champion_Full,14,"distance_m, trip_estimated, dist_to_center, is_midday_peak, is_morning_low, is_weekend, is_rainy_season, is_airport_trip, estimated_speed_kmh, haversine_dist_km, pickup_latitude, pickup_longitude, dropoff_latitude, dropoff_longitude",Random_Forest mit Std
+GBM_Standard_Std,151.03,234.57,0.3252,141_Champion_Full,14,"distance_m, trip_estimated, dist_to_center, is_midday_peak, is_morning_low, is_weekend, is_rainy_season, is_airport_trip, estimated_speed_kmh, haversine_dist_km, pickup_latitude, pickup_longitude, dropoff_latitude, dropoff_longitude",GBM_Standard mit Std
+RF_Heavy_500_PCA,151.93,233.61,0.3307,141_Champion_Full,14,"distance_m, trip_estimated, dist_to_center, is_midday_peak, is_morning_low, is_weekend, is_rainy_season, is_airport_trip, estimated_speed_kmh, haversine_dist_km, pickup_latitude, pickup_longitude, dropoff_latitude, dropoff_longitude",RF_Heavy_500 mit PCA
+Gradient_Boosting_PCA,152.15,233.9,0.3291,141_Champion_Full,14,"distance_m, trip_estimated, dist_to_center, is_midday_peak, is_morning_low, is_weekend, is_rainy_season, is_airport_trip, estimated_speed_kmh, haversine_dist_km, pickup_latitude, pickup_longitude, dropoff_latitude, dropoff_longitude",Gradient_Boosting mit PCA
+GBM_Standard_PCA,153.03,237.01,0.3111,141_Champion_Full,14,"distance_m, trip_estimated, dist_to_center, is_midday_peak, is_morning_low, is_weekend, is_rainy_season, is_airport_trip, estimated_speed_kmh, haversine_dist_km, pickup_latitude, pickup_longitude, dropoff_latitude, dropoff_longitude",GBM_Standard mit PCA
+Random_Forest_PCA,154.16,233.47,0.3315,all,22,"pickup_longitude, pickup_latitude, dropoff_longitude, dropoff_latitude, trip_estimated, distance_m, hour, day_of_week, month, is_midday_peak, is_morning_low, is_weekend, is_rainy_season, is_summer_holiday, dist_to_center, is_airport_trip, haversine_dist_km, distance_km, estimated_speed_kmh, planned_efficiency, weighted_peak_dist, center_impact_score",Random_Forest mit PCA
+Random_Forest_PCA,154.16,236.05,0.3167,141_Champion_Full,14,"distance_m, trip_estimated, dist_to_center, is_midday_peak, is_morning_low, is_weekend, is_rainy_season, is_airport_trip, estimated_speed_kmh, haversine_dist_km, pickup_latitude, pickup_longitude, dropoff_latitude, dropoff_longitude",Random_Forest mit PCA
+RF_Heavy_500_Std,159.45,241.18,0.2866,geo,4,"pickup_longitude, pickup_latitude, dropoff_longitude, dropoff_latitude",RF_Heavy_500 mit Std
+SVR_Vector_Std,161.02,261.04,0.1643,Recovery_Test,5,"distance_m, trip_estimated, dist_to_center, is_midday_peak, estimated_speed_kmh",SVR_Vector mit Std
+SVR_Vector_PCA,161.02,261.04,0.1643,Recovery_Test,5,"distance_m, trip_estimated, dist_to_center, is_midday_peak, estimated_speed_kmh",SVR_Vector mit PCA
+SVR_Vector_Std,161.02,261.04,0.1643,165_Minimal,4,"distance_m, trip_estimated, dist_to_center, is_midday_peak",SVR_Vector mit Std
+SVR_Vector_PCA,161.02,261.04,0.1643,165_Minimal,4,"distance_m, trip_estimated, dist_to_center, is_midday_peak",SVR_Vector mit PCA
+SVR_Vector_PCA,161.78,262.32,0.1561,141_Champion_Full,14,"distance_m, trip_estimated, dist_to_center, is_midday_peak, is_morning_low, is_weekend, is_rainy_season, is_airport_trip, estimated_speed_kmh, haversine_dist_km, pickup_latitude, pickup_longitude, dropoff_latitude, dropoff_longitude",SVR_Vector mit PCA
+Gradient_Boosting_Std,162.06,247.09,0.2513,Recovery_Test,5,"distance_m, trip_estimated, dist_to_center, is_midday_peak, estimated_speed_kmh",Gradient_Boosting mit Std
+Gradient_Boosting_Std,162.06,247.09,0.2513,165_Minimal,4,"distance_m, trip_estimated, dist_to_center, is_midday_peak",Gradient_Boosting mit Std
+Gradient_Boosting_PCA,162.13,245.96,0.2581,165_Minimal,4,"distance_m, trip_estimated, dist_to_center, is_midday_peak",Gradient_Boosting mit PCA
+Gradient_Boosting_PCA,162.13,245.96,0.2581,Recovery_Test,5,"distance_m, trip_estimated, dist_to_center, is_midday_peak, estimated_speed_kmh",Gradient_Boosting mit PCA
+SVR_Vector_Std,162.69,263.52,0.1484,141_Champion_Full,14,"distance_m, trip_estimated, dist_to_center, is_midday_peak, is_morning_low, is_weekend, is_rainy_season, is_airport_trip, estimated_speed_kmh, haversine_dist_km, pickup_latitude, pickup_longitude, dropoff_latitude, dropoff_longitude",SVR_Vector mit Std
+GBM_Standard_Std,163.23,248.34,0.2437,Recovery_Test,5,"distance_m, trip_estimated, dist_to_center, is_midday_peak, estimated_speed_kmh",GBM_Standard mit Std
+GBM_Standard_Std,163.23,248.34,0.2437,165_Minimal,4,"distance_m, trip_estimated, dist_to_center, is_midday_peak",GBM_Standard mit Std
+SVR_Vector_PCA,163.28,264.4,0.1427,all,22,"pickup_longitude, pickup_latitude, dropoff_longitude, dropoff_latitude, trip_estimated, distance_m, hour, day_of_week, month, is_midday_peak, is_morning_low, is_weekend, is_rainy_season, is_summer_holiday, dist_to_center, is_airport_trip, haversine_dist_km, distance_km, estimated_speed_kmh, planned_efficiency, weighted_peak_dist, center_impact_score",SVR_Vector mit PCA
+Random_Forest_Std,163.38,247.68,0.2477,Recovery_Test,5,"distance_m, trip_estimated, dist_to_center, is_midday_peak, estimated_speed_kmh",Random_Forest mit Std
+Random_Forest_Std,163.38,247.68,0.2477,165_Minimal,4,"distance_m, trip_estimated, dist_to_center, is_midday_peak",Random_Forest mit Std
+SVR_Vector_Std,163.99,265.2,0.1375,all,22,"pickup_longitude, pickup_latitude, dropoff_longitude, dropoff_latitude, trip_estimated, distance_m, hour, day_of_week, month, is_midday_peak, is_morning_low, is_weekend, is_rainy_season, is_summer_holiday, dist_to_center, is_airport_trip, haversine_dist_km, distance_km, estimated_speed_kmh, planned_efficiency, weighted_peak_dist, center_impact_score",SVR_Vector mit Std
+Decision_Tree_Std,164.46,261.45,0.1617,all,22,"pickup_longitude, pickup_latitude, dropoff_longitude, dropoff_latitude, trip_estimated, distance_m, hour, day_of_week, month, is_midday_peak, is_morning_low, is_weekend, is_rainy_season, is_summer_holiday, dist_to_center, is_airport_trip, haversine_dist_km, distance_km, estimated_speed_kmh, planned_efficiency, weighted_peak_dist, center_impact_score",Decision_Tree mit Std
+GBM_Standard_PCA,164.65,250.07,0.2331,Recovery_Test,5,"distance_m, trip_estimated, dist_to_center, is_midday_peak, estimated_speed_kmh",GBM_Standard mit PCA
+GBM_Standard_PCA,164.65,250.07,0.2331,165_Minimal,4,"distance_m, trip_estimated, dist_to_center, is_midday_peak",GBM_Standard mit PCA
+Random_Forest_Std,164.67,244.98,0.264,geo,4,"pickup_longitude, pickup_latitude, dropoff_longitude, dropoff_latitude",Random_Forest mit Std
+SVR_Vector_PCA,164.88,264.92,0.1393,distance,5,"dist_to_center, is_airport_trip, haversine_dist_km, distance_km, weighted_peak_dist",SVR_Vector mit PCA
+SVR_Vector_Std,164.88,264.92,0.1393,distance,5,"dist_to_center, is_airport_trip, haversine_dist_km, distance_km, weighted_peak_dist",SVR_Vector mit Std
+Random_Forest_PCA,165.36,250.03,0.2333,Recovery_Test,5,"distance_m, trip_estimated, dist_to_center, is_midday_peak, estimated_speed_kmh",Random_Forest mit PCA
+Random_Forest_PCA,165.36,250.03,0.2333,165_Minimal,4,"distance_m, trip_estimated, dist_to_center, is_midday_peak",Random_Forest mit PCA
+GBM_Standard_Std,165.86,247.6,0.2482,geo,4,"pickup_longitude, pickup_latitude, dropoff_longitude, dropoff_latitude",GBM_Standard mit Std
+Decision_Tree_Std,166.38,266.02,0.1321,141_Champion_Full,14,"distance_m, trip_estimated, dist_to_center, is_midday_peak, is_morning_low, is_weekend, is_rainy_season, is_airport_trip, estimated_speed_kmh, haversine_dist_km, pickup_latitude, pickup_longitude, dropoff_latitude, dropoff_longitude",Decision_Tree mit Std
+Gradient_Boosting_Std,166.82,248.19,0.2446,geo,4,"pickup_longitude, pickup_latitude, dropoff_longitude, dropoff_latitude",Gradient_Boosting mit Std
+Ridge_Reg_PCA,167.11,247.83,0.2468,all,22,"pickup_longitude, pickup_latitude, dropoff_longitude, dropoff_latitude, trip_estimated, distance_m, hour, day_of_week, month, is_midday_peak, is_morning_low, is_weekend, is_rainy_season, is_summer_holiday, dist_to_center, is_airport_trip, haversine_dist_km, distance_km, estimated_speed_kmh, planned_efficiency, weighted_peak_dist, center_impact_score",Ridge_Reg mit PCA
+Linear_Base_PCA,167.11,247.83,0.2468,all,22,"pickup_longitude, pickup_latitude, dropoff_longitude, dropoff_latitude, trip_estimated, distance_m, hour, day_of_week, month, is_midday_peak, is_morning_low, is_weekend, is_rainy_season, is_summer_holiday, dist_to_center, is_airport_trip, haversine_dist_km, distance_km, estimated_speed_kmh, planned_efficiency, weighted_peak_dist, center_impact_score",Linear_Base mit PCA
+Lasso_Reg_PCA,167.14,247.85,0.2467,all,22,"pickup_longitude, pickup_latitude, dropoff_longitude, dropoff_latitude, trip_estimated, distance_m, hour, day_of_week, month, is_midday_peak, is_morning_low, is_weekend, is_rainy_season, is_summer_holiday, dist_to_center, is_airport_trip, haversine_dist_km, distance_km, estimated_speed_kmh, planned_efficiency, weighted_peak_dist, center_impact_score",Lasso_Reg mit PCA
+Linear_Base_Std,167.16,248.54,0.2425,all,22,"pickup_longitude, pickup_latitude, dropoff_longitude, dropoff_latitude, trip_estimated, distance_m, hour, day_of_week, month, is_midday_peak, is_morning_low, is_weekend, is_rainy_season, is_summer_holiday, dist_to_center, is_airport_trip, haversine_dist_km, distance_km, estimated_speed_kmh, planned_efficiency, weighted_peak_dist, center_impact_score",Linear_Base mit Std
+Ridge_Reg_Std,167.16,248.54,0.2425,all,22,"pickup_longitude, pickup_latitude, dropoff_longitude, dropoff_latitude, trip_estimated, distance_m, hour, day_of_week, month, is_midday_peak, is_morning_low, is_weekend, is_rainy_season, is_summer_holiday, dist_to_center, is_airport_trip, haversine_dist_km, distance_km, estimated_speed_kmh, planned_efficiency, weighted_peak_dist, center_impact_score",Ridge_Reg mit Std
+Lasso_Reg_Std,167.17,248.54,0.2424,all,22,"pickup_longitude, pickup_latitude, dropoff_longitude, dropoff_latitude, trip_estimated, distance_m, hour, day_of_week, month, is_midday_peak, is_morning_low, is_weekend, is_rainy_season, is_summer_holiday, dist_to_center, is_airport_trip, haversine_dist_km, distance_km, estimated_speed_kmh, planned_efficiency, weighted_peak_dist, center_impact_score",Lasso_Reg mit Std
+RF_Heavy_500_PCA,167.98,253.77,0.2102,Recovery_Test,5,"distance_m, trip_estimated, dist_to_center, is_midday_peak, estimated_speed_kmh",RF_Heavy_500 mit PCA
+RF_Heavy_500_PCA,167.98,253.77,0.2102,165_Minimal,4,"distance_m, trip_estimated, dist_to_center, is_midday_peak",RF_Heavy_500 mit PCA
+RF_Heavy_500_Std,168.32,253.33,0.2129,165_Minimal,4,"distance_m, trip_estimated, dist_to_center, is_midday_peak",RF_Heavy_500 mit Std
+RF_Heavy_500_Std,168.32,253.33,0.2129,Recovery_Test,5,"distance_m, trip_estimated, dist_to_center, is_midday_peak, estimated_speed_kmh",RF_Heavy_500 mit Std
+Linear_Base_Std,168.38,247.33,0.2498,141_Champion_Full,14,"distance_m, trip_estimated, dist_to_center, is_midday_peak, is_morning_low, is_weekend, is_rainy_season, is_airport_trip, estimated_speed_kmh, haversine_dist_km, pickup_latitude, pickup_longitude, dropoff_latitude, dropoff_longitude",Linear_Base mit Std
+Ridge_Reg_Std,168.39,247.33,0.2498,141_Champion_Full,14,"distance_m, trip_estimated, dist_to_center, is_midday_peak, is_morning_low, is_weekend, is_rainy_season, is_airport_trip, estimated_speed_kmh, haversine_dist_km, pickup_latitude, pickup_longitude, dropoff_latitude, dropoff_longitude",Ridge_Reg mit Std
+Lasso_Reg_Std,168.41,247.35,0.2497,141_Champion_Full,14,"distance_m, trip_estimated, dist_to_center, is_midday_peak, is_morning_low, is_weekend, is_rainy_season, is_airport_trip, estimated_speed_kmh, haversine_dist_km, pickup_latitude, pickup_longitude, dropoff_latitude, dropoff_longitude",Lasso_Reg mit Std
+Linear_Base_PCA,169.42,248.46,0.2429,141_Champion_Full,14,"distance_m, trip_estimated, dist_to_center, is_midday_peak, is_morning_low, is_weekend, is_rainy_season, is_airport_trip, estimated_speed_kmh, haversine_dist_km, pickup_latitude, pickup_longitude, dropoff_latitude, dropoff_longitude",Linear_Base mit PCA
+Ridge_Reg_PCA,169.42,248.46,0.2429,141_Champion_Full,14,"distance_m, trip_estimated, dist_to_center, is_midday_peak, is_morning_low, is_weekend, is_rainy_season, is_airport_trip, estimated_speed_kmh, haversine_dist_km, pickup_latitude, pickup_longitude, dropoff_latitude, dropoff_longitude",Ridge_Reg mit PCA
+Lasso_Reg_PCA,169.47,248.5,0.2427,141_Champion_Full,14,"distance_m, trip_estimated, dist_to_center, is_midday_peak, is_morning_low, is_weekend, is_rainy_season, is_airport_trip, estimated_speed_kmh, haversine_dist_km, pickup_latitude, pickup_longitude, dropoff_latitude, dropoff_longitude",Lasso_Reg mit PCA
+Gradient_Boosting_Std,169.74,254.22,0.2074,distance,5,"dist_to_center, is_airport_trip, haversine_dist_km, distance_km, weighted_peak_dist",Gradient_Boosting mit Std
+Gradient_Boosting_PCA,170.22,253.69,0.2107,distance,5,"dist_to_center, is_airport_trip, haversine_dist_km, distance_km, weighted_peak_dist",Gradient_Boosting mit PCA
+Random_Forest_PCA,171.07,256.0,0.1963,distance,5,"dist_to_center, is_airport_trip, haversine_dist_km, distance_km, weighted_peak_dist",Random_Forest mit PCA
+GBM_Standard_Std,171.1,256.84,0.191,distance,5,"dist_to_center, is_airport_trip, haversine_dist_km, distance_km, weighted_peak_dist",GBM_Standard mit Std
+GBM_Standard_PCA,171.24,256.07,0.1959,distance,5,"dist_to_center, is_airport_trip, haversine_dist_km, distance_km, weighted_peak_dist",GBM_Standard mit PCA
+RF_Heavy_500_PCA,171.28,252.88,0.2158,geo,4,"pickup_longitude, pickup_latitude, dropoff_longitude, dropoff_latitude",RF_Heavy_500 mit PCA
+Decision_Tree_Std,171.71,267.47,0.1227,Recovery_Test,5,"distance_m, trip_estimated, dist_to_center, is_midday_peak, estimated_speed_kmh",Decision_Tree mit Std
+Decision_Tree_Std,171.71,267.47,0.1227,165_Minimal,4,"distance_m, trip_estimated, dist_to_center, is_midday_peak",Decision_Tree mit Std
+Random_Forest_Std,171.9,256.73,0.1917,distance,5,"dist_to_center, is_airport_trip, haversine_dist_km, distance_km, weighted_peak_dist",Random_Forest mit Std
+Random_Forest_PCA,172.2,252.73,0.2167,geo,4,"pickup_longitude, pickup_latitude, dropoff_longitude, dropoff_latitude",Random_Forest mit PCA
+Decision_Tree_PCA,172.38,267.98,0.1193,141_Champion_Full,14,"distance_m, trip_estimated, dist_to_center, is_midday_peak, is_morning_low, is_weekend, is_rainy_season, is_airport_trip, estimated_speed_kmh, haversine_dist_km, pickup_latitude, pickup_longitude, dropoff_latitude, dropoff_longitude",Decision_Tree mit PCA
+Linear_Base_Std,172.4,251.78,0.2226,165_Minimal,4,"distance_m, trip_estimated, dist_to_center, is_midday_peak",Linear_Base mit Std
+Linear_Base_Std,172.4,251.78,0.2226,Recovery_Test,5,"distance_m, trip_estimated, dist_to_center, is_midday_peak, estimated_speed_kmh",Linear_Base mit Std
+Linear_Base_PCA,172.4,251.78,0.2226,165_Minimal,4,"distance_m, trip_estimated, dist_to_center, is_midday_peak",Linear_Base mit PCA
+Linear_Base_PCA,172.4,251.78,0.2226,Recovery_Test,5,"distance_m, trip_estimated, dist_to_center, is_midday_peak, estimated_speed_kmh",Linear_Base mit PCA
+Ridge_Reg_Std,172.41,251.78,0.2226,Recovery_Test,5,"distance_m, trip_estimated, dist_to_center, is_midday_peak, estimated_speed_kmh",Ridge_Reg mit Std
+Ridge_Reg_Std,172.41,251.78,0.2226,165_Minimal,4,"distance_m, trip_estimated, dist_to_center, is_midday_peak",Ridge_Reg mit Std
+Ridge_Reg_PCA,172.41,251.78,0.2226,Recovery_Test,5,"distance_m, trip_estimated, dist_to_center, is_midday_peak, estimated_speed_kmh",Ridge_Reg mit PCA
+Ridge_Reg_PCA,172.41,251.78,0.2226,165_Minimal,4,"distance_m, trip_estimated, dist_to_center, is_midday_peak",Ridge_Reg mit PCA
+Lasso_Reg_Std,172.43,251.79,0.2225,Recovery_Test,5,"distance_m, trip_estimated, dist_to_center, is_midday_peak, estimated_speed_kmh",Lasso_Reg mit Std
+Lasso_Reg_Std,172.43,251.79,0.2225,165_Minimal,4,"distance_m, trip_estimated, dist_to_center, is_midday_peak",Lasso_Reg mit Std
+Lasso_Reg_PCA,172.43,251.79,0.2225,165_Minimal,4,"distance_m, trip_estimated, dist_to_center, is_midday_peak",Lasso_Reg mit PCA
+Lasso_Reg_PCA,172.43,251.79,0.2225,Recovery_Test,5,"distance_m, trip_estimated, dist_to_center, is_midday_peak, estimated_speed_kmh",Lasso_Reg mit PCA
+RF_Heavy_500_Std,173.23,260.01,0.171,distance,5,"dist_to_center, is_airport_trip, haversine_dist_km, distance_km, weighted_peak_dist",RF_Heavy_500 mit Std
+RF_Heavy_500_PCA,173.43,260.22,0.1696,distance,5,"dist_to_center, is_airport_trip, haversine_dist_km, distance_km, weighted_peak_dist",RF_Heavy_500 mit PCA
+GBM_Standard_PCA,173.49,256.34,0.1942,geo,4,"pickup_longitude, pickup_latitude, dropoff_longitude, dropoff_latitude",GBM_Standard mit PCA
+Gradient_Boosting_PCA,173.54,254.97,0.2027,geo,4,"pickup_longitude, pickup_latitude, dropoff_longitude, dropoff_latitude",Gradient_Boosting mit PCA
+Decision_Tree_PCA,174.41,273.48,0.0828,165_Minimal,4,"distance_m, trip_estimated, dist_to_center, is_midday_peak",Decision_Tree mit PCA
+Decision_Tree_PCA,174.41,273.48,0.0828,Recovery_Test,5,"distance_m, trip_estimated, dist_to_center, is_midday_peak, estimated_speed_kmh",Decision_Tree mit PCA
+Decision_Tree_PCA,176.47,280.8,0.033,all,22,"pickup_longitude, pickup_latitude, dropoff_longitude, dropoff_latitude, trip_estimated, distance_m, hour, day_of_week, month, is_midday_peak, is_morning_low, is_weekend, is_rainy_season, is_summer_holiday, dist_to_center, is_airport_trip, haversine_dist_km, distance_km, estimated_speed_kmh, planned_efficiency, weighted_peak_dist, center_impact_score",Decision_Tree mit PCA
+Gradient_Boosting_Std,177.13,261.27,0.1628,mixed_engineered,4,"estimated_speed_kmh, planned_efficiency, weighted_peak_dist, center_impact_score",Gradient_Boosting mit Std
+Decision_Tree_Std,177.35,268.38,0.1167,distance,5,"dist_to_center, is_airport_trip, haversine_dist_km, distance_km, weighted_peak_dist",Decision_Tree mit Std
+Decision_Tree_PCA,177.46,271.52,0.0959,distance,5,"dist_to_center, is_airport_trip, haversine_dist_km, distance_km, weighted_peak_dist",Decision_Tree mit PCA
+Gradient_Boosting_PCA,177.5,260.85,0.1656,mixed_engineered,4,"estimated_speed_kmh, planned_efficiency, weighted_peak_dist, center_impact_score",Gradient_Boosting mit PCA
+Gradient_Boosting_PCA,177.54,261.35,0.1624,smart_interactions,5,"distance_m, planned_efficiency, weighted_peak_dist, center_impact_score, is_airport_trip",Gradient_Boosting mit PCA
+Gradient_Boosting_Std,177.56,261.71,0.1601,smart_interactions,5,"distance_m, planned_efficiency, weighted_peak_dist, center_impact_score, is_airport_trip",Gradient_Boosting mit Std
+GBM_Standard_PCA,177.69,261.64,0.1605,mixed_engineered,4,"estimated_speed_kmh, planned_efficiency, weighted_peak_dist, center_impact_score",GBM_Standard mit PCA
+Random_Forest_PCA,178.0,262.75,0.1534,smart_interactions,5,"distance_m, planned_efficiency, weighted_peak_dist, center_impact_score, is_airport_trip",Random_Forest mit PCA
+GBM_Standard_PCA,178.19,262.9,0.1524,smart_interactions,5,"distance_m, planned_efficiency, weighted_peak_dist, center_impact_score, is_airport_trip",GBM_Standard mit PCA
+GBM_Standard_Std,178.39,263.11,0.1511,smart_interactions,5,"distance_m, planned_efficiency, weighted_peak_dist, center_impact_score, is_airport_trip",GBM_Standard mit Std
+Random_Forest_Std,178.39,263.56,0.1481,mixed_engineered,4,"estimated_speed_kmh, planned_efficiency, weighted_peak_dist, center_impact_score",Random_Forest mit Std
+Random_Forest_Std,178.44,263.62,0.1477,smart_interactions,5,"distance_m, planned_efficiency, weighted_peak_dist, center_impact_score, is_airport_trip",Random_Forest mit Std
+GBM_Standard_Std,178.55,263.51,0.1485,mixed_engineered,4,"estimated_speed_kmh, planned_efficiency, weighted_peak_dist, center_impact_score",GBM_Standard mit Std
+SVR_Vector_Std,178.6,280.99,0.0317,mixed_engineered,4,"estimated_speed_kmh, planned_efficiency, weighted_peak_dist, center_impact_score",SVR_Vector mit Std
+SVR_Vector_PCA,178.6,280.99,0.0317,mixed_engineered,4,"estimated_speed_kmh, planned_efficiency, weighted_peak_dist, center_impact_score",SVR_Vector mit PCA
+Random_Forest_PCA,178.85,262.44,0.1554,mixed_engineered,4,"estimated_speed_kmh, planned_efficiency, weighted_peak_dist, center_impact_score",Random_Forest mit PCA
+Ridge_Reg_PCA,179.48,261.35,0.1624,distance,5,"dist_to_center, is_airport_trip, haversine_dist_km, distance_km, weighted_peak_dist",Ridge_Reg mit PCA
+Linear_Base_PCA,179.48,261.35,0.1624,distance,5,"dist_to_center, is_airport_trip, haversine_dist_km, distance_km, weighted_peak_dist",Linear_Base mit PCA
+Linear_Base_Std,179.48,261.35,0.1624,distance,5,"dist_to_center, is_airport_trip, haversine_dist_km, distance_km, weighted_peak_dist",Linear_Base mit Std
+Ridge_Reg_Std,179.48,261.35,0.1624,distance,5,"dist_to_center, is_airport_trip, haversine_dist_km, distance_km, weighted_peak_dist",Ridge_Reg mit Std
+Lasso_Reg_Std,179.5,261.35,0.1623,distance,5,"dist_to_center, is_airport_trip, haversine_dist_km, distance_km, weighted_peak_dist",Lasso_Reg mit Std
+Lasso_Reg_PCA,179.5,261.35,0.1623,distance,5,"dist_to_center, is_airport_trip, haversine_dist_km, distance_km, weighted_peak_dist",Lasso_Reg mit PCA
+SVR_Vector_Std,179.55,280.88,0.0325,geo,4,"pickup_longitude, pickup_latitude, dropoff_longitude, dropoff_latitude",SVR_Vector mit Std
+SVR_Vector_PCA,179.94,282.57,0.0208,smart_interactions,5,"distance_m, planned_efficiency, weighted_peak_dist, center_impact_score, is_airport_trip",SVR_Vector mit PCA
+SVR_Vector_Std,179.94,282.57,0.0208,smart_interactions,5,"distance_m, planned_efficiency, weighted_peak_dist, center_impact_score, is_airport_trip",SVR_Vector mit Std
+SVR_Vector_PCA,180.53,281.93,0.0252,geo,4,"pickup_longitude, pickup_latitude, dropoff_longitude, dropoff_latitude",SVR_Vector mit PCA
+RF_Heavy_500_Std,181.44,267.13,0.1249,smart_interactions,5,"distance_m, planned_efficiency, weighted_peak_dist, center_impact_score, is_airport_trip",RF_Heavy_500 mit Std
+Decision_Tree_PCA,181.62,270.55,0.1024,geo,4,"pickup_longitude, pickup_latitude, dropoff_longitude, dropoff_latitude",Decision_Tree mit PCA
+Decision_Tree_Std,181.75,271.78,0.0942,mixed_engineered,4,"estimated_speed_kmh, planned_efficiency, weighted_peak_dist, center_impact_score",Decision_Tree mit Std
+RF_Heavy_500_PCA,181.95,268.06,0.1188,mixed_engineered,4,"estimated_speed_kmh, planned_efficiency, weighted_peak_dist, center_impact_score",RF_Heavy_500 mit PCA
+Decision_Tree_Std,182.14,272.35,0.0904,smart_interactions,5,"distance_m, planned_efficiency, weighted_peak_dist, center_impact_score, is_airport_trip",Decision_Tree mit Std
+RF_Heavy_500_Std,182.25,268.51,0.1158,mixed_engineered,4,"estimated_speed_kmh, planned_efficiency, weighted_peak_dist, center_impact_score",RF_Heavy_500 mit Std
+RF_Heavy_500_PCA,182.32,269.05,0.1123,smart_interactions,5,"distance_m, planned_efficiency, weighted_peak_dist, center_impact_score, is_airport_trip",RF_Heavy_500 mit PCA
+Decision_Tree_Std,183.13,274.88,0.0734,geo,4,"pickup_longitude, pickup_latitude, dropoff_longitude, dropoff_latitude",Decision_Tree mit Std
+Decision_Tree_PCA,185.74,273.42,0.0832,mixed_engineered,4,"estimated_speed_kmh, planned_efficiency, weighted_peak_dist, center_impact_score",Decision_Tree mit PCA
+Decision_Tree_PCA,188.24,281.55,0.0279,smart_interactions,5,"distance_m, planned_efficiency, weighted_peak_dist, center_impact_score, is_airport_trip",Decision_Tree mit PCA
+SVR_Vector_PCA,193.02,294.92,-0.0666,full_seasonal,8,"distance_m, is_midday_peak, is_morning_low, is_weekend, is_rainy_season, is_summer_holiday, dist_to_center, estimated_speed_kmh",SVR_Vector mit PCA
+SVR_Vector_Std,193.02,294.92,-0.0666,full_seasonal,8,"distance_m, is_midday_peak, is_morning_low, is_weekend, is_rainy_season, is_summer_holiday, dist_to_center, estimated_speed_kmh",SVR_Vector mit Std
+SVR_Vector_PCA,193.18,295.36,-0.0699,145_Stable_Hybrid,7,"distance_m, is_midday_peak, is_morning_low, is_weekend, dist_to_center, is_airport_trip, estimated_speed_kmh",SVR_Vector mit PCA
+SVR_Vector_Std,193.18,295.36,-0.0699,hybrid_smart,7,"distance_m, is_midday_peak, is_morning_low, is_weekend, dist_to_center, is_airport_trip, estimated_speed_kmh",SVR_Vector mit Std
+SVR_Vector_PCA,193.18,295.36,-0.0699,hybrid_smart,7,"distance_m, is_midday_peak, is_morning_low, is_weekend, dist_to_center, is_airport_trip, estimated_speed_kmh",SVR_Vector mit PCA
+SVR_Vector_Std,193.18,295.36,-0.0699,145_Stable_Hybrid,7,"distance_m, is_midday_peak, is_morning_low, is_weekend, dist_to_center, is_airport_trip, estimated_speed_kmh",SVR_Vector mit Std
+SVR_Vector_Std,193.59,294.99,-0.0671,temporal_all,8,"hour, day_of_week, month, is_midday_peak, is_morning_low, is_weekend, is_rainy_season, is_summer_holiday",SVR_Vector mit Std
+SVR_Vector_PCA,193.63,295.05,-0.0676,temporal_all,8,"hour, day_of_week, month, is_midday_peak, is_morning_low, is_weekend, is_rainy_season, is_summer_holiday",SVR_Vector mit PCA
+SVR_Vector_Std,193.68,297.06,-0.0822,spatial_structure,3,"distance_m, dist_to_center, is_airport_trip",SVR_Vector mit Std
+SVR_Vector_PCA,193.68,297.06,-0.0822,spatial_structure,3,"distance_m, dist_to_center, is_airport_trip",SVR_Vector mit PCA
+SVR_Vector_Std,193.72,295.02,-0.0674,temporal_day,5,"hour, day_of_week, is_midday_peak, is_morning_low, is_weekend",SVR_Vector mit Std
+SVR_Vector_PCA,193.72,295.02,-0.0674,temporal_day,5,"hour, day_of_week, is_midday_peak, is_morning_low, is_weekend",SVR_Vector mit PCA
+SVR_Vector_PCA,194.83,297.25,-0.0836,temporal_year,3,"month, is_rainy_season, is_summer_holiday",SVR_Vector mit PCA
+SVR_Vector_Std,194.83,297.25,-0.0836,temporal_year,3,"month, is_rainy_season, is_summer_holiday",SVR_Vector mit Std
+SVR_Vector_PCA,195.01,297.35,-0.0843,temporal_peaks,3,"distance_m, is_midday_peak, is_morning_low",SVR_Vector mit PCA
+SVR_Vector_Std,195.01,297.35,-0.0843,temporal_peaks,3,"distance_m, is_midday_peak, is_morning_low",SVR_Vector mit Std
+Linear_Base_PCA,199.92,280.72,0.0336,mixed_engineered,4,"estimated_speed_kmh, planned_efficiency, weighted_peak_dist, center_impact_score",Linear_Base mit PCA
+Linear_Base_Std,199.92,280.72,0.0336,mixed_engineered,4,"estimated_speed_kmh, planned_efficiency, weighted_peak_dist, center_impact_score",Linear_Base mit Std
+Ridge_Reg_Std,199.92,280.72,0.0336,mixed_engineered,4,"estimated_speed_kmh, planned_efficiency, weighted_peak_dist, center_impact_score",Ridge_Reg mit Std
+Ridge_Reg_PCA,199.92,280.72,0.0336,mixed_engineered,4,"estimated_speed_kmh, planned_efficiency, weighted_peak_dist, center_impact_score",Ridge_Reg mit PCA
+Lasso_Reg_PCA,199.93,280.72,0.0336,mixed_engineered,4,"estimated_speed_kmh, planned_efficiency, weighted_peak_dist, center_impact_score",Lasso_Reg mit PCA
+Lasso_Reg_Std,199.93,280.72,0.0336,mixed_engineered,4,"estimated_speed_kmh, planned_efficiency, weighted_peak_dist, center_impact_score",Lasso_Reg mit Std
+Linear_Base_Std,199.93,280.72,0.0336,smart_interactions,5,"distance_m, planned_efficiency, weighted_peak_dist, center_impact_score, is_airport_trip",Linear_Base mit Std
+Ridge_Reg_PCA,199.93,280.72,0.0336,smart_interactions,5,"distance_m, planned_efficiency, weighted_peak_dist, center_impact_score, is_airport_trip",Ridge_Reg mit PCA
+Linear_Base_PCA,199.93,280.72,0.0336,smart_interactions,5,"distance_m, planned_efficiency, weighted_peak_dist, center_impact_score, is_airport_trip",Linear_Base mit PCA
+Ridge_Reg_Std,199.93,280.72,0.0336,smart_interactions,5,"distance_m, planned_efficiency, weighted_peak_dist, center_impact_score, is_airport_trip",Ridge_Reg mit Std
+Lasso_Reg_Std,199.94,280.72,0.0336,smart_interactions,5,"distance_m, planned_efficiency, weighted_peak_dist, center_impact_score, is_airport_trip",Lasso_Reg mit Std
+Lasso_Reg_PCA,199.94,280.72,0.0336,smart_interactions,5,"distance_m, planned_efficiency, weighted_peak_dist, center_impact_score, is_airport_trip",Lasso_Reg mit PCA
+Gradient_Boosting_Std,202.52,284.25,0.0091,full_seasonal,8,"distance_m, is_midday_peak, is_morning_low, is_weekend, is_rainy_season, is_summer_holiday, dist_to_center, estimated_speed_kmh",Gradient_Boosting mit Std
+Gradient_Boosting_Std,202.61,284.85,0.005,145_Stable_Hybrid,7,"distance_m, is_midday_peak, is_morning_low, is_weekend, dist_to_center, is_airport_trip, estimated_speed_kmh",Gradient_Boosting mit Std
+Gradient_Boosting_Std,202.61,284.85,0.005,hybrid_smart,7,"distance_m, is_midday_peak, is_morning_low, is_weekend, dist_to_center, is_airport_trip, estimated_speed_kmh",Gradient_Boosting mit Std
+Random_Forest_PCA,202.68,284.44,0.0078,hybrid_smart,7,"distance_m, is_midday_peak, is_morning_low, is_weekend, dist_to_center, is_airport_trip, estimated_speed_kmh",Random_Forest mit PCA
+Random_Forest_PCA,202.68,284.44,0.0078,145_Stable_Hybrid,7,"distance_m, is_midday_peak, is_morning_low, is_weekend, dist_to_center, is_airport_trip, estimated_speed_kmh",Random_Forest mit PCA
+Random_Forest_Std,202.86,284.75,0.0057,full_seasonal,8,"distance_m, is_midday_peak, is_morning_low, is_weekend, is_rainy_season, is_summer_holiday, dist_to_center, estimated_speed_kmh",Random_Forest mit Std
+Random_Forest_Std,203.22,285.57,-0.0001,145_Stable_Hybrid,7,"distance_m, is_midday_peak, is_morning_low, is_weekend, dist_to_center, is_airport_trip, estimated_speed_kmh",Random_Forest mit Std
+Random_Forest_Std,203.22,285.57,-0.0001,hybrid_smart,7,"distance_m, is_midday_peak, is_morning_low, is_weekend, dist_to_center, is_airport_trip, estimated_speed_kmh",Random_Forest mit Std
+GBM_Standard_Std,203.38,286.81,-0.0088,145_Stable_Hybrid,7,"distance_m, is_midday_peak, is_morning_low, is_weekend, dist_to_center, is_airport_trip, estimated_speed_kmh",GBM_Standard mit Std
+GBM_Standard_Std,203.38,286.81,-0.0088,hybrid_smart,7,"distance_m, is_midday_peak, is_morning_low, is_weekend, dist_to_center, is_airport_trip, estimated_speed_kmh",GBM_Standard mit Std
+Gradient_Boosting_Std,203.39,284.06,0.0104,temporal_all,8,"hour, day_of_week, month, is_midday_peak, is_morning_low, is_weekend, is_rainy_season, is_summer_holiday",Gradient_Boosting mit Std
+Ridge_Reg_Std,203.41,283.41,0.015,temporal_all,8,"hour, day_of_week, month, is_midday_peak, is_morning_low, is_weekend, is_rainy_season, is_summer_holiday",Ridge_Reg mit Std
+Lasso_Reg_Std,203.41,283.41,0.015,temporal_all,8,"hour, day_of_week, month, is_midday_peak, is_morning_low, is_weekend, is_rainy_season, is_summer_holiday",Lasso_Reg mit Std
+Linear_Base_Std,203.41,283.41,0.015,temporal_all,8,"hour, day_of_week, month, is_midday_peak, is_morning_low, is_weekend, is_rainy_season, is_summer_holiday",Linear_Base mit Std
+Random_Forest_PCA,203.46,284.95,0.0042,full_seasonal,8,"distance_m, is_midday_peak, is_morning_low, is_weekend, is_rainy_season, is_summer_holiday, dist_to_center, estimated_speed_kmh",Random_Forest mit PCA
+Ridge_Reg_Std,203.49,283.53,0.0141,full_seasonal,8,"distance_m, is_midday_peak, is_morning_low, is_weekend, is_rainy_season, is_summer_holiday, dist_to_center, estimated_speed_kmh",Ridge_Reg mit Std
+Linear_Base_Std,203.49,283.53,0.0141,full_seasonal,8,"distance_m, is_midday_peak, is_morning_low, is_weekend, is_rainy_season, is_summer_holiday, dist_to_center, estimated_speed_kmh",Linear_Base mit Std
+Linear_Base_PCA,203.49,283.53,0.0141,full_seasonal,8,"distance_m, is_midday_peak, is_morning_low, is_weekend, is_rainy_season, is_summer_holiday, dist_to_center, estimated_speed_kmh",Linear_Base mit PCA
+Ridge_Reg_PCA,203.49,283.53,0.0141,full_seasonal,8,"distance_m, is_midday_peak, is_morning_low, is_weekend, is_rainy_season, is_summer_holiday, dist_to_center, estimated_speed_kmh",Ridge_Reg mit PCA
+Lasso_Reg_Std,203.49,283.53,0.0141,full_seasonal,8,"distance_m, is_midday_peak, is_morning_low, is_weekend, is_rainy_season, is_summer_holiday, dist_to_center, estimated_speed_kmh",Lasso_Reg mit Std
+Lasso_Reg_PCA,203.49,283.53,0.0141,full_seasonal,8,"distance_m, is_midday_peak, is_morning_low, is_weekend, is_rainy_season, is_summer_holiday, dist_to_center, estimated_speed_kmh",Lasso_Reg mit PCA
+Gradient_Boosting_PCA,203.52,285.75,-0.0013,spatial_structure,3,"distance_m, dist_to_center, is_airport_trip",Gradient_Boosting mit PCA
+Gradient_Boosting_Std,203.72,285.87,-0.0022,spatial_structure,3,"distance_m, dist_to_center, is_airport_trip",Gradient_Boosting mit Std
+GBM_Standard_Std,203.74,287.35,-0.0126,full_seasonal,8,"distance_m, is_midday_peak, is_morning_low, is_weekend, is_rainy_season, is_summer_holiday, dist_to_center, estimated_speed_kmh",GBM_Standard mit Std
+Lasso_Reg_PCA,203.78,283.83,0.0121,temporal_day,5,"hour, day_of_week, is_midday_peak, is_morning_low, is_weekend",Lasso_Reg mit PCA
+Lasso_Reg_Std,203.78,283.83,0.0121,temporal_day,5,"hour, day_of_week, is_midday_peak, is_morning_low, is_weekend",Lasso_Reg mit Std
+Ridge_Reg_PCA,203.78,283.83,0.0121,temporal_day,5,"hour, day_of_week, is_midday_peak, is_morning_low, is_weekend",Ridge_Reg mit PCA
+Linear_Base_Std,203.78,283.83,0.0121,temporal_day,5,"hour, day_of_week, is_midday_peak, is_morning_low, is_weekend",Linear_Base mit Std
+Linear_Base_PCA,203.78,283.83,0.0121,temporal_day,5,"hour, day_of_week, is_midday_peak, is_morning_low, is_weekend",Linear_Base mit PCA
+Ridge_Reg_Std,203.78,283.83,0.0121,temporal_day,5,"hour, day_of_week, is_midday_peak, is_morning_low, is_weekend",Ridge_Reg mit Std
+Ridge_Reg_PCA,203.84,283.97,0.0111,hybrid_smart,7,"distance_m, is_midday_peak, is_morning_low, is_weekend, dist_to_center, is_airport_trip, estimated_speed_kmh",Ridge_Reg mit PCA
+Ridge_Reg_Std,203.84,283.97,0.0111,hybrid_smart,7,"distance_m, is_midday_peak, is_morning_low, is_weekend, dist_to_center, is_airport_trip, estimated_speed_kmh",Ridge_Reg mit Std
+Linear_Base_Std,203.84,283.97,0.0111,hybrid_smart,7,"distance_m, is_midday_peak, is_morning_low, is_weekend, dist_to_center, is_airport_trip, estimated_speed_kmh",Linear_Base mit Std
+Linear_Base_PCA,203.84,283.97,0.0111,hybrid_smart,7,"distance_m, is_midday_peak, is_morning_low, is_weekend, dist_to_center, is_airport_trip, estimated_speed_kmh",Linear_Base mit PCA
+Linear_Base_Std,203.84,283.97,0.0111,145_Stable_Hybrid,7,"distance_m, is_midday_peak, is_morning_low, is_weekend, dist_to_center, is_airport_trip, estimated_speed_kmh",Linear_Base mit Std
+Lasso_Reg_Std,203.84,283.97,0.0111,145_Stable_Hybrid,7,"distance_m, is_midday_peak, is_morning_low, is_weekend, dist_to_center, is_airport_trip, estimated_speed_kmh",Lasso_Reg mit Std
+Lasso_Reg_PCA,203.84,283.96,0.0111,145_Stable_Hybrid,7,"distance_m, is_midday_peak, is_morning_low, is_weekend, dist_to_center, is_airport_trip, estimated_speed_kmh",Lasso_Reg mit PCA
+Ridge_Reg_PCA,203.84,283.97,0.0111,145_Stable_Hybrid,7,"distance_m, is_midday_peak, is_morning_low, is_weekend, dist_to_center, is_airport_trip, estimated_speed_kmh",Ridge_Reg mit PCA
+Ridge_Reg_Std,203.84,283.97,0.0111,145_Stable_Hybrid,7,"distance_m, is_midday_peak, is_morning_low, is_weekend, dist_to_center, is_airport_trip, estimated_speed_kmh",Ridge_Reg mit Std
+Linear_Base_PCA,203.84,283.97,0.0111,145_Stable_Hybrid,7,"distance_m, is_midday_peak, is_morning_low, is_weekend, dist_to_center, is_airport_trip, estimated_speed_kmh",Linear_Base mit PCA
+Lasso_Reg_Std,203.84,283.97,0.0111,hybrid_smart,7,"distance_m, is_midday_peak, is_morning_low, is_weekend, dist_to_center, is_airport_trip, estimated_speed_kmh",Lasso_Reg mit Std
+Lasso_Reg_PCA,203.84,283.96,0.0111,hybrid_smart,7,"distance_m, is_midday_peak, is_morning_low, is_weekend, dist_to_center, is_airport_trip, estimated_speed_kmh",Lasso_Reg mit PCA
+Gradient_Boosting_PCA,203.86,285.22,0.0023,full_seasonal,8,"distance_m, is_midday_peak, is_morning_low, is_weekend, is_rainy_season, is_summer_holiday, dist_to_center, estimated_speed_kmh",Gradient_Boosting mit PCA
+Random_Forest_Std,203.87,286.8,-0.0087,spatial_structure,3,"distance_m, dist_to_center, is_airport_trip",Random_Forest mit Std
+Ridge_Reg_PCA,203.88,283.87,0.0118,temporal_all,8,"hour, day_of_week, month, is_midday_peak, is_morning_low, is_weekend, is_rainy_season, is_summer_holiday",Ridge_Reg mit PCA
+Linear_Base_PCA,203.88,283.87,0.0118,temporal_all,8,"hour, day_of_week, month, is_midday_peak, is_morning_low, is_weekend, is_rainy_season, is_summer_holiday",Linear_Base mit PCA
+Lasso_Reg_PCA,203.88,283.87,0.0118,temporal_all,8,"hour, day_of_week, month, is_midday_peak, is_morning_low, is_weekend, is_rainy_season, is_summer_holiday",Lasso_Reg mit PCA
+Random_Forest_PCA,203.88,286.84,-0.009,spatial_structure,3,"distance_m, dist_to_center, is_airport_trip",Random_Forest mit PCA
+Gradient_Boosting_PCA,203.93,285.24,0.0022,145_Stable_Hybrid,7,"distance_m, is_midday_peak, is_morning_low, is_weekend, dist_to_center, is_airport_trip, estimated_speed_kmh",Gradient_Boosting mit PCA
+Gradient_Boosting_PCA,203.93,285.24,0.0022,hybrid_smart,7,"distance_m, is_midday_peak, is_morning_low, is_weekend, dist_to_center, is_airport_trip, estimated_speed_kmh",Gradient_Boosting mit PCA
+Gradient_Boosting_Std,204.12,284.06,0.0105,temporal_day,5,"hour, day_of_week, is_midday_peak, is_morning_low, is_weekend",Gradient_Boosting mit Std
+Ridge_Reg_Std,204.14,283.95,0.0112,geo,4,"pickup_longitude, pickup_latitude, dropoff_longitude, dropoff_latitude",Ridge_Reg mit Std
+Lasso_Reg_Std,204.14,283.96,0.0112,geo,4,"pickup_longitude, pickup_latitude, dropoff_longitude, dropoff_latitude",Lasso_Reg mit Std
+Linear_Base_Std,204.14,283.95,0.0112,geo,4,"pickup_longitude, pickup_latitude, dropoff_longitude, dropoff_latitude",Linear_Base mit Std
+Gradient_Boosting_PCA,204.23,284.18,0.0096,temporal_day,5,"hour, day_of_week, is_midday_peak, is_morning_low, is_weekend",Gradient_Boosting mit PCA
+GBM_Standard_Std,204.3,284.25,0.0091,temporal_day,5,"hour, day_of_week, is_midday_peak, is_morning_low, is_weekend",GBM_Standard mit Std
+GBM_Standard_PCA,204.31,284.25,0.0091,temporal_day,5,"hour, day_of_week, is_midday_peak, is_morning_low, is_weekend",GBM_Standard mit PCA
+RF_Heavy_500_Std,204.32,284.28,0.009,temporal_day,5,"hour, day_of_week, is_midday_peak, is_morning_low, is_weekend",RF_Heavy_500 mit Std
+RF_Heavy_500_PCA,204.32,284.28,0.009,temporal_day,5,"hour, day_of_week, is_midday_peak, is_morning_low, is_weekend",RF_Heavy_500 mit PCA
+Decision_Tree_PCA,204.34,284.34,0.0085,temporal_day,5,"hour, day_of_week, is_midday_peak, is_morning_low, is_weekend",Decision_Tree mit PCA
+Gradient_Boosting_PCA,204.35,284.99,0.004,temporal_all,8,"hour, day_of_week, month, is_midday_peak, is_morning_low, is_weekend, is_rainy_season, is_summer_holiday",Gradient_Boosting mit PCA
+Random_Forest_PCA,204.36,284.3,0.0088,temporal_day,5,"hour, day_of_week, is_midday_peak, is_morning_low, is_weekend",Random_Forest mit PCA
+Random_Forest_Std,204.37,284.31,0.0087,temporal_day,5,"hour, day_of_week, is_midday_peak, is_morning_low, is_weekend",Random_Forest mit Std
+GBM_Standard_PCA,204.4,286.75,-0.0084,145_Stable_Hybrid,7,"distance_m, is_midday_peak, is_morning_low, is_weekend, dist_to_center, is_airport_trip, estimated_speed_kmh",GBM_Standard mit PCA
+GBM_Standard_PCA,204.4,286.75,-0.0084,hybrid_smart,7,"distance_m, is_midday_peak, is_morning_low, is_weekend, dist_to_center, is_airport_trip, estimated_speed_kmh",GBM_Standard mit PCA
+Ridge_Reg_PCA,204.41,284.48,0.0075,geo,4,"pickup_longitude, pickup_latitude, dropoff_longitude, dropoff_latitude",Ridge_Reg mit PCA
+Lasso_Reg_PCA,204.41,284.48,0.0075,geo,4,"pickup_longitude, pickup_latitude, dropoff_longitude, dropoff_latitude",Lasso_Reg mit PCA
+Linear_Base_PCA,204.41,284.48,0.0075,geo,4,"pickup_longitude, pickup_latitude, dropoff_longitude, dropoff_latitude",Linear_Base mit PCA
+Decision_Tree_Std,204.51,284.29,0.0089,temporal_day,5,"hour, day_of_week, is_midday_peak, is_morning_low, is_weekend",Decision_Tree mit Std
+RF_Heavy_500_PCA,204.62,285.05,0.0035,temporal_year,3,"month, is_rainy_season, is_summer_holiday",RF_Heavy_500 mit PCA
+RF_Heavy_500_Std,204.62,285.05,0.0035,temporal_year,3,"month, is_rainy_season, is_summer_holiday",RF_Heavy_500 mit Std
+Decision_Tree_PCA,204.64,285.05,0.0035,temporal_year,3,"month, is_rainy_season, is_summer_holiday",Decision_Tree mit PCA
+Gradient_Boosting_PCA,204.64,285.05,0.0035,temporal_year,3,"month, is_rainy_season, is_summer_holiday",Gradient_Boosting mit PCA
+Gradient_Boosting_Std,204.64,285.05,0.0035,temporal_year,3,"month, is_rainy_season, is_summer_holiday",Gradient_Boosting mit Std
+GBM_Standard_Std,204.64,285.05,0.0035,temporal_year,3,"month, is_rainy_season, is_summer_holiday",GBM_Standard mit Std
+GBM_Standard_PCA,204.64,285.05,0.0035,temporal_year,3,"month, is_rainy_season, is_summer_holiday",GBM_Standard mit PCA
+Decision_Tree_Std,204.64,285.05,0.0035,temporal_year,3,"month, is_rainy_season, is_summer_holiday",Decision_Tree mit Std
+Random_Forest_PCA,204.67,285.06,0.0035,temporal_year,3,"month, is_rainy_season, is_summer_holiday",Random_Forest mit PCA
+Random_Forest_Std,204.67,285.06,0.0035,temporal_year,3,"month, is_rainy_season, is_summer_holiday",Random_Forest mit Std
+GBM_Standard_PCA,204.8,287.42,-0.0131,full_seasonal,8,"distance_m, is_midday_peak, is_morning_low, is_weekend, is_rainy_season, is_summer_holiday, dist_to_center, estimated_speed_kmh",GBM_Standard mit PCA
+Linear_Base_Std,204.85,285.06,0.0035,temporal_year,3,"month, is_rainy_season, is_summer_holiday",Linear_Base mit Std
+Linear_Base_PCA,204.85,285.06,0.0035,temporal_year,3,"month, is_rainy_season, is_summer_holiday",Linear_Base mit PCA
+Lasso_Reg_PCA,204.85,285.06,0.0035,temporal_year,3,"month, is_rainy_season, is_summer_holiday",Lasso_Reg mit PCA
+Lasso_Reg_Std,204.85,285.06,0.0035,temporal_year,3,"month, is_rainy_season, is_summer_holiday",Lasso_Reg mit Std
+Ridge_Reg_Std,204.85,285.06,0.0035,temporal_year,3,"month, is_rainy_season, is_summer_holiday",Ridge_Reg mit Std
+Ridge_Reg_PCA,204.85,285.06,0.0035,temporal_year,3,"month, is_rainy_season, is_summer_holiday",Ridge_Reg mit PCA
+GBM_Standard_Std,204.91,288.21,-0.0187,spatial_structure,3,"distance_m, dist_to_center, is_airport_trip",GBM_Standard mit Std
+Ridge_Reg_Std,205.11,285.51,0.0003,spatial_structure,3,"distance_m, dist_to_center, is_airport_trip",Ridge_Reg mit Std
+Linear_Base_PCA,205.11,285.51,0.0003,spatial_structure,3,"distance_m, dist_to_center, is_airport_trip",Linear_Base mit PCA
+Linear_Base_Std,205.11,285.51,0.0003,spatial_structure,3,"distance_m, dist_to_center, is_airport_trip",Linear_Base mit Std
+Lasso_Reg_Std,205.11,285.51,0.0003,spatial_structure,3,"distance_m, dist_to_center, is_airport_trip",Lasso_Reg mit Std
+Lasso_Reg_PCA,205.11,285.51,0.0003,spatial_structure,3,"distance_m, dist_to_center, is_airport_trip",Lasso_Reg mit PCA
+Ridge_Reg_PCA,205.11,285.51,0.0003,spatial_structure,3,"distance_m, dist_to_center, is_airport_trip",Ridge_Reg mit PCA
+GBM_Standard_PCA,205.28,288.62,-0.0216,spatial_structure,3,"distance_m, dist_to_center, is_airport_trip",GBM_Standard mit PCA
+RF_Heavy_500_PCA,205.53,285.54,0.0001,temporal_peaks,3,"distance_m, is_midday_peak, is_morning_low",RF_Heavy_500 mit PCA
+RF_Heavy_500_Std,205.53,285.54,0.0001,temporal_peaks,3,"distance_m, is_midday_peak, is_morning_low",RF_Heavy_500 mit Std
+Decision_Tree_Std,205.54,285.55,0.0001,temporal_peaks,3,"distance_m, is_midday_peak, is_morning_low",Decision_Tree mit Std
+Decision_Tree_PCA,205.54,285.55,0.0001,temporal_peaks,3,"distance_m, is_midday_peak, is_morning_low",Decision_Tree mit PCA
+Linear_Base_PCA,205.54,285.55,0.0001,temporal_peaks,3,"distance_m, is_midday_peak, is_morning_low",Linear_Base mit PCA
+Linear_Base_Std,205.54,285.55,0.0001,temporal_peaks,3,"distance_m, is_midday_peak, is_morning_low",Linear_Base mit Std
+Ridge_Reg_Std,205.54,285.55,0.0001,temporal_peaks,3,"distance_m, is_midday_peak, is_morning_low",Ridge_Reg mit Std
+Ridge_Reg_PCA,205.54,285.55,0.0001,temporal_peaks,3,"distance_m, is_midday_peak, is_morning_low",Ridge_Reg mit PCA
+Lasso_Reg_PCA,205.54,285.54,0.0001,temporal_peaks,3,"distance_m, is_midday_peak, is_morning_low",Lasso_Reg mit PCA
+Lasso_Reg_Std,205.54,285.54,0.0001,temporal_peaks,3,"distance_m, is_midday_peak, is_morning_low",Lasso_Reg mit Std
+Gradient_Boosting_Std,205.54,285.55,0.0001,temporal_peaks,3,"distance_m, is_midday_peak, is_morning_low",Gradient_Boosting mit Std
+Gradient_Boosting_PCA,205.54,285.55,0.0001,temporal_peaks,3,"distance_m, is_midday_peak, is_morning_low",Gradient_Boosting mit PCA
+GBM_Standard_PCA,205.54,285.55,0.0001,temporal_peaks,3,"distance_m, is_midday_peak, is_morning_low",GBM_Standard mit PCA
+GBM_Standard_Std,205.54,285.55,0.0001,temporal_peaks,3,"distance_m, is_midday_peak, is_morning_low",GBM_Standard mit Std
+Random_Forest_Std,205.57,285.55,0.0001,temporal_peaks,3,"distance_m, is_midday_peak, is_morning_low",Random_Forest mit Std
+Random_Forest_PCA,205.57,285.55,0.0001,temporal_peaks,3,"distance_m, is_midday_peak, is_morning_low",Random_Forest mit PCA
+GBM_Standard_Std,205.85,286.64,-0.0076,temporal_all,8,"hour, day_of_week, month, is_midday_peak, is_morning_low, is_weekend, is_rainy_season, is_summer_holiday",GBM_Standard mit Std
+GBM_Standard_PCA,206.33,287.07,-0.0106,temporal_all,8,"hour, day_of_week, month, is_midday_peak, is_morning_low, is_weekend, is_rainy_season, is_summer_holiday",GBM_Standard mit PCA
+Random_Forest_PCA,206.43,287.06,-0.0106,temporal_all,8,"hour, day_of_week, month, is_midday_peak, is_morning_low, is_weekend, is_rainy_season, is_summer_holiday",Random_Forest mit PCA
+Decision_Tree_PCA,206.96,292.21,-0.0472,spatial_structure,3,"distance_m, dist_to_center, is_airport_trip",Decision_Tree mit PCA
+Decision_Tree_Std,207.0,288.2,-0.0186,temporal_all,8,"hour, day_of_week, month, is_midday_peak, is_morning_low, is_weekend, is_rainy_season, is_summer_holiday",Decision_Tree mit Std
+Decision_Tree_Std,207.3,291.97,-0.0454,spatial_structure,3,"distance_m, dist_to_center, is_airport_trip",Decision_Tree mit Std
+Decision_Tree_PCA,207.53,287.68,-0.015,temporal_all,8,"hour, day_of_week, month, is_midday_peak, is_morning_low, is_weekend, is_rainy_season, is_summer_holiday",Decision_Tree mit PCA
+Random_Forest_Std,207.75,288.85,-0.0232,temporal_all,8,"hour, day_of_week, month, is_midday_peak, is_morning_low, is_weekend, is_rainy_season, is_summer_holiday",Random_Forest mit Std
+Decision_Tree_PCA,207.94,295.02,-0.0674,full_seasonal,8,"distance_m, is_midday_peak, is_morning_low, is_weekend, is_rainy_season, is_summer_holiday, dist_to_center, estimated_speed_kmh",Decision_Tree mit PCA
+Decision_Tree_Std,208.06,293.61,-0.0572,hybrid_smart,7,"distance_m, is_midday_peak, is_morning_low, is_weekend, dist_to_center, is_airport_trip, estimated_speed_kmh",Decision_Tree mit Std
+Decision_Tree_Std,208.06,293.61,-0.0572,145_Stable_Hybrid,7,"distance_m, is_midday_peak, is_morning_low, is_weekend, dist_to_center, is_airport_trip, estimated_speed_kmh",Decision_Tree mit Std
+Decision_Tree_PCA,209.52,296.26,-0.0764,145_Stable_Hybrid,7,"distance_m, is_midday_peak, is_morning_low, is_weekend, dist_to_center, is_airport_trip, estimated_speed_kmh",Decision_Tree mit PCA
+Decision_Tree_PCA,209.52,296.26,-0.0764,hybrid_smart,7,"distance_m, is_midday_peak, is_morning_low, is_weekend, dist_to_center, is_airport_trip, estimated_speed_kmh",Decision_Tree mit PCA
+RF_Heavy_500_Std,210.15,291.64,-0.0431,temporal_all,8,"hour, day_of_week, month, is_midday_peak, is_morning_low, is_weekend, is_rainy_season, is_summer_holiday",RF_Heavy_500 mit Std
+RF_Heavy_500_PCA,210.24,291.75,-0.0439,temporal_all,8,"hour, day_of_week, month, is_midday_peak, is_morning_low, is_weekend, is_rainy_season, is_summer_holiday",RF_Heavy_500 mit PCA
+RF_Heavy_500_Std,210.85,296.16,-0.0757,145_Stable_Hybrid,7,"distance_m, is_midday_peak, is_morning_low, is_weekend, dist_to_center, is_airport_trip, estimated_speed_kmh",RF_Heavy_500 mit Std
+RF_Heavy_500_Std,210.85,296.16,-0.0757,hybrid_smart,7,"distance_m, is_midday_peak, is_morning_low, is_weekend, dist_to_center, is_airport_trip, estimated_speed_kmh",RF_Heavy_500 mit Std
+Decision_Tree_Std,210.87,300.42,-0.1068,full_seasonal,8,"distance_m, is_midday_peak, is_morning_low, is_weekend, is_rainy_season, is_summer_holiday, dist_to_center, estimated_speed_kmh",Decision_Tree mit Std
+RF_Heavy_500_PCA,211.72,296.16,-0.0756,full_seasonal,8,"distance_m, is_midday_peak, is_morning_low, is_weekend, is_rainy_season, is_summer_holiday, dist_to_center, estimated_speed_kmh",RF_Heavy_500 mit PCA
+RF_Heavy_500_Std,213.71,301.31,-0.1134,spatial_structure,3,"distance_m, dist_to_center, is_airport_trip",RF_Heavy_500 mit Std
+RF_Heavy_500_Std,213.79,299.12,-0.0973,full_seasonal,8,"distance_m, is_midday_peak, is_morning_low, is_weekend, is_rainy_season, is_summer_holiday, dist_to_center, estimated_speed_kmh",RF_Heavy_500 mit Std
+RF_Heavy_500_PCA,214.43,300.84,-0.1099,145_Stable_Hybrid,7,"distance_m, is_midday_peak, is_morning_low, is_weekend, dist_to_center, is_airport_trip, estimated_speed_kmh",RF_Heavy_500 mit PCA
+RF_Heavy_500_PCA,214.43,300.84,-0.1099,hybrid_smart,7,"distance_m, is_midday_peak, is_morning_low, is_weekend, dist_to_center, is_airport_trip, estimated_speed_kmh",RF_Heavy_500 mit PCA
+RF_Heavy_500_PCA,215.26,303.43,-0.1291,spatial_structure,3,"distance_m, dist_to_center, is_airport_trip",RF_Heavy_500 mit PCA
