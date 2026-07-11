@@ -47,3 +47,20 @@ Metriken, Findings, Outputs gehören in Notebooks/Code — nicht hier.
   Session.
 - Nächster Schritt: Re-Review (`/project-review`), danach Entscheidung über Phase 3
   (README + Notebook-Struktur).
+- Cleanup-Commit (`7d7e320`) + initialer Fundament-Commit (`3883767`) auf
+  `git@github.com:kaywiegand/quito-traffic-jam.git` gepusht.
+
+## 2026-07-11 — Re-Review + project-case check
+
+- `/project-review` erneut (manuell, read-only) durchgeführt: Blocker aus der ersten Runde
+  (leere `03_modelling`/`04_evaluating`) behoben. Verdict: **BEDINGT** — offene Punkte waren
+  README-Qualität und fehlendes `00_introduction.ipynb`.
+- `/project-case check` durchgeführt (read-only) — deckt einen deutlich größeren Rückstand
+  auf als der manuelle Review: Portfolio-Layer (`public/`) wurde nie begonnen, README ist
+  reines StackFuel-Setup-Boilerplate ohne jede Case-Standard-Section, Notebook-Header-Format
+  bei keinem der 4 Notebooks eingehalten, ML-Dokumentation (Baseline/Leakage/Error
+  Analysis/Limitations) fehlt vollständig. Verdict: **Bereit für Story-Phase: NEIN**.
+- Neue Befunde in `BACKLOG.md` #10–13 erfasst.
+- Nächster Schritt: eigene Session für Schicht-2-Aufbau (README → `00_introduction.ipynb` →
+  Notebook-Header → `/project-case story` → `slides` → `report`), siehe Prompt-Vorlage
+  unten für den Sessionstart.
