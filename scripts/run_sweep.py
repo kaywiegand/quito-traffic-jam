@@ -1,19 +1,31 @@
-"""Model x feature-set sweep -> data/processed/model_runs.csv
+"""Model x feature-set sweep under a three-way protocol.
 
-Rebuilds the tracker table that 04_evaluating.ipynb consumes. Replaces the old
-notebooks/exports/ dump, which sat outside data/, was never versioned, and was
-lost in the July cleanup -- taking every aggregate chart with it.
+    python3 scripts/run_sweep.py --split temporal
+    python3 scripts/run_sweep.py --split random
 
-Run from the project root:
+What changed against the first version of this script (2026-08-28):
 
-    python3 scripts/run_sweep.py [--quick]
+* **Selection happens on validation, never on test.** The earlier sweep scored
+  all 280 configurations on the test split and picked the winner by test MAE.
+  That makes the reported number optimistic -- the test set doubles as a
+  selection set. Here every configuration is scored on `val`; the single best
+  is then scored on `test` exactly once.
+* **Repeated cross-validation on the shortlist.** A single split gives point
+  estimates with no spread, so a 0.05s gap between two models reads as a
+  ranking when it is noise. The top configurations are re-run with repeated
+  K-fold on the training split to attach a standard deviation.
+* **One canonical feature module** (`src/features.py::TripFeatures`), fitted on
+  train only. Clustering and the speed median used to leak across the split.
 
---quick runs a 3-set smoke test instead of the full catalog.
+Outputs
+    data/processed/model_runs_<split>.csv    all configurations, validation metrics
+    data/processed/final_<split>.json        the single test evaluation + CV spread
 """
 
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 import time
 from pathlib import Path
@@ -25,138 +37,140 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PROJECT_ROOT / "src"))
 
 from sklearn.impute import SimpleImputer
+from sklearn.metrics import mean_absolute_error, r2_score
+from sklearn.model_selection import RepeatedKFold, cross_val_score
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
 import config_features_catalog as feature_catalog
 import config_models_catalog as model_catalog
-import features as fe
-from features import haversine_distance
-from utils_tracker import ModelTracker
+from features import TripFeatures
 
-OUT_PATH = PROJECT_ROOT / "data" / "processed" / "model_runs.csv"
-
-COMPASS_DEGREES = {
-    "N": 0.0, "NE": 45.0, "E": 90.0, "SE": 135.0,
-    "S": 180.0, "SW": 225.0, "W": 270.0, "NW": 315.0,
-}
+SPLITS = PROJECT_ROOT / "data" / "processed" / "splits"
+OUT = PROJECT_ROOT / "data" / "processed"
+SHORTLIST = 8
+CV_SPLITS, CV_REPEATS = 5, 2
 
 
-def build_frames() -> tuple[pd.DataFrame, pd.Series, pd.DataFrame, pd.Series]:
-    """Engineer train/test features exactly as the feature catalog expects."""
-    data = PROJECT_ROOT / "data"
-    X_train = pd.read_parquet(data / "features_train.parquet")
-    y_train = pd.read_parquet(data / "target_train.parquet")["wait_sec"]
-    X_test = pd.read_parquet(data / "features_test.parquet")
-    y_test = pd.read_parquet(data / "target_test.parquet")["wait_sec"]
+def load(split: str):
+    d = SPLITS / split
+    if not d.exists():
+        raise SystemExit(f"{d} missing -- run scripts/make_splits.py first")
+    parts = {}
+    for name in ("train", "val", "test"):
+        parts[name] = (pd.read_parquet(d / f"X_{name}.parquet"),
+                       pd.read_parquet(d / f"y_{name}.parquet")["wait_sec"])
+    return parts
 
-    def prepare(df: pd.DataFrame) -> pd.DataFrame:
-        out = fe.engineer_features(df, print_status=False)
-        # features.py leaves this one out; three catalog sets need it.
-        out["haversine_dist_km"] = haversine_distance(
-            out["pickup_latitude"], out["pickup_longitude"],
-            out["dropoff_latitude"], out["dropoff_longitude"],
-        )
-        # direction_8 stays a compass string ('SW', 'NE', ...) but the catalog
-        # references it as a plain feature -- encode it as its bearing in
-        # degrees so the value keeps a meaning instead of an arbitrary code.
-        out["direction_8"] = out["direction_8"].map(COMPASS_DEGREES).astype(float)
-        return out
 
-    X_train_feat, X_test_feat = prepare(X_train), prepare(X_test)
-    return (
-        X_train_feat,
-        y_train.loc[X_train_feat.index],
-        X_test_feat,
-        y_test.loc[X_test_feat.index],
-    )
+def build_pipeline(engine):
+    """Impute -> scale -> model, all fitted inside the training fold."""
+    return Pipeline([("imputer", SimpleImputer(strategy="median")),
+                     ("scaler", StandardScaler()),
+                     ("model", engine)])
 
 
 def usable_sets(frame: pd.DataFrame) -> dict[str, list[str]]:
-    """Catalog sets whose columns all exist and are numeric."""
     have = set(frame.columns)
     numeric = set(frame.select_dtypes(include="number").columns)
-    usable, skipped = {}, {}
+    usable = {}
     for name, feats in feature_catalog.features_catalog.items():
         missing = [c for c in feats if c not in have]
         non_numeric = [c for c in feats if c in have and c not in numeric]
-        if missing:
-            skipped[name] = f"missing {missing}"
-        elif non_numeric:
-            skipped[name] = f"non-numeric {non_numeric}"
+        if missing or non_numeric:
+            print(f"  skip '{name}' -- {missing or non_numeric}")
         else:
             usable[name] = feats
-    for name, why in skipped.items():
-        print(f"  skip feature set '{name}' -- {why}")
     return usable
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--quick", action="store_true", help="3 feature sets only")
-    args = parser.parse_args()
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--split", choices=["random", "temporal"], required=True)
+    ap.add_argument("--quick", action="store_true")
+    args = ap.parse_args()
 
-    print("Loading + engineering features ...")
-    X_train, y_train, X_test, y_test = build_frames()
-    print(f"  train {X_train.shape} | test {X_test.shape}")
+    parts = load(args.split)
+    (X_tr, y_tr), (X_va, y_va), (X_te, y_te) = parts["train"], parts["val"], parts["test"]
 
-    sets = usable_sets(X_train)
+    print(f"Split '{args.split}': train {len(X_tr):,} | val {len(X_va):,} | test {len(X_te):,}")
+    fe = TripFeatures().fit(X_tr)          # fitted on train only
+    F_tr, F_va, F_te = fe.transform(X_tr), fe.transform(X_va), fe.transform(X_te)
+
+    sets = usable_sets(F_tr)
     if args.quick:
         sets = dict(list(sets.items())[:3])
-
     models = {**model_catalog.get_model_menu("standard"),
               **model_catalog.get_model_menu("log")}
-
     total = len(sets) * len(models)
     print(f"  {len(sets)} feature sets x {len(models)} models = {total} configurations\n")
 
-    tracker = ModelTracker()
-    done = 0
-    started = time.time()
-
+    rows, done, started = [], 0, time.time()
     for set_name, feats in sets.items():
-        Xtr, Xte = X_train[feats], X_test[feats]
+        A, B = F_tr[feats], F_va[feats]
         for model_name, engine in models.items():
             done += 1
-            # Impute (direction_8 is undefined for trips with no net movement)
-            # and scale -- both fitted on train only, inside the pipeline.
-            # Scaling is harmless for trees and matches the champion pipeline.
-            pipe = Pipeline([
-                ("imputer", SimpleImputer(strategy="median")),
-                ("scaler", StandardScaler()),
-                ("model", engine),
-            ])
-            t0 = time.time()
+            pipe = build_pipeline(engine)
             try:
-                pipe.fit(Xtr, y_train)
-                y_pred = pipe.predict(Xte)
-            except Exception as exc:  # keep the sweep going, record nothing
-                print(f"  [{done}/{total}] {set_name} x {model_name} FAILED: {exc}")
+                pipe.fit(A, y_tr)
+                pred = pipe.predict(B)
+            except Exception as exc:
+                print(f"  [{done:3}/{total}] {set_name} x {model_name} FAILED: {exc}")
                 continue
-            tracker.add_entry(
-                model_name=f"{set_name}_{model_name}",
-                model_obj=None,          # objects are not needed downstream
-                features_name=set_name,
-                features_list=feats,
-                y_true=y_test,
-                y_pred=y_pred,
-                description=model_name,
-            )
-            mae = tracker.results[-1]["MAE"]
-            elapsed = time.time() - started
-            eta = elapsed / done * (total - done)
+            rows.append({"Model": f"{set_name}_{model_name}", "Features Name": set_name,
+                         "Description": model_name, "Features Count": len(feats),
+                         "val_MAE": mean_absolute_error(y_va, pred),
+                         "val_R2": r2_score(y_va, pred)})
+            eta = (time.time() - started) / done * (total - done)
             print(f"  [{done:3}/{total}] {set_name:22} {model_name:18} "
-                  f"MAE={mae:7.2f}  {time.time()-t0:5.1f}s  ETA {eta/60:4.1f}min",
-                  flush=True)
+                  f"val MAE={rows[-1]['val_MAE']:7.2f}  ETA {eta/60:4.1f}min", flush=True)
 
-    results = tracker.get_results().sort_values("MAE").reset_index(drop=True)
-    OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    results.to_csv(OUT_PATH, index=False)
+    results = pd.DataFrame(rows).sort_values("val_MAE").reset_index(drop=True)
+    runs_path = OUT / f"model_runs_{args.split}.csv"
+    results.to_csv(runs_path, index=False)
+    print(f"\nWritten: {runs_path.relative_to(PROJECT_ROOT)}  ({len(results)} configurations)")
 
-    print(f"\nDone in {(time.time()-started)/60:.1f} min -- {len(results)} runs")
-    print(f"Written: {OUT_PATH.relative_to(PROJECT_ROOT)}")
-    print("\nTop 5:")
-    print(results.head(5)[["Model", "MAE", "R2", "Features Name", "Features Count"]].to_string(index=False))
+    # ── shortlist: repeated CV on train, so the ranking carries a spread ────
+    print(f"\nRepeated {CV_SPLITS}-fold x{CV_REPEATS} CV on the top {SHORTLIST} "
+          f"(the val gaps up here are small enough to be noise):")
+    cv = RepeatedKFold(n_splits=CV_SPLITS, n_repeats=CV_REPEATS, random_state=42)
+    shortlist = []
+    for _, r in results.head(SHORTLIST).iterrows():
+        feats = sets[r["Features Name"]]
+        pipe = build_pipeline(models[r["Description"]])
+        scores = -cross_val_score(pipe, F_tr[feats], y_tr, cv=cv,
+                                  scoring="neg_mean_absolute_error", n_jobs=-1)
+        shortlist.append({"Model": r["Model"], "val_MAE": r["val_MAE"],
+                          "cv_mean": scores.mean(), "cv_std": scores.std()})
+        print(f"  {r['Model']:46} val {r['val_MAE']:7.2f}   "
+              f"CV {scores.mean():7.2f} +/- {scores.std():.2f}")
+
+    # ── the one test evaluation ────────────────────────────────────────────
+    best = results.iloc[0]
+    feats = sets[best["Features Name"]]
+    pipe = build_pipeline(models[best["Description"]])
+    pipe.fit(F_tr[feats], y_tr)
+    test_pred = pipe.predict(F_te[feats])
+    test_mae = mean_absolute_error(y_te, test_pred)
+
+    final = {"split": args.split, "selected_on": "val", "model": best["Model"],
+             "features": best["Features Name"], "n_features": int(best["Features Count"]),
+             "val_MAE": float(best["val_MAE"]), "test_MAE": float(test_mae),
+             "test_R2": float(r2_score(y_te, test_pred)),
+             "test_rows": int(len(y_te)),
+             "median_residual": float(np.median(y_te.values - test_pred)),
+             "mean_residual": float((y_te.values - test_pred).mean()),
+             "shortlist_cv": shortlist}
+    final_path = OUT / f"final_{args.split}.json"
+    final_path.write_text(json.dumps(final, indent=2) + "\n")
+
+    print(f"\nSelected on val: {best['Model']}")
+    print(f"  val  MAE {best['val_MAE']:.2f}s")
+    print(f"  test MAE {test_mae:.2f}s   (scored once, {len(y_te):,} rows)")
+    print(f"  median residual {final['median_residual']:+.2f}s | "
+          f"mean residual {final['mean_residual']:+.2f}s")
+    print(f"Written: {final_path.relative_to(PROJECT_ROOT)}")
+    print(f"\nTotal {(time.time()-started)/60:.1f} min")
     return 0
 
 

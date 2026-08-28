@@ -15,13 +15,13 @@ BLOCK_TEMPORAL_DAILY = ['hour', 'day_of_week', 'is_weekend', 'is_rushhour']
 BLOCK_TEMPORAL_SEASONAL = ['month', 'is_rainy_season', 'is_summer_holiday']
 
 # Hypothese: Bestimmte Viertel und Richtungen sind chronisch verstopft.
-BLOCK_SPATIAL_CITY = ['dist_to_center', 'pickup_cluster', 'direction_8']
+BLOCK_SPATIAL_CITY = ['dist_to_center', 'pickup_cluster', 'direction_deg']
 
 # Hypothese: Der Flughafen folgt einer völlig eigenen Logik.
-BLOCK_SPATIAL_AIRPORT = ['airport_From Airport', 'airport_To Airport', 'is_airport_trip']
+BLOCK_SPATIAL_AIRPORT = ['is_airport_pickup', 'is_airport_dropoff', 'is_airport_trip']
 
 # Hypothese: Die berechnete Fließgeschwindigkeit ist der beste Stau-Proxy.
-BLOCK_TRAFFIC_SPEED = ['est_speed_kmh', 'planned_efficiency', 'center_impact_score']
+BLOCK_TRAFFIC_SPEED = ['estimated_speed_kmh', 'planned_efficiency', 'center_impact_score']
 
 # Hypothese: Verschiedene Anbieter haben unterschiedliche Abwicklungszeiten.
 BLOCK_VENDOR = ['vendor_Quito', 'vendor_Quito Cabify Lite', 'vendor_Quito Cabify Executive']
@@ -46,7 +46,7 @@ features_catalog = {
 
     # "The Sharp Predictor": Fokus auf Geo-Intelligenz und Geschwindigkeit
     "champion_geo_speed": (
-        ['distance_km', 'est_speed_kmh'] + 
+        ['distance_km', 'estimated_speed_kmh'] + 
         BLOCK_SPATIAL_CITY + 
         BLOCK_SPATIAL_AIRPORT + 
         ['is_rushhour']
@@ -65,38 +65,38 @@ features_catalog = {
 
     # 1. Urban Pulse: Konzentriert sich auf den täglichen Stau-Rhythmus
     "mix_urban_pulse": [
-        'distance_km', 'is_rushhour', 'pickup_cluster', 'est_speed_kmh'
+        'distance_km', 'is_rushhour', 'pickup_cluster', 'estimated_speed_kmh'
     ],
 
     # 2. Airport Expert: Nur Features, die am Flughafen wirklich "ziehen"
     "mix_airport_expert": [
-        'distance_km', 'airport_From Airport', 'direction_8', 'planned_efficiency'
+        'distance_km', 'is_airport_pickup', 'direction_deg', 'planned_efficiency'
     ],
 
     # 3. Topo-Direction: Fokus auf die Geografie von Quito (Berghänge/Zentrum)
     "mix_topo_direction": [
-        'distance_km', 'dist_to_center', 'direction_8', 'center_impact_score'
+        'distance_km', 'dist_to_center', 'direction_deg', 'center_impact_score'
     ],
 
     # 4. Environment: Wetter, Zeit und genereller Flow
     "mix_environment": [
-        'distance_km', 'is_rainy_season', 'hour', 'is_weekend', 'est_speed_kmh'
+        'distance_km', 'is_rainy_season', 'hour', 'is_weekend', 'estimated_speed_kmh'
     ],
 
     # --- DEINE CHAMPIONS (Bleiben als Referenz) ---
     "champion_geo_speed": [
-        'distance_km', 'est_speed_kmh', 'pickup_cluster', 
-        'direction_8', 'airport_From Airport', 'is_rushhour'
+        'distance_km', 'estimated_speed_kmh', 'pickup_cluster', 
+        'direction_deg', 'is_airport_pickup', 'is_rushhour'
     ],
 
     # --- MODERNE MIXE ---
-    "champion_geo_speed": ['distance_km', 'est_speed_kmh', 'pickup_cluster', 'direction_8', 'airport_From Airport', 'is_rushhour'],
-    "mix_urban_pulse": ['distance_km', 'is_rushhour', 'pickup_cluster', 'est_speed_kmh'],
-    "mix_topo_direction": ['distance_km', 'dist_to_center', 'direction_8', 'center_impact_score'],
+    "champion_geo_speed": ['distance_km', 'estimated_speed_kmh', 'pickup_cluster', 'direction_deg', 'is_airport_pickup', 'is_rushhour'],
+    "mix_urban_pulse": ['distance_km', 'is_rushhour', 'pickup_cluster', 'estimated_speed_kmh'],
+    "mix_topo_direction": ['distance_km', 'dist_to_center', 'direction_deg', 'center_impact_score'],
     
     # --- KORRIGIERTE LEGACY KATALOGE ---
     "smart_interactions": ['distance_km', 'planned_efficiency', 'weighted_rush_dist', 'center_impact_score', 'is_airport_trip'],
-    "efficiency_proxy": ['distance_km', 'est_speed_kmh'],
+    "efficiency_proxy": ['distance_km', 'estimated_speed_kmh'],
 
     "base_physics": ['distance_km'],
     
@@ -104,7 +104,7 @@ features_catalog = {
     
     "spatial_structure": ['distance_km', 'dist_to_center', 'is_airport_trip'],
     
-    "efficiency_proxy": ['distance_km', 'est_speed_kmh'],
+    "efficiency_proxy": ['distance_km', 'estimated_speed_kmh'],
     
     "hybrid_smart": [
         'distance_km', 
@@ -113,7 +113,7 @@ features_catalog = {
         'is_weekend', 
         'dist_to_center', 
         'is_airport_trip',
-        'est_speed_kmh'
+        'estimated_speed_kmh'
     ],
     
     "full_seasonal": [
@@ -124,7 +124,7 @@ features_catalog = {
         'is_rainy_season', 
         'is_summer_holiday', 
         'dist_to_center', 
-        'est_speed_kmh'
+        'estimated_speed_kmh'
     ],
     
     "smart_interactions": [
@@ -140,13 +140,13 @@ features_catalog = {
         'trip_estimated', 'distance_km', 'hour', 'day_of_week', 'month', 
         'is_midday_peak', 'is_morning_low', 'is_weekend', 'is_rainy_season', 
         'is_summer_holiday', 'dist_to_center', 'is_airport_trip', 'haversine_dist_km', 
-        'est_speed_kmh', 'planned_efficiency', 'weighted_rush_dist', 'center_impact_score'
+        'estimated_speed_kmh', 'planned_efficiency', 'weighted_rush_dist', 'center_impact_score'
     ],
 
     "141_Champion_Full": [
         'distance_km', 'trip_estimated', 'dist_to_center', 
         'is_midday_peak', 'is_morning_low', 'is_weekend', 
-        'is_rainy_season', 'is_airport_trip', 'est_speed_kmh',
+        'is_rainy_season', 'is_airport_trip', 'estimated_speed_kmh',
         'haversine_dist_km', 'pickup_latitude', 'pickup_longitude',
         'dropoff_latitude', 'dropoff_longitude'
     ],
@@ -154,7 +154,7 @@ features_catalog = {
     "145_Stable_Hybrid": [
         'distance_km', 'is_midday_peak', 'is_morning_low', 
         'is_weekend', 'dist_to_center', 'is_airport_trip', 
-        'est_speed_kmh'
+        'estimated_speed_kmh'
     ],
     
     "165_Minimal": [
@@ -162,7 +162,7 @@ features_catalog = {
     ],
     
     "Recovery_Test": [
-        'distance_km', 'trip_estimated', 'dist_to_center', 'is_midday_peak', 'est_speed_kmh'
+        'distance_km', 'trip_estimated', 'dist_to_center', 'is_midday_peak', 'estimated_speed_kmh'
     ],
 
     "geo": [
@@ -187,7 +187,7 @@ features_catalog = {
     ], 
                  
     "mixed_engineered": [
-        'est_speed_kmh', 'planned_efficiency', 'weighted_rush_dist', 'center_impact_score'
+        'estimated_speed_kmh', 'planned_efficiency', 'weighted_rush_dist', 'center_impact_score'
     ]
     
 }
