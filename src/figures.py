@@ -42,6 +42,61 @@ PATHS = {
 
 DPI = 150
 
+# ── Chart style ────────────────────────────────────────────────────────────
+# Categorical slots 1 and 2 of the workspace default palette, validated for
+# colour-vision deficiency against the light chart surface (worst adjacent
+# CVD dE 24.7, normal-vision dE 33.6, both well clear of the floors).
+# Charts are exported as PNG for the public/ views, so identity never rests on
+# colour alone -- every multi-series chart also carries a legend or direct
+# labels.
+PALETTE = {
+    "blue":   "#2a78d6",   # slot 1 -- the default single series
+    "orange": "#eb6834",   # slot 2 -- the second series
+    "muted":  "#b8b7b1",   # de-emphasised marks ("highlight one, grey the rest")
+    "grid":   "#e6e5e1",
+    "ink":    "#0b0b0b",
+    "ink_2":  "#52514e",
+    "surface": "#fcfcfb",
+}
+
+# Single-hue sequential ramp (blue, light -> dark) for magnitude encodings.
+SEQUENTIAL = ["#cde2fb", "#9ec5f4", "#6da7ec", "#3987e5", "#256abf", "#184f95", "#0d366b"]
+
+
+def apply_style() -> None:
+    """Shared look for every chart that ends up in public/img/.
+
+    Thin marks, a hairline solid grid one shade off the surface, no top/right
+    spines. Call once per notebook, after the imports.
+    """
+    import matplotlib as mpl
+
+    mpl.rcParams.update({
+        "figure.facecolor": PALETTE["surface"],
+        "axes.facecolor": PALETTE["surface"],
+        "axes.edgecolor": PALETTE["grid"],
+        "axes.labelcolor": PALETTE["ink_2"],
+        "axes.titlecolor": PALETTE["ink"],
+        "axes.titlesize": 12,
+        "axes.titleweight": "medium",
+        "axes.labelsize": 10,
+        "axes.spines.top": False,
+        "axes.spines.right": False,
+        "axes.grid": True,
+        "grid.color": PALETTE["grid"],
+        "grid.linewidth": 0.8,
+        "grid.linestyle": "-",          # never dashed -- dashes read as "threshold"
+        "xtick.color": PALETTE["ink_2"],
+        "ytick.color": PALETTE["ink_2"],
+        "xtick.labelsize": 9,
+        "ytick.labelsize": 9,
+        "axes.axisbelow": True,      # grid never draws over the marks
+        "legend.frameon": False,
+        "legend.fontsize": 9,
+        "lines.linewidth": 2.0,
+        "font.size": 10,
+    })
+
 _MARK = "_figures_autosaved"
 
 _state = {
