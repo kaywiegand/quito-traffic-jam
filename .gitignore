@@ -3,7 +3,10 @@
 # ── Daten ──────────────────────────────────────────────────────────────────
 data/raw/
 data/interim/
-data/processed/
+data/processed/*
+# Sweep-Ergebnis ist ein Textartefakt (32 KB), kein Datensatz -- versioniert,
+# damit 04_evaluating.ipynb nach einem Clone sofort lauffaehig ist.
+!data/processed/model_runs.csv
 data/*.csv
 data/*.parquet
 *.feather
