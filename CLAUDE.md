@@ -13,7 +13,7 @@
 | Typ | DS — Data Science (Regression) |
 | Herkunft | StackFuel-Übungsaufgabe (Modul 3, Kapitel 3) — Datenbasis und Aufgabenstellung fremd vorgegeben, Umsetzung eigenständig |
 | Stack | pandas · numpy · scikit-learn (Linear/Lasso/Ridge, RandomForest, GradientBoosting, SVR, KMeans) · joblib |
-| Status | 🔴 cleanup nötig |
+| Status | Phase 4 — Portfolio-Case in Arbeit (Fundament und Analyse stehen, `public/` fehlt noch) |
 
 ---
 

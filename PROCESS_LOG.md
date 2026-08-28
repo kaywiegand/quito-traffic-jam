@@ -87,8 +87,8 @@ Metriken, Findings, Outputs gehören in Notebooks/Code — nicht hier.
   - Die Roh-Physik-Baseline im README verwies auf `base_physics` — ein Set mit nur *einem*
     Feature. Das beschriebene "Distanz + geschätzte Zeit" ist `baseline_pure`.
   - Der Vorsprung des ausgelieferten Modells kommt aus der Modellgrösse, nicht aus dem
-    Target-Capping in `03_modelling` — `clip(upper=3000)` greift nie (max. Trainingswert 1929 s).
-    Gemessen, nicht vermutet. Toter Code, Notiz für die Aufräum-Phase.
+    Target-Capping in `03_modelling` — das Capping greift auf diesen Daten nie (Beleg im
+    Notebook). Gemessen, nicht vermutet. Toter Code, als BACKLOG #19 erfasst.
 - **Neu:** `src/figures.py` — Figure-Export nach `public/img/`, portiert aus zh-tram-flow
   (`config.py::auto_export`). Fängt sowohl `plt.show()` als auch Inline-Backend-Flush ab, weil
   6 der 25 Charts in Zellen ohne `plt.show()` entstehen. 7 Testfälle grün.

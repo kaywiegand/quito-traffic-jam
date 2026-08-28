@@ -3,13 +3,45 @@ requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "Verkehrsaufkommen-Quito"
+name = "quito-traffic-jam"
 version = "0.1.0"
-description = "Data Science Projekt mit sauberer Struktur"
-dependencies = []
+description = "Predicting how long a taxi sits still in Quito's gridlock traffic — regression on 15,657 trips"
+requires-python = ">=3.11"
+dependencies = [
+    "pandas>=2.2",
+    "numpy>=1.26",
+    "scikit-learn>=1.5",
+    "pyarrow>=15.0",       # parquet I/O for data/
+    "seaborn>=0.13",
+    "matplotlib>=3.8",
+    "statsmodels>=0.14",   # robust scale (MAD) in 01_exploring
+    "joblib>=1.4",
+    "ipython>=8.0",        # figures.py hooks the inline backend's flush
+]
+
+[project.optional-dependencies]
+notebooks = ["jupyterlab>=4.0"]
+# Optional in 03_modelling -- skipped automatically on systems where it will not
+# initialise (Mac without libomp).
+boost = ["xgboost>=2.0"]
 
 [tool.setuptools]
 package-dir = {"" = "src"}
+# The analysis modules sit flat in src/ and are imported by bare name
+# (`from cleaning import clean_data`), so they must be declared explicitly --
+# packages.find below only picks up src/wgnd/.
+py-modules = [
+    "cleaning",
+    "config_features_catalog",
+    "config_models_catalog",
+    "features",
+    "features_1",
+    "figures",
+    "sampling",
+    "utils",
+    "utils_export",
+    "utils_tracker",
+]
 
 [tool.setuptools.packages.find]
 where = ["src"]

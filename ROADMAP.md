@@ -19,8 +19,8 @@ Git-Repo existierte bis zu dieser Session.
 - [x] Phase 0 — Fundament nachrüsten (CLAUDE.md · PROCESS_LOG.md · ROADMAP.md · BACKLOG.md · eigenes Git-Repo)
 - [x] Phase 1 — Audit (`/project-review`) — Verdict NEIN, Cleanup als Top-Priorität
 - [x] Phase 2 — Cleanup: Notebook-Duplikate konsolidiert, Root-Junk entfernt, `exports/` aufgeräumt
-- [ ] Phase 3 — README + Notebook-Struktur auf Portfolio-Standard heben
-- [ ] Phase 4 — Portfolio-Case (`/project-case`)
+- [x] Phase 3 — README + Notebook-Struktur auf Portfolio-Standard heben (2026-08-28)
+- [ ] Phase 4 — Portfolio-Case: Notebook-Cleanup → Chart-Export nach `public/img/` → `/project-case`
 
 ---
 

@@ -5,7 +5,7 @@
 ![Python](https://img.shields.io/badge/Python-3-blue)
 ![scikit--learn](https://img.shields.io/badge/scikit--learn-Regression-orange)
 ![Type](https://img.shields.io/badge/Type-Data%20Science-lightgrey)
-![Status](https://img.shields.io/badge/Status-Phase%203%20in%20progress-yellow)
+![Status](https://img.shields.io/badge/Status-Phase%204%20portfolio%20case-yellow)
 
 ---
 
@@ -124,9 +124,12 @@ Reproduce the sweep with `python3 scripts/run_sweep.py` (~26 min); results land 
 ```bash
 git clone git@github.com:kaywiegand/quito-traffic-jam.git
 cd quito-traffic-jam
-pip install -e .
+pip install -e ".[notebooks]"
 jupyter lab
 ```
+
+Optional: `pip install -e ".[notebooks,boost]"` adds XGBoost, which `03_modelling`
+uses when it is importable and skips otherwise.
 
 > **Note:** `data/data_train.csv` is a curated exercise dataset and is not included in this repo. Trained models (`models/*.pkl`) are also excluded via `.gitignore` — regenerate them by running `03_modelling.ipynb`.
 
