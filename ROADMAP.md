@@ -20,7 +20,8 @@ Git-Repo existierte bis zu dieser Session.
 - [x] Phase 1 — Audit (`/project-review`) — Verdict NEIN, Cleanup als Top-Priorität
 - [x] Phase 2 — Cleanup: Notebook-Duplikate konsolidiert, Root-Junk entfernt, `exports/` aufgeräumt
 - [x] Phase 3 — README + Notebook-Struktur auf Portfolio-Standard heben (2026-08-28)
-- [ ] Phase 4 — Portfolio-Case: Notebook-Cleanup → Chart-Export nach `public/img/` → `/project-case`
+- [x] Phase 4 — Methodik überarbeitet, finale Pipeline gebaut, Abgabe-Vorhersage erzeugt (2026-08-29)
+- [ ] Phase 5 — Portfolio-Case: `slides` → `report` → GitHub Pages
 
 ---
 

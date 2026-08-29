@@ -12,11 +12,11 @@
 name:       Quito Traffic Jam
 slug:       quito-traffic-jam
 type:       DS
-stage:      Phase 4 — Analyse abgeschlossen und reproduzierbar, Portfolio-Layer im Aufbau
+stage:      Abgeschlossen — Pipeline liefert, Abgabe-Vorhersage erzeugt und bewertet
 target:     wait_sec — Sekunden, die ein Taxi während einer Fahrt im Stillstand steht
-stack:      Python · pandas · scikit-learn · joblib · Matplotlib/Seaborn · Jupyter
+stack:      Python · pandas · scikit-learn · joblib · Matplotlib · Jupyter
 period:     Juni 2016 – August 2017
-rows:       15.657 Fahrten (12.525 Train / 3.132 Test)
+rows:       15.657 Fahrten Training · 1.566 Testset · 1.635 Zieldatenset
 notebooks:  5
 findings:   6
 dashboard:  — (für dieses Projekt nicht gebaut)
@@ -27,15 +27,17 @@ dashboard:  — (für dieses Projekt nicht gebaut)
 ## Storyline
 
 ```
-thesis:     Das Modell ist 28 % besser als der beste triviale Schätzer, aber es unterschätzt
-            die Wartezeit systematisch — im Mittel um 68 s, auf dem längsten Distanz-Quartil
-            um 113 s.
-hook:       Die Kennzahl sagt 140 s Fehler. Die Fehleranalyse sagt: der Fehler hat eine Richtung.
-proof:      280 Läufe über 28 Feature-Sets × 10 Modell-Konfigurationen → Plateau bei 140 s →
-            Residuen einseitig verteilt → Bias wächst monoton mit der Fahrtdistanz.
-so_what:    Die Bias-Korrektur ist billiger und wirksamer als jede weitere Modellrunde. Für eine
-            Fahrgast-Anzeige ist eine verlässlich zu optimistische Schätzung schlechter als eine,
-            die streut.
+thesis:     Die App kann Fahrgästen sagen, dass sie stehen werden — aber nicht auf die
+            Sekunde. Die Aufgabe fragt, ob eine einfache lineare Regression mit 164,09 s
+            Fehler zu unterbieten ist. Ja, um 15 % — und dann ist mit diesen Daten Schluss.
+hook:       280 Modellvarianten von linearer Regression bis Gradient Boosting landen im
+            selben Vier-Sekunden-Band. Nicht die Modelle sind am Ende, sondern die Daten.
+proof:      Zielmarke 164,09 s → gebaute Pipeline 138,94 s auf einem Datensatz, dessen
+            Werte während der Modellierung unbekannt waren → 280 Läufe konvergieren →
+            Route und Verkehrslage fehlen in den Daten.
+so_what:    Nicht weiter am Modell schrauben, sondern die Anzeige ehrlich machen: eine
+            Spanne statt eines Sekundenwerts, und die fehlenden Signale beim
+            Data-Engineering-Team anfragen.
 ```
 
 ---
@@ -43,72 +45,76 @@ so_what:    Die Bias-Korrektur ist billiger und wirksamer als jede weitere Model
 ## Problem
 
 ```
-kpi_name:   MAE der Wartezeit-Prognose
-kpi_ist:    140,47 s (ausgeliefertes Modell auf dem Testsplit)
-kpi_soll:   195,06 s (Median-Baseline — der zu schlagende Referenzwert)
-kpi_gap:    −54,59 s bzw. −28 %
+kpi_name:   MAE der Wartezeit-Prognose auf dem Zieldatenset
+kpi_ist:    138,94 s (gebaute Pipeline)
+kpi_soll:   164,09 s (Referenzwert aus der Aufgabenstellung)
+kpi_gap:    −25,15 s bzw. −15,3 %
 problem_statement: |
   Eine Taxi-App in Quito will Fahrgästen vorab sagen, wie lange sie auf der Fahrt im
-  Stillstand stehen werden. Für das Unternehmen sind Staufahrten doppelt teuer: der Fahrpreis
-  hängt an der Distanz, nicht an der Zeit, und eine unterschätzte Fahrtdauer beschädigt die
-  wahrgenommene Qualität. Der beste triviale Schätzer — immer den Median vorhersagen — liegt
-  195,06 s daneben. Die Frage ist, wie viel davon sich mit Feature Engineering und Modellwahl
-  wirklich zurückholen lässt, und ob der verbleibende Fehler zufällig oder gerichtet ist.
+  Stillstand stehen werden — damit sie sich einstellen können und die Fahrt positiver
+  erleben. Für das Unternehmen sind Staufahrten zusätzlich unattraktiv, weil nach Strecke
+  abgerechnet wird und nicht nach Zeit. Die Aufgabenstellung nennt einen Referenzwert, den
+  es zu unterbieten gilt: eine einfache lineare Regression erreicht 164,09 s mittleren
+  absoluten Fehler bei einem R² von 0,08.
 ```
 
 ---
 
 ## Key Findings
 
-### F1 — Der Fehler hat eine Richtung
+### F1 — Die Zielmarke ist unterboten
 ```
-finding:   Das Modell unterschätzt die Wartezeit systematisch statt zufällig zu streuen —
-           Folge der nicht korrigierten Rücktransformation des log1p-Ziels.
-number:    +68,46 s mittlerer vorzeichenbehafteter Fehler
-source:    04_evaluating.ipynb — Error Analysis
-```
-
-### F2 — Der Bias wächst mit der Distanz
-```
-finding:   Über die Distanz-Quartile steigen Fehler und Verzerrung monoton. Gerade bei den
-           langen Fahrten, bei denen eine Prognose am meisten wert wäre, ist sie am
-           unzuverlässigsten und am zu optimistischsten.
-number:    Q1 90,06 s MAE / +51,13 s Bias → Q4 216,55 s MAE / +112,83 s Bias
-source:    04_evaluating.ipynb — Error Analysis
+finding:   Die gebaute Pipeline schlägt den Referenzwert der Aufgabe deutlich und den
+           ersten eigenen Anlauf ebenfalls — bewertet auf einem Datensatz, dessen echte
+           Werte während der Modellierung nicht vorlagen.
+number:    138,94 s gegen 164,09 s Referenz und 152,61 s Erstversuch
+source:    notebooks/05_pipeline.ipynb
 ```
 
-### F3 — Plateau bei rund 140 Sekunden
+### F2 — Bei 140 Sekunden ist Schluss, unabhängig vom Modell
 ```
-finding:   Völlig verschiedene Algorithmen landen auf demselben Boden. Die Streuung zwischen
-           SVR, Gradient Boosting und Random Forest ist kleiner als der Abstand zum
-           nächstbesten Feature-Set.
+finding:   280 Kombinationen aus 28 Feature-Sets und 10 Modellkonfigurationen landen im
+           selben schmalen Band. Lineare Regression, SVR, Random Forest und Gradient
+           Boosting trennen weniger als vier Sekunden.
 number:    6 von 280 Läufen unter 145 s
-source:    04_evaluating.ipynb — Model Stability
+source:    notebooks/04_evaluating.ipynb — Model Stability
 ```
 
-### F4 — Die Ziel-Transformation ist der grösste einzelne Hebel
+### F3 — Die Daten kennen die Fahrt nicht, nur ihre Endpunkte
 ```
-finding:   Das log1p-transformierte Ziel entscheidet mehr als die Modellwahl — allerdings nicht
-           pauschal: den linearen Modellen schadet es.
-number:    bestes Ergebnis ohne Log-Target 147,49 s, mit 140,75 s; Linear/Ridge +4,2 s
-source:    04_evaluating.ipynb — Top 10 Runs
-```
-
-### F5 — Vierzehn konstruierte Features reichen aus
-```
-finding:   Das kompakte Champion-Set erreicht dasselbe wie der volle Satz. Die sieben
-           zusätzlichen Spalten bringen nichts Messbares.
-number:    141_Champion_Full (14 Features) 140,80 s vs. all (21 Features) 140,75 s
-source:    04_evaluating.ipynb — Feature Group Impact
+finding:   Stillstand entsteht auf einer bestimmten Strasse zu einer bestimmten Zeit.
+           Der Datensatz enthält Start, Ziel und eine Fahrzeitschätzung — weder die
+           gefahrene Route noch die Verkehrslage. Das erklärt das Plateau.
+number:    52,7 s Gewinn über der Baseline, davon 28,5 s allein aus der vorhandenen
+           Fahrzeitschätzung
+source:    notebooks/04_evaluating.ipynb — Signal Ablation
 ```
 
-### F6 — Mehr Spalten können schaden
+### F4 — MAE ist nicht die Metrik, die das Produkt braucht
 ```
-finding:   Bei gleichem Spalten-Budget verdrängen One-Hot-Vendor-IDs und Cluster-Kennungen
-           Features, die tatsächlich tragen. Reine Zeit-Features erklären für sich genommen
-           praktisch nichts.
-number:    champion_all_in 151,54 s bei 21 Spalten; temporal-only-Sets R² ≈ 0,01
-source:    04_evaluating.ipynb — Feature Group Impact
+finding:   MAE wird vom Median minimiert, also ist die Hälfte aller Schätzungen zu
+           niedrig. Ein auf das 80. Perzentil trainiertes Modell hat die schlechtere
+           Kennzahl und hält seine Zusage deutlich häufiger.
+number:    Zusage gehalten in 80,3 % statt 53,1 % der Fahrten
+source:    notebooks/04_evaluating.ipynb — Quantile Trade-off
+```
+
+### F5 — Die Rangliste der Modelle ist Rauschen
+```
+finding:   Wiederholte Kreuzvalidierung zeigt eine Streuung, die grösser ist als die
+           Abstände zwischen den besten Kandidaten. Validierung und Kreuzvalidierung
+           küren unterschiedliche Sieger.
+number:    ± 3 s Streuung bei unter 3 s Abstand in den Top 6
+source:    notebooks/04_evaluating.ipynb — Model Stability
+```
+
+### F6 — Vierzehn konstruierte Features reichen
+```
+finding:   Das kompakte Feature-Set erreicht dasselbe wie der volle Satz. Zusätzliche
+           Spalten wie Anbieter-Kennungen verdrängen Features, die tragen, statt etwas
+           beizusteuern.
+number:    14 Features 141,06 s gegen 21 Features 140,25 s; mit Anbieter-Kennungen 147,40 s
+source:    notebooks/04_evaluating.ipynb — Feature Group Impact
 ```
 
 ---
@@ -116,37 +122,39 @@ source:    04_evaluating.ipynb — Feature Group Impact
 ## Model Results
 
 ```
-algorithm:      Random Forest (500 Bäume, max_depth=25) in TransformedTargetRegressor (log1p/expm1)
+algorithm:      GradientBoostingRegressor in TransformedTargetRegressor (log1p/expm1)
 target:         wait_sec
 metric:         MAE (Mean Absolute Error)
-split_strategy: zufälliger 80/20-Split (random_state=42) — kein temporaler Split, siehe Limitations
-train_rows:     12.525
-test_rows:      3.132
+split_strategy: train_test_split(test_size=0.1, random_state=42) — laut Aufgabenstellung
+train_rows:     14.091
+test_rows:      1.566
+aim_rows:       1.635
 ```
 
 ### Baseline Benchmark
 
-| Modell | Logik | MAE |
-|---|---|---|
-| Mittelwert | immer 304 s vorhersagen | 205,45 s |
-| **Median** | **immer 222 s vorhersagen** | **195,06 s ← Referenz** |
+| Modell | Logik | MAE | R² |
+|---|---|---|---|
+| Median | immer 222 s vorhersagen | 188,79 s | −0,085 |
+| **Referenz der Aufgabe** | **lineare Regression mit Ausreisser-Entfernung** | **164,09 s** | **0,080 ← Ziel** |
 
 ### Model Progression
 
-| Modell | Features | Test-MAE | vs. Baseline | Datenbedarf |
+| Stand | Features | MAE Zieldatenset | R² | vs. Referenz |
 |---|---|---|---|---|
-| Median-Baseline | — | 195,06 s | — | keiner |
-| Roh-Physik (`baseline_pure`) | 2 | 160,74 s | −34,32 s | Distanz + geschätzte Fahrzeit |
-| bester Sweep-Lauf (`GBM_Standard_Log` auf `all`) | 21 | 140,75 s | −54,31 s | + Geo, Zeit, Saison, abgeleitete Physik |
-| **ausgeliefert (RF 500, `max_depth=25`, Log-Ziel)** | **14** | **140,47 s** | **−54,59 s** | dieselben Signale, kompakter |
+| Median-Baseline | — | 188,79 s | −0,085 | +24,70 s |
+| Referenz der Aufgabe | wenige | 164,09 s | 0,080 | — |
+| Erstversuch (März 2026) | 14 | 152,61 s | 0,212 | −11,48 s |
+| **Gebaute Pipeline (August 2026)** | **21** | **138,94 s** | **0,322** | **−25,15 s** |
 
 ```
-best_model:     Random Forest 500 Bäume, max_depth=25, log1p-Ziel, champion_14-Features
-best_metric:    140,47 s MAE — entspricht 62 % der Median-Wartezeit von 225 s
-key_insight:    trip_estimated trägt 22,5 % der Feature Importance, distance_m 15,1 %,
-                haversine_dist_km 14,7 % — zusammen mehr als die Hälfte. is_airport_trip
-                trägt praktisch nichts (nur 1 von 3.132 Testfahrten).
-mbe:            +68,46 s — das Modell sagt durchgängig zu niedrige Werte voraus
+best_model:     GradientBoosting, 300 Bäume, log1p-Ziel, 21 Features
+best_metric:    138,94 s MAE auf dem Zieldatenset · 135,70 s auf dem vorgeschriebenen Testset
+key_insight:    trip_estimated trägt 46,8 % der Feature Importance. Die vorhandene
+                Fahrzeitschätzung ist das stärkste Signal — die konstruierten Features
+                sind mit ihr grösstenteils redundant.
+mbe:            Median-Residuum +8,90 s. Das mittlere Residuum von +59,69 s ist die
+                Schiefe der Zielverteilung, nicht eine Drift des Modells.
 ```
 
 ---
@@ -154,21 +162,27 @@ mbe:            +68,46 s — das Modell sagt durchgängig zu niedrige Werte vora
 ## Figures
 
 ```yaml
+result:
+  - ../img/benchmark-scoreboard.png     # Zielmarke, Erstversuch, neue Pipeline
+  - ../img/convergence-plateau.png      # 280 Läufe sortiert, Boden bei 140 s
+
 exploration:
   - ../img/target-distribution.png      # Rechtsschiefe des Ziels, roh und nach log1p
-  - ../img/wait-vs-distance.png         # Grundbeziehung Distanz zu Wartezeit, r = 0,42
+  - ../img/wait-vs-distance.png         # Grundbeziehung Distanz zu Wartezeit
 
 model:
-  - ../img/champion-feature-importance.png  # Feature Importance des ausgelieferten Modells
-  - ../img/log-target-effect.png            # Wirkung der Ziel-Transformation je Algorithmus
-  - ../img/feature-set-progression.png      # Bestes MAE je Feature-Set
-  - ../img/model-feature-matrix.png         # Modelle × Feature-Sets, Konvergenz
-  - ../img/convergence-plateau.png          # alle 280 Läufe sortiert, Boden bei 140 s
+  - ../img/feature-set-progression.png  # Bestes MAE je Feature-Set
+  - ../img/log-target-effect.png        # Wirkung der Ziel-Transformation je Algorithmus
+  - ../img/model-feature-matrix.png     # Modelle × Feature-Sets, Konvergenz
+  - ../img/champion-feature-importance.png
+  - ../img/signal-ablation.png          # woher das Signal kommt
 
-error:
-  - ../img/error-by-distance.png        # MAE und Bias je Distanz-Quartil
-  - ../img/error-by-segment.png         # MAE je Binär-Flag des Modells
-  - ../img/residual-distribution.png    # Residuen-Verteilung, einseitig
+method:
+  - ../img/cv-uncertainty.png           # Streuung schluckt die Rangfolge
+  - ../img/split-comparison.png         # zufälliger gegen temporalen Split
+  - ../img/residual-diagnosis.png       # Schiefe gegen echte Drift
+  - ../img/error-by-distance.png        # Fehler je Distanz-Quartil
+  - ../img/quantile-tradeoff.png        # MAE gegen Quantil-Modell
 ```
 
 ---
@@ -177,30 +191,29 @@ error:
 
 ```
 r1:
-  title:  Rücktransformations-Bias korrigieren
-  detail: Der Mittelwert der Residuen liegt bei +68,46 s, weil expm1 den Erwartungswert der
-          Rücktransformation verzerrt. Eine Smearing-Korrektur nach Duan ist ein
-          Nachverarbeitungsschritt ohne Neutraining und adressiert genau den Fehler, der
-          Fahrgästen auffällt.
-
-r2:
-  title:  Als Spanne anzeigen, nicht als Punktwert
-  detail: Bei 140 s mittlerem Fehler auf 225 s Median-Wartezeit trägt eine Sekundenangabe eine
-          Genauigkeit vor, die sie nicht hat. Ein Intervall, das mit der Fahrtdistanz breiter
-          wird, bildet die tatsächliche Unsicherheit ab — der Fehler auf dem längsten Quartil
+  title:  Als Spanne anzeigen, nicht als Sekundenwert
+  detail: Bei 139 s mittlerem Fehler auf 228 s Median trägt eine Sekundenangabe eine
+          Genauigkeit vor, die sie nicht hat. Ein Intervall, das mit der Fahrtdistanz
+          breiter wird, bildet die Unsicherheit ab — der Fehler auf dem längsten Quartil
           ist mehr als doppelt so gross wie auf dem kürzesten.
 
+r2:
+  title:  Auf das 80. Perzentil optimieren statt auf den Mittelwert
+  detail: Eine Zusage, die in der Hälfte der Fälle zu niedrig ausfällt, taugt nicht als
+          Versprechen. Ein Quantil-Modell hält sie in vier von fünf Fahrten, bei
+          schlechterer Kennzahl. Welche Zahl zählt, entscheidet der Anwendungsfall.
+
 r3:
-  title:  Feature-Katalog entschlacken
-  detail: Vendor-One-Hots und reine Zeit-Sets kosten Leistung statt sie zu bringen. Der
-          14-Spalten-Satz erreicht dasselbe wie 21 Spalten und ist billiger zu pflegen und
-          zu erklären.
+  title:  Fehlende Signale beim Data-Engineering-Team anfragen
+  detail: Die Aufgabe stellt diese Frage ausdrücklich. Es fehlen die gefahrene Route, die
+          Verkehrslage zum Fahrtzeitpunkt und die Strassenkategorie. Ohne sie ist das
+          Plateau bei 140 s nicht zu unterschreiten, mit welchem Modell auch immer.
 
 r4:
-  title:  Nicht weiter tunen, sondern Datenlage verbessern
-  detail: 280 Läufe über zehn Modell-Konfigurationen landen in einem Band von unter 4 s. Der
-          nächste sinnvolle Schritt sind zusätzliche Signale — Live-Verkehrslage,
-          Ereigniskalender, Strassenkategorie — nicht mehr Modellkomplexität.
+  title:  Mehrjährige Daten für eine belastbare Saison-Aussage
+  detail: Vierzehn Monate reichen nicht, um Periode und Jahreszeit zu trennen. Ein
+          temporaler Testabschnitt fällt zwangsläufig in eine Jahreszeit — in diesem Fall
+          in eine ohne einen einzigen Regenzeit-Tag.
 ```
 
 ---
@@ -208,16 +221,16 @@ r4:
 ## Research Opportunities
 <!-- VIEWS: storyview, techview -->
 
-- **Temporaler Split statt zufälligem.** Die Daten decken 14 Monate ab, aufgeteilt wurde mit
-  `train_test_split(random_state=42)`. Damit sieht das Modell dieselben Monate in Training und
-  Test, und die Saison-Features lassen sich nicht auf Übertragbarkeit in eine spätere Periode
-  prüfen.
-- **Getrennter Validierungssplit.** Alle 280 Läufe wurden gegen dasselbe Testset bewertet und
-  der Champion danach ausgewählt. Der berichtete Wert ist dadurch optimistisch.
-- **Flughafenfahrten.** `is_airport_trip` ist mit einer einzigen Fahrt im Testset nicht
-  bewertbar. Entweder die Schwelle weiten oder das Feature streichen.
-- **Modell-Katalog schliessen.** Die ausgelieferte Konfiguration steht in keinem Katalog —
-  Sweep-Leaderboard und ausgeliefertes Modell sind dadurch nicht direkt vergleichbar.
+- **Getrennter Validierungssplit war nachträglich nötig.** Der erste Durchgang wählte das
+  beste von 280 Modellen auf demselben Testset aus, auf dem er es berichtete. Nachgemessen
+  kostete das 0,62 s beim zufälligen und 0,00 s beim temporalen Split — das Vorgehen war
+  falsch, der Schaden gering, weil die Kandidaten stark korreliert sind.
+- **Flughafenfahrten sind nicht auswertbar.** Nur 25 von 15.657 Fahrten berühren den
+  Flughafen, obwohl die Aufgabenstellung ihn hervorhebt.
+- **Das Tempolimit aus der Aufgabe blieb ungenutzt.** Die Bereinigung filtert bei 120 km/h
+  und entfernt damit 2 Zeilen; das genannte Stadtlimit von 50 km/h beträfe 488.
+- **Smearing-Korrektur nach der Rücktransformation** wurde nicht angewandt und wäre der
+  saubere Weg, wenn statt des Medians der Erwartungswert gebraucht wird.
 
 ---
 
@@ -225,8 +238,8 @@ r4:
 
 ```
 generated_by:    /project-case story
-generated_at:    2026-08-28
-summary_version: 1
+generated_at:    2026-08-29
+summary_version: 2
 portfolio_check: ✅ passed
 report_html:     ❌ pending
 slides_html:     ❌ pending

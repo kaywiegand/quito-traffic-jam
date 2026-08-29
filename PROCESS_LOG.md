@@ -97,3 +97,35 @@ Metriken, Findings, Outputs gehören in Notebooks/Code — nicht hier.
   Zahlen dort zu korrigieren wäre verlorene Arbeit.
 - Nächster Schritt: `/project-review` komplett, Notebooks und Struktur aufräumen — danach
   `/project-case`.
+
+## 2026-08-29 — Methodik-Überarbeitung + finale Pipeline
+
+- **Auslöser:** Beim Schreiben der Story fiel auf, dass der abgenommene Kernbefund
+  ("systematische Unterschätzung um 68 s") ein Artefakt sein könnte. Nachgerechnet: MAE wird
+  vom bedingten Median minimiert, `log1p`/`expm1` liefert näherungsweise den Median, und bei
+  rechtsschiefem Ziel ist ein positiver mittlerer Residuenwert damit zwangsläufig. Die
+  tatsächliche Modell-Drift liegt bei rund 9 s statt 68 s.
+- **Sieben methodische Punkte eingearbeitet** (Details und Zahlen in den Notebooks):
+  kanonisches Feature-Modul mit fit/transform statt Leakage pro Aufruf · temporaler Split
+  zusätzlich zum zufälligen · Drei-Wege-Protokoll mit Auswahl auf Validierung · wiederholte
+  CV für Streuungsmasse · korrigierte Fehler-Diagnostik · Ablation zur Datendecke ·
+  Quantil-Modell als nutzungsgerechte Metrik.
+- **Zwei Vorhersagen von mir waren falsch und wurden durch Messung korrigiert:** Der
+  temporale Split liefert nicht die schlechtere, sondern die bessere Zahl (sein Testfenster
+  ist reine Trockenzeit). Und die Auswahl auf dem Testset kostete nicht mehrere Sekunden,
+  sondern 0,62 s beim zufälligen und 0,00 s beim temporalen Split.
+- **Kay-Einwand, der den Case gerettet hat:** "Schau doch mal in die initiale
+  Aufgabenstellung." Die ergänzten `docs/info.md` und `docs/help.md` zeigen, dass die
+  Aufgabe nie nach Erkenntnissen über Quitos Verkehr fragte, sondern nach einer
+  wiederholbaren Pipeline mit einer konkreten Zielmarke.
+- **Drei Lücken gegenüber der Aufgabenstellung geschlossen:** Split war mit `test_size=0.2`
+  statt der vorgeschriebenen `0.1` gefahren · die geforderte Orchestrierungsfunktion fehlte
+  vollständig · die Abgabe-Vorhersage wurde nie erzeugt. Alle drei erledigt, siehe
+  `notebooks/05_pipeline.ipynb`.
+- **Ergebnis gegen die Zielmarke der Aufgabe** (Zahlen im Notebook): Referenz unterboten,
+  ebenso der eigene erste Anlauf vom März. Bewertet gegen echte Werte, die während der
+  Modellierung nicht vorlagen.
+- **Weitere Funde aus dem Aufgaben-Audit:** Tempolimit-Angaben der Aufgabe (50/70 km/h) im
+  Cleaning nicht abgebildet (BACKLOG #26) · `apply_sampling` nirgends verwendet (#27) ·
+  Lizenzangabe im README war falsch, Daten stehen unter CC BY-SA 4.0 mit Namensnennung.
+- Nächster Schritt: `/project-case slides` (Tabelle zur Abnahme), dann `report`, dann Pages.
