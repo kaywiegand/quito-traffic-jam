@@ -7,6 +7,8 @@ data/processed/*
 # Sweep-Ergebnis ist ein Textartefakt (32 KB), kein Datensatz -- versioniert,
 # damit 04_evaluating.ipynb nach einem Clone sofort lauffaehig ist.
 !data/processed/model_runs.csv
+# Die Abgabe-Vorhersage laut Aufgabenstellung -- Liefergegenstand, kein Datensatz.
+!data/processed/predictions_aim.csv
 data/*.csv
 data/*.parquet
 *.feather
