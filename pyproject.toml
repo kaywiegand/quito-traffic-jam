@@ -35,12 +35,8 @@ py-modules = [
     "config_features_catalog",
     "config_models_catalog",
     "features",
-    "features_1",
     "figures",
-    "sampling",
-    "utils",
-    "utils_export",
-    "utils_tracker",
+    "pipeline",
 ]
 
 [tool.setuptools.packages.find]

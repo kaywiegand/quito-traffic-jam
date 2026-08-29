@@ -129,3 +129,31 @@ Metriken, Findings, Outputs gehören in Notebooks/Code — nicht hier.
   Cleaning nicht abgebildet (BACKLOG #26) · `apply_sampling` nirgends verwendet (#27) ·
   Lizenzangabe im README war falsch, Daten stehen unter CC BY-SA 4.0 mit Namensnennung.
 - Nächster Schritt: `/project-case slides` (Tabelle zur Abnahme), dann `report`, dann Pages.
+
+## 2026-08-29 — Aufräumen vor dem Review
+
+- **`src/` von 11 auf 6 Module.** Gelöscht: `sampling.py`, `utils_tracker.py`,
+  `utils_export.py` (nirgends importiert), `features_1.py` (nach Migration der Notebooks),
+  `__init__.py` (leer, liess `src` fälschlich wie ein Paket aussehen). `utils.py` enthielt nur
+  die Quito-Grenzen und eine ungenutzte Funktion — Grenzen sind jetzt in `cleaning.py`.
+- **`03_modelling` und `04_evaluating` auf die ausgelieferte Pipeline migriert.** Beide
+  beschrieben noch den alten Random-Forest-Champion, während `05_pipeline` das
+  Gradient-Boosting-Modell ausliefert. Jetzt erzählen alle sechs Notebooks dasselbe Modell
+  auf demselben vorgeschriebenen Split.
+- **`04_evaluating` komplett neu gebaut statt geflickt.** Die Analyse-Zellen lasen noch das
+  alte Schema (`MAE` statt `val_MAE`), zwei Zellen erzeugten Charts, die es nicht mehr gibt,
+  und — der eigentliche Fehler — **fünf neue Charts lagen in `public/img/`, ohne dass eine
+  Zelle sie erzeugte**. Jetzt gilt: jeder Chart im Portfolio-Layer hat eine erzeugende
+  Notebook-Zelle, maschinell geprüft.
+- **Artefakte entfernt:** `taxi_champion_141.pkl` (230 MB, abgelöst durch 2,25 MB),
+  `champion_features.pkl`, `data/processed/model_runs.csv` (alter Sweep),
+  `notebooks/Initial-Models-Featrues-All.csv` (Vor-Log-Target-Snapshot, nicht
+  reproduzierbar), `src/Verkehrsaufkommen_Quito.egg-info` (alter Paketname).
+- **Meta-Files:** `pyproject.toml` `py-modules` auf die sechs verbliebenen Module,
+  `CLAUDE.md` Pfad zu `docs/info.md` korrigiert und Baustellen-Abschnitt auf den realen
+  Stand, README-Verweis auf die neuen Sweep-Dateien.
+- **Verifiziert:** alle sechs Module importieren, alle vier Skripte parsen, Pipeline liefert
+  end-to-end 1.635 Vorhersagen, kein Notebook verweist auf Gelöschtes, keine leere Code-Zelle.
+- Offen bleibt die Repo-Grösse: `01_exploring.ipynb` ist mit 10,7 MB der einzige schwere
+  Brocken (26 eingebettete EDA-Charts), siehe BACKLOG #24.
+- Nächster Schritt: `/project-review` auf dem aufgeräumten Stand, danach `/project-case slides`.

@@ -1,5 +1,12 @@
-from utils import QUITO
-import wgnd as wg 
+from collections import namedtuple
+
+import wgnd as wg
+
+# City bounds from the assignment (docs/info.md): only trips inside this box are
+# considered relevant for the prediction. Previously in a separate utils module
+# that held nothing else anyone used.
+CityBounds = namedtuple("CityBounds", ["name", "lat_min", "lat_max", "lon_min", "lon_max"])
+QUITO = CityBounds("Quito", -0.4, 0.05, -78.6, -78.3)
 
 
 def get_logic_outlier_mask(df, min_dist=1500, max_wait=600):

@@ -101,7 +101,7 @@ cross-validation pick different winners; the choice costs 0.62s.
 The full sweep is reproducible with `python3 scripts/run_sweep.py --split temporal` (~25 min);
 `scripts/make_splits.py` builds the splits it needs.
 
-Reproduce the sweep with `python3 scripts/run_sweep.py` (~26 min); results land in `data/processed/model_runs.csv`.
+Reproduce the sweep with `python3 scripts/run_sweep.py` (~26 min); results land in `data/processed/model_runs_<split>.csv`.
 
 ---
 

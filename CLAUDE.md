@@ -46,7 +46,7 @@ wird sie übersprungen — genau so entstand die Schema-Drift im Telefonica-Case
 ## Zielvariable
 
 `wait_sec` — Dauer, die ein Taxi in Quito im Stillstand im Verkehr verbringt (Sekunden).
-Aufgabenstellung im Detail: `info.md` (StackFuel-Original, nicht verändern).
+Aufgabenstellung im Detail: `docs/info.md` und `docs/help.md` (StackFuel-Original, nicht verändern).
 
 ---
 
@@ -55,12 +55,6 @@ Aufgabenstellung im Detail: `info.md` (StackFuel-Original, nicht verändern).
 - `src/wgnd/` ist ein lokaler Fork des `wgnd-toolkit` — kollidiert mit dem externen Package.
   Konsolidierung ist als **Workspace-BACKLOG #24** gebündelt über mehrere Projekte erfasst,
   hier **nicht** einzeln anfassen.
-- `notebooks/` ist aufgeräumt (Cleanup-Session 2026-07-11): `outdated/`, Scratch-Kopien und
-  `Test Analyse.ipynb` sind weg, Referenzversion je Analyseschritt ist `00`–`04`.
-  Offen ist die Struktur *innerhalb* von `02_processing.ipynb` — dort liegen Modelling-Zellen
-  und rund zwei Dutzend leere Zellen in einem Notebook, das laut Untertitel Cleaning und
-  Feature Engineering macht (BACKLOG #16).
-- Zwei Feature-Module nebeneinander: `src/features.py` (passt zu `config_features_catalog.py`,
-  liefert `est_speed_kmh`) und `src/features_1.py` (liefert `estimated_speed_kmh`, erzeugt die
-  Champion-Spalten). Nicht raten welches — `04_evaluating` und der Champion nutzen `features_1`,
-  der Sweep nutzt `features`. Konsolidierung ist BACKLOG #14.
+- Sonst nichts Offenes von Gewicht: `src/` ist auf sechs Module konsolidiert, alle Notebooks
+  laufen gegen dieselbe Pipeline (`src/pipeline.py`), jeder Chart in `public/img/` wird von
+  einer Notebook-Zelle erzeugt.
