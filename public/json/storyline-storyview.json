@@ -1,0 +1,579 @@
+{
+  "meta": {
+    "project": "Quito Traffic Jam",
+    "period": "Juni 2016 – August 2017",
+    "author": "Kay Wiegand",
+    "github": "kaywiegand/quito-traffic-jam",
+    "presentation_title": "Der komplette Projektverlauf",
+    "audience": "Data Peers · Portfolio",
+    "duration_minutes": 12,
+    "closing_links": [
+      {
+        "href": "../notebooks/",
+        "label": "Notebooks"
+      }
+    ]
+  },
+  "chapters": [
+    {
+      "nav_label": "Einstieg",
+      "nav_tick_label": "Einstieg",
+      "slides": [
+        {
+          "role": "title",
+          "layout": "L6",
+          "title": "Quito Traffic Jam",
+          "subtitle": [
+            "Wie lange steht ein Taxi in Quito im Stau?",
+            "Data-Science-Projekt | Juni 2016 – August 2017"
+          ],
+          "content": [
+            {
+              "type": "figures",
+              "items": [
+                {
+                  "value": "15.657",
+                  "label": "Taxifahrten im Datensatz",
+                  "sentiment": "neutral"
+                },
+                {
+                  "value": "280",
+                  "label": "getestete Modellkonfigurationen",
+                  "sentiment": "neutral"
+                },
+                {
+                  "value": "138,94 s",
+                  "label": "mittlerer Fehler der Prognose",
+                  "sentiment": "neutral"
+                },
+                {
+                  "value": "−15,3 %",
+                  "label": "gegenüber der Zielmarke",
+                  "sentiment": "positive"
+                }
+              ]
+            },
+            {
+              "type": "view_teaser",
+              "label": "Detailed Description",
+              "description": "Der gesamte Weg vom Auftrag über die Datengrenzen bis zu den Empfehlungen. Portfolio-Vollansicht."
+            }
+          ]
+        },
+        {
+          "title": "Agenda",
+          "content": [
+            {
+              "type": "agenda",
+              "items": [
+                "Der Auftrag und die Messlatte",
+                "Was die Daten hergeben — und was nicht",
+                "Modellsuche über 280 Konfigurationen",
+                "Das Ergebnis gegen die Zielmarke",
+                "Methodische Prüfungen",
+                "Grenzen und Empfehlungen"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nav_label": "Auftrag",
+      "nav_tick_label": "Auftrag",
+      "slides": [
+        {
+          "title": "Der Auftrag",
+          "subtitle": "Eine Taxi-App in Quito will Fahrgäste vorwarnen",
+          "content": [
+            {
+              "type": "statement",
+              "layout": "wide",
+              "text": "Wer vorher weiss, dass er im Stau stehen wird, erlebt die Fahrt weniger schlecht."
+            },
+            {
+              "type": "box_grid",
+              "items": [
+                {
+                  "text": "<strong>Fahrgast</strong><br>Kann sich auf lange Fahrtdauern einstellen, statt überrascht zu werden."
+                },
+                {
+                  "text": "<strong>Unternehmen</strong><br>Staufahrten sind unattraktiv — abgerechnet wird nach Strecke, nicht nach Zeit."
+                },
+                {
+                  "text": "<strong>Zielgrösse</strong><br><code>wait_sec</code> — Sekunden, die das Fahrzeug während der Fahrt komplett stillsteht."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Die Messlatte steht in der Aufgabe",
+          "subtitle": "Eine einfache lineare Regression als Referenz",
+          "content": [
+            {
+              "type": "figures",
+              "items": [
+                {
+                  "value": "164,09 s",
+                  "label": "mittlerer Fehler der Referenz",
+                  "sentiment": "warning"
+                },
+                {
+                  "value": "0,08",
+                  "label": "Bestimmtheitsmass der Referenz",
+                  "sentiment": "warning"
+                },
+                {
+                  "value": "222 s",
+                  "label": "Median-Wartezeit im Datensatz",
+                  "sentiment": "neutral"
+                }
+              ]
+            },
+            {
+              "type": "statement",
+              "layout": "wide",
+              "text": "„Kannst du diesen Wert unterbieten?“ — die Aufgabenstellung formuliert das Ziel selbst."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nav_label": "Daten",
+      "nav_tick_label": "Daten",
+      "slides": [
+        {
+          "title": "Der Datensatz",
+          "content": [
+            {
+              "type": "comparison_table",
+              "columns": [
+                "Eigenschaft",
+                "Wert"
+              ],
+              "rows": [
+                {
+                  "cells": [
+                    "Fahrten",
+                    "15.657"
+                  ]
+                },
+                {
+                  "cells": [
+                    "Spalten",
+                    "11, davon 1 Zielgrösse"
+                  ]
+                },
+                {
+                  "cells": [
+                    "Zeitraum",
+                    "Juni 2016 – August 2017"
+                  ]
+                },
+                {
+                  "cells": [
+                    "Gebiet",
+                    "Quito, Stadt und Randbezirke inklusive Flughafen"
+                  ]
+                },
+                {
+                  "cells": [
+                    "Nach Bereinigung",
+                    "98,8 % der Zeilen erhalten"
+                  ]
+                },
+                {
+                  "cells": [
+                    "Quelle",
+                    "Kaggle, Mario Navas, CC BY-SA 4.0"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Was die Daten kennen — und was nicht",
+          "subtitle": "Der Grund für alles, was danach kommt",
+          "content": [
+            {
+              "type": "contrasts",
+              "items": [
+                {
+                  "topic": "Wo die Fahrt beginnt und endet",
+                  "assumption": "Vorhanden — Koordinaten für Start und Ziel",
+                  "finding": "Sagt nichts darüber, welche Strasse genommen wurde"
+                },
+                {
+                  "topic": "Wie lange sie planmässig dauert",
+                  "assumption": "Vorhanden — geschätzte Fahrzeit ohne Verkehr",
+                  "finding": "Stärkstes Einzelsignal, aber eine fremde Schätzung"
+                },
+                {
+                  "topic": "Wie voll die Strasse war",
+                  "assumption": "Nicht vorhanden",
+                  "finding": "Genau das erzeugt den Stillstand"
+                },
+                {
+                  "topic": "Welche Route gefahren wurde",
+                  "assumption": "Nicht vorhanden",
+                  "finding": "Zwei Fahrten mit gleichen Endpunkten können völlig verschieden verlaufen"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nav_label": "Exploration",
+      "nav_tick_label": "Exploration",
+      "slides": [
+        {
+          "title": "Die Zielgrösse ist rechtsschief",
+          "content": [
+            {
+              "type": "chart_refs",
+              "layout": "image_left",
+              "items": [
+                {
+                  "source": "target-distribution",
+                  "label": "Verteilung von wait_sec, roh und nach log1p",
+                  "caption": "Der Median liegt bei 222 s, der Mittelwert bei 304 s. Ein Training auf der Rohskala würde seine Kapazität auf wenige Extremfahrten verwenden.<br><br>Nach der Log-Transformation ist die Verteilung annähernd symmetrisch — das ist der Grund, warum das transformierte Ziel später den grössten einzelnen Sprung bringt."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Distanz erklärt einen Teil, nicht das Ganze",
+          "content": [
+            {
+              "type": "chart_refs",
+              "layout": "image_left",
+              "items": [
+                {
+                  "source": "wait-vs-distance",
+                  "label": "Fahrtdistanz gegen Wartezeit",
+                  "caption": "Die Korrelation liegt bei r = 0,42. Längere Fahrten stehen länger, aber die Streuung ist bei jeder Distanz gewaltig.<br><br>Zwei Fahrten über dieselben fünf Kilometer unterscheiden sich um Minuten — je nachdem, welche Strasse und welche Tageszeit. Genau diese Information fehlt."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nav_label": "Modell",
+      "nav_tick_label": "Modell",
+      "slides": [
+        {
+          "title": "Konstruierte Features bringen 20 Sekunden",
+          "content": [
+            {
+              "type": "chart_refs",
+              "layout": "image_left",
+              "items": [
+                {
+                  "source": "feature-set-progression",
+                  "label": "Bestes Ergebnis je Feature-Set",
+                  "caption": "Von der reinen Physik — Distanz und geschätzte Fahrzeit — zu den konstruierten Sets sind es rund 20 Sekunden.<br><br>Danach passiert nichts mehr: die beiden besten Sets liegen weniger als eine Sekunde auseinander, obwohl eines 14 und das andere 21 Spalten hat."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Die Ziel-Transformation ist der grösste Hebel",
+          "content": [
+            {
+              "type": "chart_refs",
+              "layout": "image_left",
+              "items": [
+                {
+                  "source": "log-target-effect",
+                  "label": "Wirkung des log1p-Ziels je Algorithmus",
+                  "caption": "Beim SVR sind es 19 Sekunden Gewinn, bei Gradient Boosting knapp 7.<br><br>Bei den linearen Modellen kehrt sich der Effekt um: sie werden um 4 Sekunden schlechter. Die Transformation hilft Modellen, die eine umverteilte Fehlerfläche ausnutzen können, und schadet denen, die eine Gerade hindurchlegen."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Bei 140 Sekunden ist Schluss",
+          "content": [
+            {
+              "type": "chart_refs",
+              "layout": "image_left",
+              "items": [
+                {
+                  "source": "convergence-plateau",
+                  "label": "Alle 280 Läufe, nach Fehler sortiert",
+                  "caption": "Sechs von 280 Konfigurationen kommen unter 145 Sekunden. Lineare Regression, SVR, Random Forest und Gradient Boosting trennen an der Spitze weniger als vier Sekunden.<br><br>Wenn völlig verschiedene Verfahren auf denselben Boden fallen, liegt die Grenze nicht am Verfahren."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nav_label": "Ergebnis",
+      "nav_tick_label": "Ergebnis",
+      "slides": [
+        {
+          "title": "Die Antwort auf die Frage der Aufgabe",
+          "subtitle": "Bewertet gegen Werte, die während der Modellierung nicht vorlagen",
+          "content": [
+            {
+              "type": "chart_refs",
+              "layout": "image_left",
+              "items": [
+                {
+                  "source": "benchmark-scoreboard",
+                  "label": "Mittlerer Fehler auf dem Abschluss-Testset",
+                  "caption": "Die gebaute Pipeline unterbietet die Referenz der Aufgabe um 15,3 % und den ersten eigenen Anlauf vom März um 9,0 %.<br><br>Gemessen auf 1.635 Fahrten, deren echte Werte erst nach der Projektbesprechung vorlagen. Auf dem vorgeschriebenen Testsplit sind es 135,70 s bei einem Bestimmtheitsmass von 0,3673."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Besser — und trotzdem grob",
+          "content": [
+            {
+              "type": "figures",
+              "items": [
+                {
+                  "value": "138,94 s",
+                  "label": "mittlerer Fehler",
+                  "sentiment": "neutral"
+                },
+                {
+                  "value": "228 s",
+                  "label": "Median-Wartezeit",
+                  "sentiment": "neutral"
+                },
+                {
+                  "value": "61 %",
+                  "label": "Fehler im Verhältnis zum Median",
+                  "sentiment": "warning"
+                }
+              ]
+            },
+            {
+              "type": "statement",
+              "layout": "lead_copy",
+              "text": "Für eine Vorwarnung reicht es. Für eine Sekundenangabe nicht.",
+              "copy": "Ein Fehler von gut zwei Minuten auf einen Median von knapp vier Minuten trägt eine Genauigkeit vor, die das Modell nicht hat. Die Konsequenz steht in den Empfehlungen — und sie betrifft die Anzeige, nicht das Modell."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nav_label": "Methodik",
+      "nav_tick_label": "Methodik",
+      "slides": [
+        {
+          "title": "Das Protokoll",
+          "subtitle": "Auswählen und berichten sind zwei verschiedene Jobs",
+          "content": [
+            {
+              "type": "sections",
+              "layout": "columns",
+              "numbered": true,
+              "items": [
+                {
+                  "label": "Train",
+                  "points": [
+                    "14.091 Fahrten",
+                    "Alle 280 Konfigurationen werden hier trainiert"
+                  ]
+                },
+                {
+                  "label": "Validierung",
+                  "points": [
+                    "Alle 280 werden hier gemessen",
+                    "Hier fällt die Auswahl"
+                  ]
+                },
+                {
+                  "label": "Test",
+                  "points": [
+                    "Genau einmal angefasst",
+                    "Liefert die berichtete Zahl"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "statement",
+              "layout": "wide",
+              "text": "Der erste Durchgang hat den Sieger auf demselben Testset gekürt, auf dem er ihn berichtet hat."
+            }
+          ]
+        },
+        {
+          "title": "Woher das Signal kommt",
+          "content": [
+            {
+              "type": "chart_refs",
+              "layout": "image_left",
+              "items": [
+                {
+                  "source": "signal-ablation",
+                  "label": "Ablation gegen die Median-Baseline",
+                  "caption": "Von rund 53 Sekunden Gewinn über der Baseline liefert die bereits vorhandene Fahrzeitschätzung allein etwa 28.<br><br>Sie wegzulassen kostet aber nur rund 8 Sekunden — Schätzung und konstruierte Features sind grösstenteils redundant. Das Modell verpackt keine fremde Schätzung neu, aber die eigene Wertschöpfung ist kleiner, als die Gesamtzahl vermuten lässt."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nav_label": "Grenzen",
+      "nav_tick_label": "Grenzen",
+      "slides": [
+        {
+          "title": "Lange Fahrten sind schwerer",
+          "content": [
+            {
+              "type": "chart_refs",
+              "layout": "image_left",
+              "items": [
+                {
+                  "source": "error-by-distance",
+                  "label": "Fehler je Distanz-Quartil",
+                  "caption": "Der mittlere absolute Fehler steigt von 74 auf 220 Sekunden — längere Fahrten bieten mehr Gelegenheit, im Stau zu stehen, und streuen entsprechend.<br><br>Die Verzerrung wächst deutlich schwächer mit: von +8 auf +26 Sekunden. Der Grossteil des scheinbaren Anstiegs ist wieder die Schiefe, nicht das Modell."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "MAE ist für das Produkt die falsche Metrik",
+          "content": [
+            {
+              "type": "chart_refs",
+              "layout": "image_left",
+              "items": [
+                {
+                  "source": "quantile-tradeoff",
+                  "label": "MAE-Modell gegen Quantil-Modell",
+                  "caption": "MAE wird vom Median minimiert — die Hälfte aller Schätzungen liegt damit zu niedrig. Für eine Zusage an einen wartenden Fahrgast ist das die falsche Zielfunktion.<br><br>Ein auf das 80. Perzentil trainiertes Modell hat die deutlich schlechtere Kennzahl und hält seine Zusage in vier von fünf Fahrten statt in gut der Hälfte."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Was dieses Projekt nicht beantwortet",
+          "content": [
+            {
+              "type": "box_grid",
+              "items": [
+                {
+                  "text": "<strong>Saisonale Übertragbarkeit</strong><br>14 Monate reichen nicht, um Periode und Jahreszeit zu trennen."
+                },
+                {
+                  "text": "<strong>Flughafenfahrten</strong><br>Nur 25 von 15.657 Fahrten berühren ihn — nicht auswertbar, obwohl die Aufgabe ihn hervorhebt."
+                },
+                {
+                  "text": "<strong>Erwartungswert statt Median</strong><br>Eine Smearing-Korrektur nach der Rücktransformation wurde nicht angewandt."
+                },
+                {
+                  "text": "<strong>Die eigentliche Ursache</strong><br>Ohne Route und Verkehrslage bleibt der Boden bei 140 Sekunden, mit welchem Modell auch immer."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nav_label": "Empfehlungen",
+      "nav_tick_label": "Empfehlungen",
+      "slides": [
+        {
+          "title": "Empfehlungen",
+          "subtitle": "Drei betreffen das Produkt, eine das Data-Engineering-Team",
+          "content": [
+            {
+              "type": "recommendations",
+              "items": [
+                {
+                  "category": "Anzeige",
+                  "title": "Spanne statt Sekundenwert",
+                  "points": [
+                    "Ein Intervall, das mit der Fahrtdistanz breiter wird",
+                    "Der Fehler im längsten Quartil ist dreimal so gross wie im kürzesten"
+                  ]
+                },
+                {
+                  "category": "Zielfunktion",
+                  "title": "Auf das 80. Perzentil optimieren",
+                  "points": [
+                    "Eine Zusage, die in der Hälfte der Fälle zu niedrig ist, taugt nicht als Versprechen",
+                    "Kostet Kennzahl, gewinnt Verlässlichkeit"
+                  ]
+                },
+                {
+                  "category": "Datenbedarf",
+                  "title": "Fehlende Signale anfragen",
+                  "points": [
+                    "Gefahrene Route, Verkehrslage zum Fahrtzeitpunkt, Strassenkategorie",
+                    "Ohne sie ist der Boden bei 140 Sekunden nicht zu unterschreiten"
+                  ]
+                },
+                {
+                  "category": "Datenbasis",
+                  "title": "Mehrjährige Daten für Saison-Aussagen",
+                  "points": [
+                    "Ein temporaler Testabschnitt fällt sonst immer in eine Jahreszeit",
+                    "Im vorliegenden Fall in eine ohne einen einzigen Regenzeit-Tag"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nav_label": "Ende",
+      "nav_tick_label": "Ende",
+      "slides": [
+        {
+          "role": "closing",
+          "layout": "split",
+          "title": "Quito Traffic Jam",
+          "subtitle": "Wie lange steht ein Taxi in Quito im Stau?<br>Data-Science-Projekt | Juni 2016 – August 2017",
+          "closing_primary_link": {
+            "label": "Notebooks durchsuchen",
+            "href": "../notebooks/",
+            "target": "_blank"
+          },
+          "closing_extra_links": [
+            {
+              "label": "LinkedIn-Profil",
+              "href": "https://www.linkedin.com/in/kaywiegand/",
+              "target": "_blank"
+            }
+          ],
+          "content": [
+            {
+              "type": "statement",
+              "layout": "lead_copy",
+              "text": "Die Grenze lag nicht am Modell",
+              "copy": "Die Aufgabe fragte, ob 164 Sekunden zu unterbieten sind. Die Antwort ist ja, um 15 Prozent. Der lehrreichere Teil war die Feststellung, dass 280 Modellvarianten auf demselben Boden landen — und dass der nächste Fortschritt aus Daten kommen muss, die es noch nicht gibt."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

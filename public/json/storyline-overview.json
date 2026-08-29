@@ -1,0 +1,258 @@
+{
+  "meta": {
+    "project": "Quito Traffic Jam",
+    "period": "Juni 2016 – August 2017",
+    "author": "Kay Wiegand",
+    "github": "kaywiegand/quito-traffic-jam",
+    "presentation_title": "Ergebnis & Empfehlungen",
+    "audience": "HR · Business · Stakeholder",
+    "duration_minutes": 5,
+    "closing_links": [
+      {
+        "href": "../notebooks/",
+        "label": "Notebooks"
+      }
+    ]
+  },
+  "chapters": [
+    {
+      "nav_label": "Einstieg",
+      "nav_tick_label": "Einstieg",
+      "slides": [
+        {
+          "role": "title",
+          "layout": "L6",
+          "title": "Quito Traffic Jam",
+          "subtitle": [
+            "Wie lange steht ein Taxi in Quito im Stau?",
+            "Data-Science-Projekt | Juni 2016 – August 2017"
+          ],
+          "content": [
+            {
+              "type": "figures",
+              "items": [
+                {
+                  "value": "138,94 s",
+                  "label": "mittlerer Fehler der Prognose",
+                  "sentiment": "neutral"
+                },
+                {
+                  "value": "−15,3 %",
+                  "label": "gegenüber der Zielmarke der Aufgabe",
+                  "sentiment": "positive"
+                },
+                {
+                  "value": "1.635",
+                  "label": "Fahrten im Abschluss-Testset",
+                  "sentiment": "neutral"
+                }
+              ]
+            },
+            {
+              "type": "view_teaser",
+              "label": "Basic Information",
+              "description": "Ergebnis und Handlungsempfehlungen für Stakeholder. Die kürzeste Fassung, ohne Methodik."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nav_label": "Auftrag",
+      "nav_tick_label": "Auftrag",
+      "slides": [
+        {
+          "title": "Der Auftrag",
+          "subtitle": "Eine Taxi-App in Quito will Fahrgäste vorwarnen",
+          "content": [
+            {
+              "type": "statement",
+              "layout": "wide",
+              "text": "Wer vorher weiss, dass er im Stau stehen wird, erlebt die Fahrt weniger schlecht."
+            },
+            {
+              "type": "box_grid",
+              "items": [
+                {
+                  "text": "<strong>Fahrgast</strong><br>Kann sich auf lange Fahrtdauern einstellen, statt überrascht zu werden."
+                },
+                {
+                  "text": "<strong>Unternehmen</strong><br>Staufahrten sind unattraktiv — abgerechnet wird nach Strecke, nicht nach Zeit."
+                },
+                {
+                  "text": "<strong>Zielgrösse</strong><br><code>wait_sec</code> — Sekunden, die das Fahrzeug während der Fahrt komplett stillsteht."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Die Messlatte steht in der Aufgabe",
+          "subtitle": "Eine einfache lineare Regression als Referenz",
+          "content": [
+            {
+              "type": "figures",
+              "items": [
+                {
+                  "value": "164,09 s",
+                  "label": "mittlerer Fehler der Referenz",
+                  "sentiment": "warning"
+                },
+                {
+                  "value": "0,08",
+                  "label": "Bestimmtheitsmass der Referenz",
+                  "sentiment": "warning"
+                },
+                {
+                  "value": "222 s",
+                  "label": "Median-Wartezeit im Datensatz",
+                  "sentiment": "neutral"
+                }
+              ]
+            },
+            {
+              "type": "statement",
+              "layout": "wide",
+              "text": "„Kannst du diesen Wert unterbieten?“ — die Aufgabenstellung formuliert das Ziel selbst."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nav_label": "Ergebnis",
+      "nav_tick_label": "Ergebnis",
+      "slides": [
+        {
+          "title": "Die Antwort auf die Frage der Aufgabe",
+          "subtitle": "Bewertet gegen Werte, die während der Modellierung nicht vorlagen",
+          "content": [
+            {
+              "type": "chart_refs",
+              "layout": "image_left",
+              "items": [
+                {
+                  "source": "benchmark-scoreboard",
+                  "label": "Mittlerer Fehler auf dem Abschluss-Testset",
+                  "caption": "Die gebaute Pipeline unterbietet die Referenz der Aufgabe um 15,3 % und den ersten eigenen Anlauf vom März um 9,0 %.<br><br>Gemessen auf 1.635 Fahrten, deren echte Werte erst nach der Projektbesprechung vorlagen. Auf dem vorgeschriebenen Testsplit sind es 135,70 s bei einem Bestimmtheitsmass von 0,3673."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Besser — und trotzdem grob",
+          "content": [
+            {
+              "type": "figures",
+              "items": [
+                {
+                  "value": "138,94 s",
+                  "label": "mittlerer Fehler",
+                  "sentiment": "neutral"
+                },
+                {
+                  "value": "228 s",
+                  "label": "Median-Wartezeit",
+                  "sentiment": "neutral"
+                },
+                {
+                  "value": "61 %",
+                  "label": "Fehler im Verhältnis zum Median",
+                  "sentiment": "warning"
+                }
+              ]
+            },
+            {
+              "type": "statement",
+              "layout": "lead_copy",
+              "text": "Für eine Vorwarnung reicht es. Für eine Sekundenangabe nicht.",
+              "copy": "Ein Fehler von gut zwei Minuten auf einen Median von knapp vier Minuten trägt eine Genauigkeit vor, die das Modell nicht hat. Die Konsequenz steht in den Empfehlungen — und sie betrifft die Anzeige, nicht das Modell."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nav_label": "Empfehlungen",
+      "nav_tick_label": "Empfehlungen",
+      "slides": [
+        {
+          "title": "Empfehlungen",
+          "subtitle": "Drei betreffen das Produkt, eine das Data-Engineering-Team",
+          "content": [
+            {
+              "type": "recommendations",
+              "items": [
+                {
+                  "category": "Anzeige",
+                  "title": "Spanne statt Sekundenwert",
+                  "points": [
+                    "Ein Intervall, das mit der Fahrtdistanz breiter wird",
+                    "Der Fehler im längsten Quartil ist dreimal so gross wie im kürzesten"
+                  ]
+                },
+                {
+                  "category": "Zielfunktion",
+                  "title": "Auf das 80. Perzentil optimieren",
+                  "points": [
+                    "Eine Zusage, die in der Hälfte der Fälle zu niedrig ist, taugt nicht als Versprechen",
+                    "Kostet Kennzahl, gewinnt Verlässlichkeit"
+                  ]
+                },
+                {
+                  "category": "Datenbedarf",
+                  "title": "Fehlende Signale anfragen",
+                  "points": [
+                    "Gefahrene Route, Verkehrslage zum Fahrtzeitpunkt, Strassenkategorie",
+                    "Ohne sie ist der Boden bei 140 Sekunden nicht zu unterschreiten"
+                  ]
+                },
+                {
+                  "category": "Datenbasis",
+                  "title": "Mehrjährige Daten für Saison-Aussagen",
+                  "points": [
+                    "Ein temporaler Testabschnitt fällt sonst immer in eine Jahreszeit",
+                    "Im vorliegenden Fall in eine ohne einen einzigen Regenzeit-Tag"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nav_label": "Ende",
+      "nav_tick_label": "Ende",
+      "slides": [
+        {
+          "role": "closing",
+          "layout": "split",
+          "title": "Quito Traffic Jam",
+          "subtitle": "Wie lange steht ein Taxi in Quito im Stau?<br>Data-Science-Projekt | Juni 2016 – August 2017",
+          "closing_primary_link": {
+            "label": "Notebooks durchsuchen",
+            "href": "../notebooks/",
+            "target": "_blank"
+          },
+          "closing_extra_links": [
+            {
+              "label": "LinkedIn-Profil",
+              "href": "https://www.linkedin.com/in/kaywiegand/",
+              "target": "_blank"
+            }
+          ],
+          "content": [
+            {
+              "type": "statement",
+              "layout": "lead_copy",
+              "text": "Die Grenze lag nicht am Modell",
+              "copy": "Die Aufgabe fragte, ob 164 Sekunden zu unterbieten sind. Die Antwort ist ja, um 15 Prozent. Der lehrreichere Teil war die Feststellung, dass 280 Modellvarianten auf demselben Boden landen — und dass der nächste Fortschritt aus Daten kommen muss, die es noch nicht gibt."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
