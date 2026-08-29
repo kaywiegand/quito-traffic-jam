@@ -5,7 +5,9 @@
 ![Python](https://img.shields.io/badge/Python-3-blue)
 ![scikit--learn](https://img.shields.io/badge/scikit--learn-Regression-orange)
 ![Type](https://img.shields.io/badge/Type-Data%20Science-lightgrey)
-![Status](https://img.shields.io/badge/Status-Complete-brightgreen)
+![Status](https://img.shields.io/badge/Status-Analysis%20complete-brightgreen)
+
+![Benchmark](public/img/benchmark-scoreboard.png)
 
 ---
 
