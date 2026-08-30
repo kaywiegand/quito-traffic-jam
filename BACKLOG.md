@@ -26,7 +26,7 @@ Prio: `1` = hoch · `2` = mittel · `3` = niedrig
 | ~~15~~ | ~~Chatbot-Prosa in `04_evaluating`~~ — vier Prosa-Zellen neu geschrieben auf Basis der Sweep-Zahlen, Analyse-Zellen auf `data/processed/model_runs.csv` umgestellt, Header vereinheitlicht; erledigt 2026-08-28 | — | project-case check 2026-08-28 |
 | ~~16~~ | ~~`02_processing.ipynb` enthielt toten Modelling-Code~~ — von 64 auf 19 Zellen reduziert, Struktur Setup/Loading/Cleaning/Feature Engineering/Test Split; erledigt 2026-08-28 | — | project-case check 2026-08-28 |
 | ~~17~~ | ~~`pyproject.toml` unbrauchbar~~ — 9 Dependencies deklariert, Extras `notebooks`/`boost`, Name auf `quito-traffic-jam`, `py-modules` explizit; erledigt 2026-08-28 | — | project-case check 2026-08-28 |
-| 18 | `tests/` fehlt komplett — Case-Standard verlangt den Ordner | 3 | project-case check 2026-08-28 |
+| ~~18~~ | ~~`tests/` fehlt~~ — 29 Tests in vier Dateien, gegen Mutationen geprüft; erledigt 2026-08-29 | — | project-case check 2026-08-28 |
 | 19 | `03_modelling.ipynb`: `y_train.clip(upper=3000)` ist toter Code — das Capping greift auf diesen Daten nie. Entfernen oder begründen | 3 | Sweep-Session 2026-08-28 |
 | 20 | `config_models_catalog.py` enthält die tatsächlich ausgelieferte Modellkonfiguration nicht (RF 500/`max_depth=25`) — Sweep-Leaderboard und Champion sind dadurch nicht direkt vergleichbar | 2 | Sweep-Session 2026-08-28 |
 | ~~21~~ | ~~`Initial-Models-Featrues-All.csv` in `notebooks/`~~ — Vor-Log-Target-Snapshot, vollständig abgelöst; gelöscht 2026-08-29 | — | Sweep-Session 2026-08-28 |

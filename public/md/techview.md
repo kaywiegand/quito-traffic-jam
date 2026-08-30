@@ -5,7 +5,7 @@
 **Autor:** Kay Wiegand
 **Zielgruppe:** Data Scientists · Tech Leads · Interviewer
 **Dauer:** 9 Minuten
-**Zeitraum:** Juni 2016 – August 2017
+**Zeitraum:** StackFuel Testprojekt
 **GitHub:** [kaywiegand/quito-traffic-jam](https://github.com/kaywiegand/quito-traffic-jam)
 
 ---
@@ -17,8 +17,8 @@
 
 # Quito Traffic Jam
 
-**Wie lange steht ein Taxi in Quito im Stau?**
-**Data-Science-Projekt | Juni 2016 – August 2017**
+**Stillstandsprognose für Taxifahrten in Quito**
+**Data-Science-Projekt mit 280-Konfigurationen-Sweep | StackFuel Testprojekt**
 
 * **280** — Konfigurationen je Split-Variante
 * **2** — Split-Regime im Vergleich
@@ -161,6 +161,6 @@
 ### Ende
 
 ## Quito Traffic Jam
-*Wie lange steht ein Taxi in Quito im Stau?<br>Data-Science-Projekt | Juni 2016 – August 2017*
+*Stillstandsprognose für Taxifahrten in Quito<br>Data-Science-Projekt mit 280-Konfigurationen-Sweep | StackFuel Testprojekt*
 
 > Die Grenze lag nicht am Modell

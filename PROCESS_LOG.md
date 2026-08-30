@@ -157,3 +157,24 @@ Metriken, Findings, Outputs gehören in Notebooks/Code — nicht hier.
 - Offen bleibt die Repo-Grösse: `01_exploring.ipynb` ist mit 10,7 MB der einzige schwere
   Brocken (26 eingebettete EDA-Charts), siehe BACKLOG #24.
 - Nächster Schritt: `/project-review` auf dem aufgeräumten Stand, danach `/project-case slides`.
+
+## 2026-08-29 — Tests + Subline-Korrektur
+
+- **Subline-Muster korrigiert (Kay-Einwand).** Ich hatte als Tagline eine Frage gesetzt
+  („Wie lange steht ein Taxi in Quito im Stau?"). Alle anderen Portfolio-Projekte nutzen eine
+  beschreibende Substantivphrase, und `period` ist bei den StackFuel-Projekten der Kurskontext,
+  nicht der Datenzeitraum. Jetzt: „Stillstandsprognose für Taxifahrten in Quito" /
+  „Data-Science-Projekt mit 280-Konfigurationen-Sweep | StackFuel Testprojekt", identisch in
+  Hub, drei Title-Slides und Closing.
+- **`tests/` angelegt — 29 Tests in vier Dateien.** Nicht als Pflichtübung, sondern gegen die
+  Fehlerklassen, die in diesem Projekt tatsächlich aufgetreten sind: Spaltennamen-Drift
+  zwischen zwei Feature-Modulen, pro Aufruf neu gefittetes KMeans, ein Kompass-String als
+  Feature, verwaiste Charts ohne erzeugende Zelle, abweichende Sublines zwischen den Views.
+- **Testqualität selbst geprüft.** Drei Mutationen in den Code eingebaut (Kompass-String
+  zurück, KMeans wieder pro Transform, verwaister Chart) — jede wird von genau dem Test
+  gefangen, der sie fangen soll. Ein Test, der auf kaputtem Code grün bleibt, wäre wertlos.
+- **Ein Test hat einen Fehler von mir gefangen:** Meine Annahme „Plaza Grande zum Flughafen
+  sind rund 18 km" war falsch, es sind 20,1 km Luftlinie. Von Hand nachgerechnet, die
+  Funktion war korrekt, die Testgrenze nicht.
+- `pyproject.toml` um das `test`-Extra ergänzt, README um den Testhinweis.
+- Nächster Schritt: `pages.yml`, Push, Pages-URL prüfen.

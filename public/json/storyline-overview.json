@@ -1,7 +1,7 @@
 {
   "meta": {
     "project": "Quito Traffic Jam",
-    "period": "Juni 2016 – August 2017",
+    "period": "StackFuel Testprojekt",
     "author": "Kay Wiegand",
     "github": "kaywiegand/quito-traffic-jam",
     "presentation_title": "Ergebnis & Empfehlungen",
@@ -24,8 +24,8 @@
           "layout": "L6",
           "title": "Quito Traffic Jam",
           "subtitle": [
-            "Wie lange steht ein Taxi in Quito im Stau?",
-            "Data-Science-Projekt | Juni 2016 – August 2017"
+            "Stillstandsprognose für Taxifahrten in Quito",
+            "Data-Science-Projekt mit 280-Konfigurationen-Sweep | StackFuel Testprojekt"
           ],
           "content": [
             {
@@ -230,7 +230,7 @@
           "role": "closing",
           "layout": "split",
           "title": "Quito Traffic Jam",
-          "subtitle": "Wie lange steht ein Taxi in Quito im Stau?<br>Data-Science-Projekt | Juni 2016 – August 2017",
+          "subtitle": "Stillstandsprognose für Taxifahrten in Quito<br>Data-Science-Projekt mit 280-Konfigurationen-Sweep | StackFuel Testprojekt",
           "closing_primary_link": {
             "label": "Notebooks durchsuchen",
             "href": "../notebooks/",

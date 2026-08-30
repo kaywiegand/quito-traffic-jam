@@ -138,9 +138,13 @@ Reproduce the sweep with `python3 scripts/run_sweep.py` (~26 min); results land 
 ```bash
 git clone git@github.com:kaywiegand/quito-traffic-jam.git
 cd quito-traffic-jam
-pip install -e ".[notebooks]"
+pip install -e ".[notebooks,test]"
 jupyter lab
 ```
+
+Run the test suite with `pytest tests/` — 29 tests covering feature engineering,
+cleaning rules, the end-to-end pipeline, and the portfolio artefacts. Tests that
+need the exercise data skip themselves when it is absent.
 
 Optional: `pip install -e ".[notebooks,boost]"` adds XGBoost, which `03_modelling`
 uses when it is importable and skips otherwise.

@@ -21,6 +21,7 @@ dependencies = [
 
 [project.optional-dependencies]
 notebooks = ["jupyterlab>=4.0"]
+test = ["pytest>=8.0"]
 # Optional in 03_modelling -- skipped automatically on systems where it will not
 # initialise (Mac without libomp).
 boost = ["xgboost>=2.0"]
