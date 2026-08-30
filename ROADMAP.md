@@ -21,7 +21,7 @@ Git-Repo existierte bis zu dieser Session.
 - [x] Phase 2 — Cleanup: Notebook-Duplikate konsolidiert, Root-Junk entfernt, `exports/` aufgeräumt
 - [x] Phase 3 — README + Notebook-Struktur auf Portfolio-Standard heben (2026-08-28)
 - [x] Phase 4 — Methodik überarbeitet, finale Pipeline gebaut, Abgabe-Vorhersage erzeugt (2026-08-29)
-- [ ] Phase 5 — Portfolio-Case: `slides` → `report` → GitHub Pages
+- [x] Phase 5 — Portfolio-Case: Views erzeugt, Pages live (2026-08-30)
 
 ---
 
