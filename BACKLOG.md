@@ -17,8 +17,8 @@ Prio: `1` = hoch · `2` = mittel · `3` = niedrig
 | ~~6~~ | ~~Notebook-Nummerierung auf Workspace-Standard~~ — `00_introduction.ipynb` angelegt, erledigt 2026-08-28 (`3b7f9ed`) | — | Fundament-Session 2026-07-11 |
 | 7 | `src/wgnd/`-Fork-Kollision mit `wgnd-toolkit` — **nicht hier lösen**, gebündelt in Workspace-BACKLOG #24 | 3 | Fundament-Session 2026-07-11 |
 | ~~8~~ | ~~README.md generisch~~ — auf Portfolio-Standard gehoben (TL;DR, Where to start, Problem Statement, Dataset, Approach, Results, Setup), erledigt 2026-08-28 | — | Fundament-Session 2026-07-11 |
-| 9 | `notebooks/Initial-Models-Featrues-All.csv` (52 KB) liegt direkt in `notebooks/` statt in `data/` — bei Cleanup-Session 2026-07-11 entdeckt, nicht angefasst (nicht im Freigabe-Scope) | 3 | Cleanup-Session 2026-07-11 |
-| 10 | `public/`-Portfolio-Layer (Schicht 2) fehlt komplett — kein Hub, keine Views, kein `public/md/portfolio.md` | 1 | project-case check 2026-07-11 |
+| ~~9~~ | ~~`Initial-Models-Featrues-All.csv` liegt in `notebooks/` statt `data/`~~ — gelöscht 2026-08-29, abgelöst durch `data/processed/model_runs_*.csv` | — | Cleanup-Session 2026-07-11 |
+| ~~10~~ | ~~`public/`-Portfolio-Layer fehlt komplett~~ — Hub, drei Views, 14 Charts, `portfolio.md` und `slides.yaml` stehen; erledigt 2026-08-29 | — | project-case check 2026-07-11 |
 | ~~11~~ | ~~Notebook-Header-Format nicht eingehalten~~ — alle 5 Notebooks auf `# Title` + `**SUBTITLE**` + `---` + `## Content`, erledigt 2026-08-28 (`3b7f9ed`) | — | project-case check 2026-07-11 |
 | ~~12~~ | ~~ML-Dokumentation fehlt~~ — Baseline + Leakage Check in `03_modelling`, Error Analysis + Limitations in `04_evaluating`, erledigt 2026-08-28 | — | project-case check 2026-07-11 |
 | ~~13~~ | ~~`04_evaluating.ipynb` nicht mehr end-to-end re-runbar (`exports/`-Glob)~~ — Sweep als `scripts/run_sweep.py` neu aufgebaut, schreibt nach `data/processed/model_runs.csv`; erledigt Sweep-Session 2026-08-28 | — | project-case check 2026-07-11 |
@@ -39,4 +39,4 @@ Prio: `1` = hoch · `2` = mittel · `3` = niedrig
 | ~~28~~ | ~~`taxi_champion_141.pkl` 230 MB~~ — abgelöst durch `wait_sec_pipeline.pkl` (2,25 MB), gelöscht 2026-08-29 | — | Pipeline-Session 2026-08-29 |
 | 29 | `src/utils_export.py` und `src/utils_tracker.py` gelöscht (2026-08-29, nirgends importiert) — falls der Tracker für spätere Sweeps wieder gebraucht wird, steht er in der Git-Historie | 3 | Cleanup-Session 2026-08-29 |
 | 30 | `.git` ist 38 MB, weil die alten grossen Blobs in der Historie bleiben. Nur durch History-Rewrite zu beheben — bewusst nicht gemacht, da das alle bisherigen Commit-IDs ändert | 3 | Cleanup-Session 2026-08-29 |
-| 31 | Kein Pages-Deploy verdrahtet — als einziges der sieben Hub-Projekte fehlt `.github/workflows/pages.yml`, der Hub geht damit nicht live. Workflow analog zu `zh-tram-flow` anlegen, danach in den Repo-Settings Pages auf "GitHub Actions" stellen | 2 | Padding-Fix-Session 2026-08-30 |
+| 31 | Pages liefert 404. `.github/workflows/pages.yml` liegt im Repo und ist gepusht — offen ist, ob der Workflow fehlgeschlagen ist oder unter Settings → Pages die Source noch auf „Deploy from a branch" statt „GitHub Actions" steht. **Einziger verbleibender Blocker für den Portfolio-Status.** | 1 | Deploy-Versuch 2026-08-29 |
