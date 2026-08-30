@@ -474,7 +474,7 @@ chapters:
         title: "Quito Traffic Jam"
         subtitle: "Stillstandsprognose für Taxifahrten in Quito<br>Data-Science-Projekt mit 280-Konfigurationen-Sweep | 2016–2017"
         closing_primary_link:
-          {label: "Notebooks durchsuchen", href: "../notebooks/", target: "_blank"}
+          {label: "Notebooks durchsuchen", href: "https://github.com/kaywiegand/quito-traffic-jam/tree/main/notebooks", target: "_blank"}
         closing_extra_links:
           - {label: "LinkedIn-Profil", href: "https://www.linkedin.com/in/kaywiegand/", target: "_blank"}
         content:
@@ -526,7 +526,7 @@ hub:
     - label: "Grenzen"
       text: "Der Fehler beträgt weiterhin 61 % der Median-Wartezeit. Für eine Vorwarnung reicht das, für eine Sekundenangabe nicht. Und MAE als Zielfunktion trifft den Median — also liegt die Hälfte aller Schätzungen zu niedrig, was für eine Zusage an einen wartenden Fahrgast die falsche Eigenschaft ist."
   quick_links:
-    - {href: "../notebooks/", label: "Notebooks"}
+    - {href: "https://github.com/kaywiegand/quito-traffic-jam/tree/main/notebooks", label: "Notebooks"}
   view_order: [overview, techview, storyview]
   # Kartentexte kommen aus DEFAULT_VIEW_CARDS im Skill. Hier stehen nur
   # projektspezifische Abweichungen.

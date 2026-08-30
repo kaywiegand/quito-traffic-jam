@@ -9,7 +9,7 @@
     "duration_minutes": 12,
     "closing_links": [
       {
-        "href": "../notebooks/",
+        "href": "https://github.com/kaywiegand/quito-traffic-jam/tree/main/notebooks",
         "label": "Notebooks"
       }
     ]
@@ -52,11 +52,6 @@
                   "sentiment": "positive"
                 }
               ]
-            },
-            {
-              "type": "view_teaser",
-              "label": "Detailed Description",
-              "description": "Der gesamte Weg vom Auftrag über die Datengrenzen bis zu den Empfehlungen. Portfolio-Vollansicht."
             }
           ]
         },
@@ -747,7 +742,7 @@
           "subtitle": "Stillstandsprognose für Taxifahrten in Quito<br>Data-Science-Projekt mit 280-Konfigurationen-Sweep | 2016–2017",
           "closing_primary_link": {
             "label": "Notebooks durchsuchen",
-            "href": "../notebooks/",
+            "href": "https://github.com/kaywiegand/quito-traffic-jam/tree/main/notebooks",
             "target": "_blank"
           },
           "closing_extra_links": [

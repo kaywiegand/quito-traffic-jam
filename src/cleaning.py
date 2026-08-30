@@ -40,7 +40,14 @@ def get_invalid_speed_mask(df):
     # Beispiel-Logik: Distanz / Zeit. Achtung: trip_estimated muss > 0 sein
     # Wir nehmen hier km/h zur besseren Greifbarkeit
     speed_kmh = (df['distance_m'] / 1000) / (df['trip_estimated'] / 3600)
-    mask_too_fast = speed_kmh > 120 # Alles über 120 km/h in der Stadt ist Fehler
+    # Schwelle bewusst bei 120 und nicht beim Tempolimit der Aufgabe (50 km/h
+    # Stadt, 70 km/h Richtung Flughafen): speed_kmh ist die GEPLANTE
+    # Geschwindigkeit aus distance_m / trip_estimated, keine gefahrene. Sie
+    # streut durch Routen- und Schaetzfehler nach oben. Bei 120 fallen 2 von
+    # 15.657 Zeilen weg, bei 50 waeren es 488 -- also 3 % plausibler Fahrten,
+    # nur weil die Planung optimistisch war. Die Regel faengt Messfehler ab,
+    # nicht Regelverstoesse.
+    mask_too_fast = speed_kmh > 120
     mask_too_slow = speed_kmh < 1   # Stillstand oder Fehler
     return mask_too_fast | mask_too_slow
 

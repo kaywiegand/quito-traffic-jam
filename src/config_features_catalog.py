@@ -151,6 +151,10 @@ features_catalog = {
         'dropoff_latitude', 'dropoff_longitude'
     ],
     
+    # Alias auf hybrid_smart -- identische Spaltenliste, entstanden beim
+    # Experimentieren. Bleibt bestehen: die Sweep-Ergebnisse in
+    # data/processed/ fuehren beide Namen, ein Entfernen wuerde jede
+    # 280-Lauf-Zahl im Projekt ungueltig machen.
     "145_Stable_Hybrid": [
         'distance_km', 'is_midday_peak', 'is_morning_low', 
         'is_weekend', 'dist_to_center', 'is_airport_trip', 

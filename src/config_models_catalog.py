@@ -19,3 +19,8 @@ def get_model_menu(menu_type="standard"):
         ) for name, model in base_models.items()}
     
     return base_models
+
+# Die ausgelieferte Konfiguration (siehe src/pipeline.py) steht bewusst NICHT in
+# diesem Menue: sie ist das Ergebnis der Suche, nicht ein Kandidat darin. Wer den
+# Sweep um sie erweitert, veraendert die 280 Konfigurationen, auf die sich jede
+# Zahl in 04_evaluating und im Portfolio bezieht.
