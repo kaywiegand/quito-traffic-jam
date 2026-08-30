@@ -5,7 +5,7 @@
 **Autor:** Kay Wiegand
 **Zielgruppe:** HR · Business · Stakeholder
 **Dauer:** 5 Minuten
-**Zeitraum:** StackFuel Testprojekt
+**Zeitraum:** 2016–2017
 **GitHub:** [kaywiegand/quito-traffic-jam](https://github.com/kaywiegand/quito-traffic-jam)
 
 ---
@@ -18,7 +18,7 @@
 # Quito Traffic Jam
 
 **Stillstandsprognose für Taxifahrten in Quito**
-**Data-Science-Projekt mit 280-Konfigurationen-Sweep | StackFuel Testprojekt**
+**Data-Science-Projekt mit 280-Konfigurationen-Sweep | 2016–2017**
 
 * **138,94 s** — mittlerer Fehler der Prognose
 * **−15,3 %** — gegenüber der Zielmarke der Aufgabe
@@ -73,6 +73,6 @@
 ### Ende
 
 ## Quito Traffic Jam
-*Stillstandsprognose für Taxifahrten in Quito<br>Data-Science-Projekt mit 280-Konfigurationen-Sweep | StackFuel Testprojekt*
+*Stillstandsprognose für Taxifahrten in Quito<br>Data-Science-Projekt mit 280-Konfigurationen-Sweep | 2016–2017*
 
 > Die Grenze lag nicht am Modell

@@ -1,7 +1,7 @@
 {
   "meta": {
     "project": "Quito Traffic Jam",
-    "period": "StackFuel Testprojekt",
+    "period": "2016–2017",
     "author": "Kay Wiegand",
     "github": "kaywiegand/quito-traffic-jam",
     "presentation_title": "Ergebnis & Empfehlungen",
@@ -25,7 +25,7 @@
           "title": "Quito Traffic Jam",
           "subtitle": [
             "Stillstandsprognose für Taxifahrten in Quito",
-            "Data-Science-Projekt mit 280-Konfigurationen-Sweep | StackFuel Testprojekt"
+            "Data-Science-Projekt mit 280-Konfigurationen-Sweep | 2016–2017"
           ],
           "content": [
             {
@@ -230,7 +230,7 @@
           "role": "closing",
           "layout": "split",
           "title": "Quito Traffic Jam",
-          "subtitle": "Stillstandsprognose für Taxifahrten in Quito<br>Data-Science-Projekt mit 280-Konfigurationen-Sweep | StackFuel Testprojekt",
+          "subtitle": "Stillstandsprognose für Taxifahrten in Quito<br>Data-Science-Projekt mit 280-Konfigurationen-Sweep | 2016–2017",
           "closing_primary_link": {
             "label": "Notebooks durchsuchen",
             "href": "../notebooks/",

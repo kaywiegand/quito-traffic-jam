@@ -5,7 +5,7 @@
 **Autor:** Kay Wiegand
 **Zielgruppe:** Data Peers · Portfolio
 **Dauer:** 12 Minuten
-**Zeitraum:** StackFuel Testprojekt
+**Zeitraum:** 2016–2017
 **GitHub:** [kaywiegand/quito-traffic-jam](https://github.com/kaywiegand/quito-traffic-jam)
 
 ---
@@ -18,7 +18,7 @@
 # Quito Traffic Jam
 
 **Stillstandsprognose für Taxifahrten in Quito**
-**Data-Science-Projekt mit 280-Konfigurationen-Sweep | StackFuel Testprojekt**
+**Data-Science-Projekt mit 280-Konfigurationen-Sweep | 2016–2017**
 
 * **15.657** — Taxifahrten im Datensatz
 * **280** — getestete Modellkonfigurationen
@@ -89,6 +89,9 @@
 ## Bei 140 Sekunden ist Schluss
 
 
+## Woran das Modell hängt
+
+
 
 ---
 
@@ -122,9 +125,15 @@
 * **Test**
   - Genau einmal angefasst
   - Liefert die berichtete Zahl
-> Der erste Durchgang hat den Sieger auf demselben Testset gekürt, auf dem er ihn berichtet hat.
+> Der erste Durchgang hat den Sieger auf demselben Testset gekürt, auf dem er ihn berichtet hat — nachgemessen kostete das 0,62 s beim zufälligen und 0,00 s beim temporalen Split.
+
+## Die Rangliste trägt keine Information
+
 
 ## Woher das Signal kommt
+
+
+## Schiefe gegen echte Drift
 
 
 
@@ -156,6 +165,6 @@
 ### Ende
 
 ## Quito Traffic Jam
-*Stillstandsprognose für Taxifahrten in Quito<br>Data-Science-Projekt mit 280-Konfigurationen-Sweep | StackFuel Testprojekt*
+*Stillstandsprognose für Taxifahrten in Quito<br>Data-Science-Projekt mit 280-Konfigurationen-Sweep | 2016–2017*
 
 > Die Grenze lag nicht am Modell

@@ -15,7 +15,7 @@ type:       DS
 stage:      Abgeschlossen — Pipeline liefert, Abgabe-Vorhersage erzeugt und bewertet
 target:     wait_sec — Sekunden, die ein Taxi während einer Fahrt im Stillstand steht
 stack:      Python · pandas · scikit-learn · joblib · Matplotlib · Jupyter
-period:     StackFuel Testprojekt
+period:     2016–2017
 rows:       15.657 Fahrten Training · 1.566 Testset · 1.635 Zieldatenset
 notebooks:  5
 findings:   6

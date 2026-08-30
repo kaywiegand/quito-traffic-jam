@@ -5,7 +5,7 @@
 **Autor:** Kay Wiegand
 **Zielgruppe:** Data Scientists · Tech Leads · Interviewer
 **Dauer:** 9 Minuten
-**Zeitraum:** StackFuel Testprojekt
+**Zeitraum:** 2016–2017
 **GitHub:** [kaywiegand/quito-traffic-jam](https://github.com/kaywiegand/quito-traffic-jam)
 
 ---
@@ -18,7 +18,7 @@
 # Quito Traffic Jam
 
 **Stillstandsprognose für Taxifahrten in Quito**
-**Data-Science-Projekt mit 280-Konfigurationen-Sweep | StackFuel Testprojekt**
+**Data-Science-Projekt mit 280-Konfigurationen-Sweep | 2016–2017**
 
 * **280** — Konfigurationen je Split-Variante
 * **2** — Split-Regime im Vergleich
@@ -123,17 +123,13 @@
 * **Test**
   - Genau einmal angefasst
   - Liefert die berichtete Zahl
-> Der erste Durchgang hat den Sieger auf demselben Testset gekürt, auf dem er ihn berichtet hat.
+> Der erste Durchgang hat den Sieger auf demselben Testset gekürt, auf dem er ihn berichtet hat — nachgemessen kostete das 0,62 s beim zufälligen und 0,00 s beim temporalen Split.
 
 ## Die Rangliste trägt keine Information
 
 
 ## Der ehrlichere Split ist konfundiert
 
-
-## Was der Auswahlfehler gekostet hat
-
-> Das Vorgehen war falsch, der Schaden praktisch null — die 280 Kandidaten sind zu stark korreliert, als dass ein Bester-von-N-Effekt greifen könnte.
 
 ## Woher das Signal kommt
 
@@ -161,6 +157,6 @@
 ### Ende
 
 ## Quito Traffic Jam
-*Stillstandsprognose für Taxifahrten in Quito<br>Data-Science-Projekt mit 280-Konfigurationen-Sweep | StackFuel Testprojekt*
+*Stillstandsprognose für Taxifahrten in Quito<br>Data-Science-Projekt mit 280-Konfigurationen-Sweep | 2016–2017*
 
 > Die Grenze lag nicht am Modell

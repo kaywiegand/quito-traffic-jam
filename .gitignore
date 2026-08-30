@@ -38,6 +38,12 @@ build/
 .env
 *.env
 
+# ── Portfolio-Archiv ───────────────────────────────────────────────────────
+# Snapshot des Vorstands vor jeder Regenerierung. Reiner Wiederherstellungs-
+# puffer -- die Historie liegt in Git. zh-tram-flow und fl-airport-company
+# tracken ihn ebenfalls nicht.
+public/archive/
+
 # ── Jupyter ────────────────────────────────────────────────────────────────
 .ipynb_checkpoints/
 .jupyter/

@@ -1,7 +1,7 @@
 {
   "meta": {
     "project": "Quito Traffic Jam",
-    "period": "StackFuel Testprojekt",
+    "period": "2016–2017",
     "author": "Kay Wiegand",
     "github": "kaywiegand/quito-traffic-jam",
     "presentation_title": "Der komplette Projektverlauf",
@@ -25,7 +25,7 @@
           "title": "Quito Traffic Jam",
           "subtitle": [
             "Stillstandsprognose für Taxifahrten in Quito",
-            "Data-Science-Projekt mit 280-Konfigurationen-Sweep | StackFuel Testprojekt"
+            "Data-Science-Projekt mit 280-Konfigurationen-Sweep | 2016–2017"
           ],
           "content": [
             {
@@ -316,6 +316,22 @@
               ]
             }
           ]
+        },
+        {
+          "title": "Woran das Modell hängt",
+          "content": [
+            {
+              "type": "chart_refs",
+              "layout": "image_left",
+              "items": [
+                {
+                  "source": "champion-feature-importance",
+                  "label": "Feature Importance des ausgelieferten Modells",
+                  "caption": "Die geschätzte Fahrzeit trägt 49 % — mehr als alle Geo- und Zeitmerkmale zusammen.<br><br>Das ist bemerkenswert, weil diese Schätzung nicht aus der Analyse stammt, sondern bereits in den Rohdaten liegt. Wie viel eigene Wertschöpfung übrig bleibt, klärt die Ablation im Methodik-Teil."
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -412,7 +428,54 @@
             {
               "type": "statement",
               "layout": "wide",
-              "text": "Der erste Durchgang hat den Sieger auf demselben Testset gekürt, auf dem er ihn berichtet hat."
+              "text": "Der erste Durchgang hat den Sieger auf demselben Testset gekürt, auf dem er ihn berichtet hat — nachgemessen kostete das 0,62 s beim zufälligen und 0,00 s beim temporalen Split."
+            },
+            {
+              "type": "comparison_table",
+              "columns": [
+                "Split",
+                "Bester auf Test",
+                "Auf Val gewählt",
+                "Optimismus",
+                "Rang des Val-Siegers"
+              ],
+              "rows": [
+                {
+                  "cells": [
+                    "zufällig",
+                    "145,23 s",
+                    "145,85 s",
+                    "0,62 s",
+                    "2 von 280"
+                  ]
+                },
+                {
+                  "cells": [
+                    "temporal",
+                    "139,63 s",
+                    "139,63 s",
+                    "0,00 s",
+                    "1 von 280"
+                  ],
+                  "highlight": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Die Rangliste trägt keine Information",
+          "content": [
+            {
+              "type": "chart_refs",
+              "layout": "image_left",
+              "items": [
+                {
+                  "source": "cv-uncertainty",
+                  "label": "Kreuzvalidierung gegen einfachen Validierungssplit",
+                  "caption": "Wiederholte Kreuzvalidierung ergibt eine Streuung von rund ± 3 Sekunden — grösser als die Abstände zwischen den besten Kandidaten.<br><br>Validierung und Kreuzvalidierung küren unterschiedliche Sieger. Die belastbare Aussage lautet nicht „SVR gewinnt“, sondern „diese sechs sind ununterscheidbar“."
+                }
+              ]
             }
           ]
         },
@@ -427,6 +490,22 @@
                   "source": "signal-ablation",
                   "label": "Ablation gegen die Median-Baseline",
                   "caption": "Von rund 53 Sekunden Gewinn über der Baseline liefert die bereits vorhandene Fahrzeitschätzung allein etwa 28.<br><br>Sie wegzulassen kostet aber nur rund 8 Sekunden — Schätzung und konstruierte Features sind grösstenteils redundant. Das Modell verpackt keine fremde Schätzung neu, aber die eigene Wertschöpfung ist kleiner, als die Gesamtzahl vermuten lässt."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Schiefe gegen echte Drift",
+          "content": [
+            {
+              "type": "chart_refs",
+              "layout": "image_left",
+              "items": [
+                {
+                  "source": "residual-diagnosis",
+                  "label": "Residuen des ausgelieferten Modells",
+                  "caption": "Der mittlere vorzeichenbehaftete Fehler liegt bei rund +60 Sekunden und liest sich wie eine systematische Unterschätzung.<br><br>Er ist überwiegend die Schiefe der Zielverteilung: MAE wird vom bedingten Median minimiert, und bei rechtsschiefem Ziel liegt der Mittelwert zwangsläufig darüber. Die tatsächliche Drift des Modells beträgt rund 14 Sekunden."
                 }
               ]
             }
@@ -551,7 +630,7 @@
           "role": "closing",
           "layout": "split",
           "title": "Quito Traffic Jam",
-          "subtitle": "Stillstandsprognose für Taxifahrten in Quito<br>Data-Science-Projekt mit 280-Konfigurationen-Sweep | StackFuel Testprojekt",
+          "subtitle": "Stillstandsprognose für Taxifahrten in Quito<br>Data-Science-Projekt mit 280-Konfigurationen-Sweep | 2016–2017",
           "closing_primary_link": {
             "label": "Notebooks durchsuchen",
             "href": "../notebooks/",

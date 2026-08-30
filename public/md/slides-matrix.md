@@ -18,19 +18,18 @@ Automatisch generiert aus `public/md/slides.yaml` via `scripts/print_slide_matri
 | `modell-features` | Modell | Chart | ✅ | ✅ |  |
 | `modell-logziel` | Modell | Chart | ✅ | ✅ |  |
 | `modell-konvergenz` | Modell | Chart | ✅ | ✅ |  |
-| `modell-importance` | Modell | Chart |  | ✅ |  |
+| `modell-importance` | Modell | Chart | ✅ | ✅ |  |
 | `ergebnis-scoreboard` | Ergebnis | Chart | ✅ | ✅ | ✅ |
 | `ergebnis-einordnung` | Ergebnis | KPIs + Statement | ✅ |  | ✅ |
-| `methodik-protokoll` | Methodik | Abschnitte + Statement | ✅ | ✅ |  |
-| `methodik-cv` | Methodik | Chart |  | ✅ |  |
+| `methodik-protokoll` | Methodik | Abschnitte + Statement + Vergleichstabelle | ✅ | ✅ |  |
+| `methodik-cv` | Methodik | Chart | ✅ | ✅ |  |
 | `methodik-split` | Methodik | Chart |  | ✅ |  |
-| `methodik-auswahlfehler` | Methodik | Vergleichstabelle + Statement |  | ✅ |  |
 | `methodik-ablation` | Methodik | Chart | ✅ | ✅ |  |
-| `methodik-residuen` | Methodik | Chart |  | ✅ |  |
+| `methodik-residuen` | Methodik | Chart | ✅ | ✅ |  |
 | `grenzen-fehler` | Grenzen | Chart | ✅ | ✅ |  |
 | `grenzen-metrik` | Grenzen | Chart | ✅ | ✅ |  |
 | `grenzen-liste` | Grenzen | box_grid | ✅ | ✅ |  |
 | `empfehlungen-vier` | Empfehlungen | Empfehlungen | ✅ |  | ✅ |
 | `ende-closing` | Ende | Statement | ✅ | ✅ | ✅ |
 
-**28 Slide-Einträge total · 18 davon in mehr als 1 View wiederverwendet.**
+**27 Slide-Einträge total · 21 davon in mehr als 1 View wiederverwendet.**

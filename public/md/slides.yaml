@@ -22,7 +22,7 @@ chapters:
         title: "Quito Traffic Jam"
         subtitle:
           - "Stillstandsprognose für Taxifahrten in Quito"
-          - "Data-Science-Projekt mit 280-Konfigurationen-Sweep | StackFuel Testprojekt"
+          - "Data-Science-Projekt mit 280-Konfigurationen-Sweep | 2016–2017"
         content:
           - type: figures
             items:
@@ -37,7 +37,7 @@ chapters:
         title: "Quito Traffic Jam"
         subtitle:
           - "Stillstandsprognose für Taxifahrten in Quito"
-          - "Data-Science-Projekt mit 280-Konfigurationen-Sweep | StackFuel Testprojekt"
+          - "Data-Science-Projekt mit 280-Konfigurationen-Sweep | 2016–2017"
         content:
           - type: figures
             items:
@@ -53,7 +53,7 @@ chapters:
         title: "Quito Traffic Jam"
         subtitle:
           - "Stillstandsprognose für Taxifahrten in Quito"
-          - "Data-Science-Projekt mit 280-Konfigurationen-Sweep | StackFuel Testprojekt"
+          - "Data-Science-Projekt mit 280-Konfigurationen-Sweep | 2016–2017"
         content:
           - type: figures
             items:
@@ -229,7 +229,7 @@ chapters:
                 caption: "Sechs von 280 Konfigurationen kommen unter 145 Sekunden. Lineare Regression, SVR, Random Forest und Gradient Boosting trennen an der Spitze weniger als vier Sekunden.<br><br>Wenn völlig verschiedene Verfahren auf denselben Boden fallen, liegt die Grenze nicht am Verfahren."
 
       - id: modell-importance
-        views: [techview]
+        views: [storyview, techview]
         title: "Woran das Modell hängt"
         content:
           - type: chart_refs
@@ -290,10 +290,15 @@ chapters:
                 points: ["Genau einmal angefasst", "Liefert die berichtete Zahl"]
           - type: statement
             layout: wide
-            text: "Der erste Durchgang hat den Sieger auf demselben Testset gekürt, auf dem er ihn berichtet hat."
+            text: "Der erste Durchgang hat den Sieger auf demselben Testset gekürt, auf dem er ihn berichtet hat — nachgemessen kostete das 0,62 s beim zufälligen und 0,00 s beim temporalen Split."
+          - type: comparison_table
+            columns: ["Split", "Bester auf Test", "Auf Val gewählt", "Optimismus", "Rang des Val-Siegers"]
+            rows:
+              - {cells: ["zufällig", "145,23 s", "145,85 s", "0,62 s", "2 von 280"]}
+              - {cells: ["temporal", "139,63 s", "139,63 s", "0,00 s", "1 von 280"], highlight: true}
 
       - id: methodik-cv
-        views: [techview]
+        views: [storyview, techview]
         title: "Die Rangliste trägt keine Information"
         content:
           - type: chart_refs
@@ -314,19 +319,6 @@ chapters:
                 label: "Zufälliger gegen temporalen Split"
                 caption: "Ein temporaler Split ist der bessere Test für den Einsatz — er verlangt, dass das Modell in eine ungesehene Periode überträgt.<br><br>Hier liefert er die <em>bessere</em> Zahl, weil sein Testabschnitt keine einzige Regenzeit-Fahrt enthält. Bei 14 Monaten Daten fällt der letzte Zeitabschnitt zwangsläufig in eine Jahreszeit. Eine Zahl, die sich verbessert, wenn die Methodik strenger wird, misst das Fenster, nicht das Modell."
 
-      - id: methodik-auswahlfehler
-        views: [techview]
-        title: "Was der Auswahlfehler gekostet hat"
-        content:
-          - type: comparison_table
-            columns: ["Split", "Bester auf Test", "Auf Val gewählt", "Optimismus", "Rang des Val-Siegers"]
-            rows:
-              - {cells: ["zufällig", "145,23 s", "145,85 s", "0,62 s", "2 von 280"]}
-              - {cells: ["temporal", "139,63 s", "139,63 s", "0,00 s", "1 von 280"], highlight: true}
-          - type: statement
-            layout: wide
-            text: "Das Vorgehen war falsch, der Schaden praktisch null — die 280 Kandidaten sind zu stark korreliert, als dass ein Bester-von-N-Effekt greifen könnte."
-
       - id: methodik-ablation
         views: [storyview, techview]
         title: "Woher das Signal kommt"
@@ -339,7 +331,7 @@ chapters:
                 caption: "Von rund 53 Sekunden Gewinn über der Baseline liefert die bereits vorhandene Fahrzeitschätzung allein etwa 28.<br><br>Sie wegzulassen kostet aber nur rund 8 Sekunden — Schätzung und konstruierte Features sind grösstenteils redundant. Das Modell verpackt keine fremde Schätzung neu, aber die eigene Wertschöpfung ist kleiner, als die Gesamtzahl vermuten lässt."
 
       - id: methodik-residuen
-        views: [techview]
+        views: [storyview, techview]
         title: "Schiefe gegen echte Drift"
         content:
           - type: chart_refs
@@ -427,7 +419,7 @@ chapters:
         role: closing
         layout: split
         title: "Quito Traffic Jam"
-        subtitle: "Stillstandsprognose für Taxifahrten in Quito<br>Data-Science-Projekt mit 280-Konfigurationen-Sweep | StackFuel Testprojekt"
+        subtitle: "Stillstandsprognose für Taxifahrten in Quito<br>Data-Science-Projekt mit 280-Konfigurationen-Sweep | 2016–2017"
         closing_primary_link:
           {label: "Notebooks durchsuchen", href: "../notebooks/", target: "_blank"}
         closing_extra_links:
@@ -442,7 +434,7 @@ chapters:
 view_meta:
   overview:
     project: "Quito Traffic Jam"
-    period: "StackFuel Testprojekt"
+    period: "2016–2017"
     author: "Kay Wiegand"
     github: "kaywiegand/quito-traffic-jam"
     presentation_title: "Ergebnis & Empfehlungen"
@@ -450,7 +442,7 @@ view_meta:
     duration_minutes: 5
   storyview:
     project: "Quito Traffic Jam"
-    period: "StackFuel Testprojekt"
+    period: "2016–2017"
     author: "Kay Wiegand"
     github: "kaywiegand/quito-traffic-jam"
     presentation_title: "Der komplette Projektverlauf"
@@ -458,7 +450,7 @@ view_meta:
     duration_minutes: 12
   techview:
     project: "Quito Traffic Jam"
-    period: "StackFuel Testprojekt"
+    period: "2016–2017"
     author: "Kay Wiegand"
     github: "kaywiegand/quito-traffic-jam"
     presentation_title: "Technischer Deep Dive"
