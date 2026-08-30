@@ -63,7 +63,7 @@ chapters:
               - {value: "6", label: "Module in src/", sentiment: neutral}
 
       - id: einstieg-agenda
-        views: [storyview, techview]
+        views: [storyview]
         title: "Agenda"
         content:
           - type: agenda
@@ -112,7 +112,7 @@ chapters:
     nav_label: Daten
     slides:
       - id: daten-datensatz
-        views: [storyview, techview]
+        views: [storyview]
         title: "Der Datensatz"
         content:
           - type: comparison_table
@@ -170,7 +170,7 @@ chapters:
     nav_label: Exploration
     slides:
       - id: exploration-ziel
-        views: [storyview, techview]
+        views: [storyview]
         title: "Die Zielgrösse ist rechtsschief"
         content:
           - type: chart_refs
@@ -218,7 +218,7 @@ chapters:
                 caption: "Beim SVR sind es 19 Sekunden Gewinn, bei Gradient Boosting knapp 7.<br><br>Bei den linearen Modellen kehrt sich der Effekt um: sie werden um 4 Sekunden schlechter. Die Transformation hilft Modellen, die eine umverteilte Fehlerfläche ausnutzen können, und schadet denen, die eine Gerade hindurchlegen."
 
       - id: modell-konvergenz
-        views: [storyview, techview]
+        views: [storyview]
         title: "Bei 140 Sekunden ist Schluss"
         content:
           - type: chart_refs
@@ -229,7 +229,7 @@ chapters:
                 caption: "Sechs von 280 Konfigurationen kommen unter 145 Sekunden. Lineare Regression, SVR, Random Forest und Gradient Boosting trennen an der Spitze weniger als vier Sekunden.<br><br>Wenn völlig verschiedene Verfahren auf denselben Boden fallen, liegt die Grenze nicht am Verfahren."
 
       - id: modell-importance
-        views: [storyview, techview]
+        views: [storyview]
         title: "Woran das Modell hängt"
         content:
           - type: chart_refs
@@ -368,7 +368,7 @@ chapters:
                 caption: "MAE wird vom Median minimiert — die Hälfte aller Schätzungen liegt damit zu niedrig. Für eine Zusage an einen wartenden Fahrgast ist das die falsche Zielfunktion.<br><br>Ein auf das 80. Perzentil trainiertes Modell hat die deutlich schlechtere Kennzahl und hält seine Zusage in vier von fünf Fahrten statt in gut der Hälfte."
 
       - id: grenzen-liste
-        views: [storyview, techview]
+        views: [storyview]
         title: "Was dieses Projekt nicht beantwortet"
         content:
           - type: box_grid
@@ -453,9 +453,9 @@ view_meta:
     period: "2016–2017"
     author: "Kay Wiegand"
     github: "kaywiegand/quito-traffic-jam"
-    presentation_title: "Technischer Deep Dive"
+    presentation_title: "Wie belastbar ist das Ergebnis?"
     audience: "Data Scientists · Tech Leads · Interviewer"
-    duration_minutes: 9
+    duration_minutes: 7
 
 # ===========================================================================
 hub:
@@ -485,7 +485,7 @@ hub:
     techview:
       kicker: "Tech View"
       label: "Technical Insights"
-      description: "Datenbasis, Modellsuche, Protokoll und die methodischen Prüfungen. Ohne Business-Empfehlungen."
+      description: "Nicht was herauskam, sondern ob es trägt: Aufbau, Protokoll, Prüfungen und Grenzen. Ohne Business-Empfehlungen."
       badge: "Data Science"
       badge_class: dark
     storyview:
@@ -515,13 +515,15 @@ view_composition:
     - empfehlungen
     - ende
 
+  # TechView erzaehlt nicht das Ergebnis, sondern ob es traegt: Aufbau,
+  # Protokoll, Pruefungen, Grenzen. Deshalb steht ergebnis hier hinter
+  # methodik -- die Zahl kommt, nachdem sie geprueft wurde.
   techview:
     - einstieg
     - auftrag
     - daten
-    - exploration
     - modell
-    - ergebnis
     - methodik
+    - ergebnis
     - grenzen
     - ende
