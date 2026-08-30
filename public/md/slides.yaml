@@ -528,25 +528,11 @@ hub:
   quick_links:
     - {href: "../notebooks/", label: "Notebooks"}
   view_order: [overview, techview, storyview]
+  # Kartentexte kommen aus DEFAULT_VIEW_CARDS im Skill. Hier stehen nur
+  # projektspezifische Abweichungen.
   view_cards:
-    overview:
-      kicker: "Overview"
-      label: "Basic Information"
-      description: "Ergebnis und Handlungsempfehlungen für Stakeholder. Die kürzeste Fassung, ohne Methodik."
-      badge: "HR · Business"
-      badge_class: blue
     techview:
-      kicker: "Tech View"
-      label: "Technical Insights"
-      description: "Technischer Deep-Dive für Data Scientists. Aufbereitung, Feature-Engineering, Modellauswahl und Evaluation im Detail."
-      badge: "Data Science"
-      badge_class: dark
-    storyview:
-      kicker: "Story View"
-      label: "Detailed Description"
-      description: "Der gesamte Weg vom Auftrag über die Datengrenzen bis zu den Empfehlungen. Portfolio-Vollansicht."
-      badge: "Portfolio"
-      badge_class: purple
+      description: "Technischer Deep-Dive für Data Scientists. Aufbereitung, Feature-Engineering, Modellauswahl über 280 Konfigurationen und Evaluation im Detail."
 
 view_composition:
   overview:
