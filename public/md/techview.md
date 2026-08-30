@@ -1,10 +1,10 @@
 # Quito Traffic Jam
 
 **Projekt:** Quito Traffic Jam
-**Beschreibung:** Wie belastbar ist das Ergebnis?
+**Beschreibung:** Technischer Deep Dive
 **Autor:** Kay Wiegand
 **Zielgruppe:** Data Scientists · Tech Leads · Interviewer
-**Dauer:** 7 Minuten
+**Dauer:** 10 Minuten
 **Zeitraum:** 2016–2017
 **GitHub:** [kaywiegand/quito-traffic-jam](https://github.com/kaywiegand/quito-traffic-jam)
 
@@ -25,10 +25,19 @@
 * **± 3 s** — Streuung in der Kreuzvalidierung
 * **6** — Module in src/
 
+## Agenda
+
+1. Der Auftrag und die Messlatte
+2. Was die Daten hergeben — und was nicht
+3. Modellsuche über 280 Konfigurationen
+4. Das Ergebnis gegen die Zielmarke
+5. Methodische Prüfungen
+6. Grenzen und Empfehlungen
+
 
 ---
 
-### Auftrag
+### Ausgangssituation
 
 ## Die Messlatte steht in der Aufgabe
 *Eine einfache lineare Regression als Referenz*
@@ -42,6 +51,9 @@
 ---
 
 ### Daten
+
+## Der Datensatz
+
 
 ## Was die Daten kennen — und was nicht
 *Der Grund für alles, was danach kommt*
@@ -63,6 +75,14 @@
 
 ---
 
+### Exploration
+
+## Die Zielgrösse ist rechtsschief
+
+
+
+---
+
 ### Modell
 
 ## Konstruierte Features bringen 20 Sekunden
@@ -71,10 +91,16 @@
 ## Die Ziel-Transformation ist der grösste Hebel
 
 
+## Bei 140 Sekunden ist Schluss
+
+
+## Woran das Modell hängt
+
+
 
 ---
 
-### Methodik
+### Evaluation
 
 ## Das Protokoll
 *Auswählen und berichten sind zwei verschiedene Jobs*
@@ -120,6 +146,18 @@
 
 
 ## MAE ist für das Produkt die falsche Metrik
+
+
+## Was dieses Projekt nicht beantwortet
+
+
+
+---
+
+### Empfehlungen
+
+## Empfehlungen
+*Drei betreffen das Produkt, eine das Data-Engineering-Team*
 
 
 

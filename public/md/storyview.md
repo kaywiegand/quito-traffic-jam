@@ -37,7 +37,7 @@
 
 ---
 
-### Auftrag
+### Ausgangssituation
 
 ## Der Auftrag
 *Eine Taxi-App in Quito will Fahrgäste vorwarnen*
@@ -111,7 +111,7 @@
 
 ---
 
-### Methodik
+### Evaluation
 
 ## Das Protokoll
 *Auswählen und berichten sind zwei verschiedene Jobs*
@@ -139,6 +139,19 @@
 
 ---
 
+### Überraschungen
+
+## Was der zweite Blick kassiert hat
+*Vier Befunde des ersten Durchgangs überlebten die Prüfung nicht*
+
+
+## Woran das lag
+
+> Rangfolgen ohne Streuungsmass und Verzerrungen ohne Verteilungskorrektur erzeugen Befunde, die keine sind.
+
+
+---
+
 ### Grenzen
 
 ## Lange Fahrten sind schwerer
@@ -148,6 +161,14 @@
 
 
 ## Was dieses Projekt nicht beantwortet
+
+
+
+---
+
+### Projektrahmen
+
+## Was verlangt war und was fehlte
 
 
 

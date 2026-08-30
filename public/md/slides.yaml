@@ -63,7 +63,7 @@ chapters:
               - {value: "6", label: "Module in src/", sentiment: neutral}
 
       - id: einstieg-agenda
-        views: [storyview]
+        views: [storyview, techview]
         title: "Agenda"
         content:
           - type: agenda
@@ -77,7 +77,7 @@ chapters:
 
   # ---------------------------------------------------------------------
   - id: auftrag
-    nav_label: Auftrag
+    nav_label: Ausgangssituation
     slides:
       - id: auftrag-szenario
         views: [overview, storyview]
@@ -112,7 +112,7 @@ chapters:
     nav_label: Daten
     slides:
       - id: daten-datensatz
-        views: [storyview]
+        views: [storyview, techview]
         title: "Der Datensatz"
         content:
           - type: comparison_table
@@ -170,7 +170,7 @@ chapters:
     nav_label: Exploration
     slides:
       - id: exploration-ziel
-        views: [storyview]
+        views: [storyview, techview]
         title: "Die Zielgrösse ist rechtsschief"
         content:
           - type: chart_refs
@@ -218,7 +218,7 @@ chapters:
                 caption: "Beim SVR sind es 19 Sekunden Gewinn, bei Gradient Boosting knapp 7.<br><br>Bei den linearen Modellen kehrt sich der Effekt um: sie werden um 4 Sekunden schlechter. Die Transformation hilft Modellen, die eine umverteilte Fehlerfläche ausnutzen können, und schadet denen, die eine Gerade hindurchlegen."
 
       - id: modell-konvergenz
-        views: [storyview]
+        views: [storyview, techview]
         title: "Bei 140 Sekunden ist Schluss"
         content:
           - type: chart_refs
@@ -229,7 +229,7 @@ chapters:
                 caption: "Sechs von 280 Konfigurationen kommen unter 145 Sekunden. Lineare Regression, SVR, Random Forest und Gradient Boosting trennen an der Spitze weniger als vier Sekunden.<br><br>Wenn völlig verschiedene Verfahren auf denselben Boden fallen, liegt die Grenze nicht am Verfahren."
 
       - id: modell-importance
-        views: [storyview]
+        views: [storyview, techview]
         title: "Woran das Modell hängt"
         content:
           - type: chart_refs
@@ -271,7 +271,7 @@ chapters:
 
   # ---------------------------------------------------------------------
   - id: methodik
-    nav_label: Methodik
+    nav_label: Evaluation
     slides:
       - id: methodik-protokoll
         views: [storyview, techview]
@@ -368,7 +368,7 @@ chapters:
                 caption: "MAE wird vom Median minimiert — die Hälfte aller Schätzungen liegt damit zu niedrig. Für eine Zusage an einen wartenden Fahrgast ist das die falsche Zielfunktion.<br><br>Ein auf das 80. Perzentil trainiertes Modell hat die deutlich schlechtere Kennzahl und hält seine Zusage in vier von fünf Fahrten statt in gut der Hälfte."
 
       - id: grenzen-liste
-        views: [storyview]
+        views: [storyview, techview]
         title: "Was dieses Projekt nicht beantwortet"
         content:
           - type: box_grid
@@ -379,11 +379,64 @@ chapters:
               - text: "<strong>Die eigentliche Ursache</strong><br>Ohne Route und Verkehrslage bleibt der Boden bei 140 Sekunden, mit welchem Modell auch immer."
 
   # ---------------------------------------------------------------------
+  # Nur StoryView: das erzaehlerische Gegenstueck zu den technischen
+  # Eigenkapiteln der TechView.
+  - id: ueberraschungen
+    nav_label: Überraschungen
+    slides:
+      - id: ueberraschungen-was-nicht-hielt
+        views: [storyview]
+        title: "Was der zweite Blick kassiert hat"
+        subtitle: "Vier Befunde des ersten Durchgangs überlebten die Prüfung nicht"
+        content:
+          - type: contrasts
+            items:
+              - topic: "Der Sieger"
+                assumption: "SVR gewinnt mit 140,57 s"
+                finding: "Sechs Modelle liegen innerhalb einer Standardabweichung — es gibt keinen Sieger"
+              - topic: "Die Verzerrung"
+                assumption: "Das Modell unterschätzt systematisch um 68 s"
+                finding: "Real sind rund 14 s; der Rest ist die Schiefe der Zielverteilung"
+              - topic: "Der Distanz-Effekt"
+                assumption: "Die Verzerrung wächst auf +113 s bei langen Fahrten"
+                finding: "Das Median-Residuum steigt nur von +8 auf +26 s"
+              - topic: "Der Auswahlfehler"
+                assumption: "Auswahl auf dem Testset schönt das Ergebnis deutlich"
+                finding: "Nachgemessen 0,62 s beim einen, 0,00 s beim anderen Split"
+
+      - id: ueberraschungen-lehre
+        views: [storyview]
+        title: "Woran das lag"
+        content:
+          - type: statement
+            layout: lead_copy
+            text: "Rangfolgen ohne Streuungsmass und Verzerrungen ohne Verteilungskorrektur erzeugen Befunde, die keine sind."
+            copy: "Kein einziger dieser Fehler war ein Rechenfehler. Alle vier entstanden dadurch, dass eine Zahl für sich genommen betrachtet wurde — ohne die Frage, wie stabil sie ist und woher sie kommt. Was übrig blieb, ist weniger, aber es hält."
+
+  # ---------------------------------------------------------------------
+  - id: projektrahmen
+    nav_label: Projektrahmen
+    slides:
+      - id: projektrahmen-auftrag-vs-lieferung
+        views: [storyview]
+        title: "Was verlangt war und was fehlte"
+        content:
+          - type: comparison_table
+            columns: ["Anforderung der Aufgabe", "Erster Durchgang", "Jetzt"]
+            rows:
+              - {cells: ["Daten einlesen und bereinigen", "erfüllt", "erfüllt"]}
+              - {cells: ["Feature Engineering", "erfüllt", "erfüllt, ohne Leakage"]}
+              - {cells: ["Modell anpassen", "erfüllt", "erfüllt"]}
+              - {cells: ["Schritte zu einer Pipeline verbinden", "fehlte", "predict_wait_sec(csv, model)"], highlight: true}
+              - {cells: ["Vorgeschriebener Split test_size=0.1", "0.2 verwendet", "eingehalten"], highlight: true}
+              - {cells: ["predictions_aim.csv erzeugen", "fehlte", "1.635 Vorhersagen"], highlight: true}
+
+  # ---------------------------------------------------------------------
   - id: empfehlungen
     nav_label: Empfehlungen
     slides:
       - id: empfehlungen-vier
-        views: [overview, storyview]
+        views: [overview, storyview, techview]
         title: "Empfehlungen"
         subtitle: "Drei betreffen das Produkt, eine das Data-Engineering-Team"
         content:
@@ -453,9 +506,9 @@ view_meta:
     period: "2016–2017"
     author: "Kay Wiegand"
     github: "kaywiegand/quito-traffic-jam"
-    presentation_title: "Wie belastbar ist das Ergebnis?"
+    presentation_title: "Technischer Deep Dive"
     audience: "Data Scientists · Tech Leads · Interviewer"
-    duration_minutes: 7
+    duration_minutes: 10
 
 # ===========================================================================
 hub:
@@ -485,7 +538,7 @@ hub:
     techview:
       kicker: "Tech View"
       label: "Technical Insights"
-      description: "Nicht was herauskam, sondern ob es trägt: Aufbau, Protokoll, Prüfungen und Grenzen. Ohne Business-Empfehlungen."
+      description: "Technischer Deep-Dive für Data Scientists. Aufbereitung, Feature-Engineering, Modellauswahl und Evaluation im Detail."
       badge: "Data Science"
       badge_class: dark
     storyview:
@@ -511,19 +564,25 @@ view_composition:
     - modell
     - ergebnis
     - methodik
+    - ueberraschungen
     - grenzen
+    - projektrahmen
     - empfehlungen
     - ende
 
   # TechView erzaehlt nicht das Ergebnis, sondern ob es traegt: Aufbau,
   # Protokoll, Pruefungen, Grenzen. Deshalb steht ergebnis hier hinter
   # methodik -- die Zahl kommt, nachdem sie geprueft wurde.
+  # TechView folgt dem Bauweg wie zh-tram-flow: Aufbereitung, Features,
+  # Modell, Evaluation, dann Ergebnis und Empfehlungen.
   techview:
     - einstieg
     - auftrag
     - daten
+    - exploration
     - modell
     - methodik
     - ergebnis
     - grenzen
+    - empfehlungen
     - ende

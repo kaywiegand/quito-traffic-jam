@@ -27,7 +27,7 @@
 
 ---
 
-### Auftrag
+### Ausgangssituation
 
 ## Der Auftrag
 *Eine Taxi-App in Quito will Fahrgäste vorwarnen*

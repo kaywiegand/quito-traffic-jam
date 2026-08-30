@@ -79,8 +79,8 @@
       ]
     },
     {
-      "nav_label": "Auftrag",
-      "nav_tick_label": "Auftrag",
+      "nav_label": "Ausgangssituation",
+      "nav_tick_label": "Ausgangssituation",
       "slides": [
         {
           "title": "Der Auftrag",
@@ -390,8 +390,8 @@
       ]
     },
     {
-      "nav_label": "Methodik",
-      "nav_tick_label": "Methodik",
+      "nav_label": "Evaluation",
+      "nav_tick_label": "Evaluation",
       "slides": [
         {
           "title": "Das Protokoll",
@@ -514,6 +514,54 @@
       ]
     },
     {
+      "nav_label": "Überraschungen",
+      "nav_tick_label": "Überraschungen",
+      "slides": [
+        {
+          "title": "Was der zweite Blick kassiert hat",
+          "subtitle": "Vier Befunde des ersten Durchgangs überlebten die Prüfung nicht",
+          "content": [
+            {
+              "type": "contrasts",
+              "items": [
+                {
+                  "topic": "Der Sieger",
+                  "assumption": "SVR gewinnt mit 140,57 s",
+                  "finding": "Sechs Modelle liegen innerhalb einer Standardabweichung — es gibt keinen Sieger"
+                },
+                {
+                  "topic": "Die Verzerrung",
+                  "assumption": "Das Modell unterschätzt systematisch um 68 s",
+                  "finding": "Real sind rund 14 s; der Rest ist die Schiefe der Zielverteilung"
+                },
+                {
+                  "topic": "Der Distanz-Effekt",
+                  "assumption": "Die Verzerrung wächst auf +113 s bei langen Fahrten",
+                  "finding": "Das Median-Residuum steigt nur von +8 auf +26 s"
+                },
+                {
+                  "topic": "Der Auswahlfehler",
+                  "assumption": "Auswahl auf dem Testset schönt das Ergebnis deutlich",
+                  "finding": "Nachgemessen 0,62 s beim einen, 0,00 s beim anderen Split"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Woran das lag",
+          "content": [
+            {
+              "type": "statement",
+              "layout": "lead_copy",
+              "text": "Rangfolgen ohne Streuungsmass und Verzerrungen ohne Verteilungskorrektur erzeugen Befunde, die keine sind.",
+              "copy": "Kein einziger dieser Fehler war ein Rechenfehler. Alle vier entstanden dadurch, dass eine Zahl für sich genommen betrachtet wurde — ohne die Frage, wie stabil sie ist und woher sie kommt. Was übrig blieb, ist weniger, aber es hält."
+            }
+          ]
+        }
+      ]
+    },
+    {
       "nav_label": "Grenzen",
       "nav_tick_label": "Grenzen",
       "slides": [
@@ -566,6 +614,72 @@
                 },
                 {
                   "text": "<strong>Die eigentliche Ursache</strong><br>Ohne Route und Verkehrslage bleibt der Boden bei 140 Sekunden, mit welchem Modell auch immer."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nav_label": "Projektrahmen",
+      "nav_tick_label": "Projektrahmen",
+      "slides": [
+        {
+          "title": "Was verlangt war und was fehlte",
+          "content": [
+            {
+              "type": "comparison_table",
+              "columns": [
+                "Anforderung der Aufgabe",
+                "Erster Durchgang",
+                "Jetzt"
+              ],
+              "rows": [
+                {
+                  "cells": [
+                    "Daten einlesen und bereinigen",
+                    "erfüllt",
+                    "erfüllt"
+                  ]
+                },
+                {
+                  "cells": [
+                    "Feature Engineering",
+                    "erfüllt",
+                    "erfüllt, ohne Leakage"
+                  ]
+                },
+                {
+                  "cells": [
+                    "Modell anpassen",
+                    "erfüllt",
+                    "erfüllt"
+                  ]
+                },
+                {
+                  "cells": [
+                    "Schritte zu einer Pipeline verbinden",
+                    "fehlte",
+                    "predict_wait_sec(csv, model)"
+                  ],
+                  "highlight": true
+                },
+                {
+                  "cells": [
+                    "Vorgeschriebener Split test_size=0.1",
+                    "0.2 verwendet",
+                    "eingehalten"
+                  ],
+                  "highlight": true
+                },
+                {
+                  "cells": [
+                    "predictions_aim.csv erzeugen",
+                    "fehlte",
+                    "1.635 Vorhersagen"
+                  ],
+                  "highlight": true
                 }
               ]
             }

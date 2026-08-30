@@ -4,9 +4,9 @@
     "period": "2016–2017",
     "author": "Kay Wiegand",
     "github": "kaywiegand/quito-traffic-jam",
-    "presentation_title": "Wie belastbar ist das Ergebnis?",
+    "presentation_title": "Technischer Deep Dive",
     "audience": "Data Scientists · Tech Leads · Interviewer",
-    "duration_minutes": 7,
+    "duration_minutes": 10,
     "closing_links": [
       {
         "href": "../notebooks/",
@@ -56,15 +56,31 @@
             {
               "type": "view_teaser",
               "label": "Technical Insights",
-              "description": "Nicht was herauskam, sondern ob es trägt: Aufbau, Protokoll, Prüfungen und Grenzen. Ohne Business-Empfehlungen."
+              "description": "Technischer Deep-Dive für Data Scientists. Aufbereitung, Feature-Engineering, Modellauswahl und Evaluation im Detail."
+            }
+          ]
+        },
+        {
+          "title": "Agenda",
+          "content": [
+            {
+              "type": "agenda",
+              "items": [
+                "Der Auftrag und die Messlatte",
+                "Was die Daten hergeben — und was nicht",
+                "Modellsuche über 280 Konfigurationen",
+                "Das Ergebnis gegen die Zielmarke",
+                "Methodische Prüfungen",
+                "Grenzen und Empfehlungen"
+              ]
             }
           ]
         }
       ]
     },
     {
-      "nav_label": "Auftrag",
-      "nav_tick_label": "Auftrag",
+      "nav_label": "Ausgangssituation",
+      "nav_tick_label": "Ausgangssituation",
       "slides": [
         {
           "title": "Die Messlatte steht in der Aufgabe",
@@ -103,6 +119,56 @@
       "nav_label": "Daten",
       "nav_tick_label": "Daten",
       "slides": [
+        {
+          "title": "Der Datensatz",
+          "content": [
+            {
+              "type": "comparison_table",
+              "columns": [
+                "Eigenschaft",
+                "Wert"
+              ],
+              "rows": [
+                {
+                  "cells": [
+                    "Fahrten",
+                    "15.657"
+                  ]
+                },
+                {
+                  "cells": [
+                    "Spalten",
+                    "11, davon 1 Zielgrösse"
+                  ]
+                },
+                {
+                  "cells": [
+                    "Zeitraum",
+                    "Juni 2016 – August 2017"
+                  ]
+                },
+                {
+                  "cells": [
+                    "Gebiet",
+                    "Quito, Stadt und Randbezirke inklusive Flughafen"
+                  ]
+                },
+                {
+                  "cells": [
+                    "Nach Bereinigung",
+                    "98,8 % der Zeilen erhalten"
+                  ]
+                },
+                {
+                  "cells": [
+                    "Quelle",
+                    "Kaggle, Mario Navas, CC BY-SA 4.0"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
         {
           "title": "Was die Daten kennen — und was nicht",
           "subtitle": "Der Grund für alles, was danach kommt",
@@ -166,6 +232,28 @@
       ]
     },
     {
+      "nav_label": "Exploration",
+      "nav_tick_label": "Exploration",
+      "slides": [
+        {
+          "title": "Die Zielgrösse ist rechtsschief",
+          "content": [
+            {
+              "type": "chart_refs",
+              "layout": "image_left",
+              "items": [
+                {
+                  "source": "target-distribution",
+                  "label": "Verteilung von wait_sec, roh und nach log1p",
+                  "caption": "Der Median liegt bei 222 s, der Mittelwert bei 304 s. Ein Training auf der Rohskala würde seine Kapazität auf wenige Extremfahrten verwenden.<br><br>Nach der Log-Transformation ist die Verteilung annähernd symmetrisch — das ist der Grund, warum das transformierte Ziel später den grössten einzelnen Sprung bringt."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "nav_label": "Modell",
       "nav_tick_label": "Modell",
       "slides": [
@@ -200,12 +288,44 @@
               ]
             }
           ]
+        },
+        {
+          "title": "Bei 140 Sekunden ist Schluss",
+          "content": [
+            {
+              "type": "chart_refs",
+              "layout": "image_left",
+              "items": [
+                {
+                  "source": "convergence-plateau",
+                  "label": "Alle 280 Läufe, nach Fehler sortiert",
+                  "caption": "Sechs von 280 Konfigurationen kommen unter 145 Sekunden. Lineare Regression, SVR, Random Forest und Gradient Boosting trennen an der Spitze weniger als vier Sekunden.<br><br>Wenn völlig verschiedene Verfahren auf denselben Boden fallen, liegt die Grenze nicht am Verfahren."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Woran das Modell hängt",
+          "content": [
+            {
+              "type": "chart_refs",
+              "layout": "image_left",
+              "items": [
+                {
+                  "source": "champion-feature-importance",
+                  "label": "Feature Importance des ausgelieferten Modells",
+                  "caption": "Die geschätzte Fahrzeit trägt 49 % — mehr als alle Geo- und Zeitmerkmale zusammen.<br><br>Das ist bemerkenswert, weil diese Schätzung nicht aus der Analyse stammt, sondern bereits in den Rohdaten liegt. Wie viel eigene Wertschöpfung übrig bleibt, klärt die Ablation im Methodik-Teil."
+                }
+              ]
+            }
+          ]
         }
       ]
     },
     {
-      "nav_label": "Methodik",
-      "nav_tick_label": "Methodik",
+      "nav_label": "Evaluation",
+      "nav_tick_label": "Evaluation",
       "slides": [
         {
           "title": "Das Protokoll",
@@ -397,6 +517,77 @@
                   "source": "quantile-tradeoff",
                   "label": "MAE-Modell gegen Quantil-Modell",
                   "caption": "MAE wird vom Median minimiert — die Hälfte aller Schätzungen liegt damit zu niedrig. Für eine Zusage an einen wartenden Fahrgast ist das die falsche Zielfunktion.<br><br>Ein auf das 80. Perzentil trainiertes Modell hat die deutlich schlechtere Kennzahl und hält seine Zusage in vier von fünf Fahrten statt in gut der Hälfte."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Was dieses Projekt nicht beantwortet",
+          "content": [
+            {
+              "type": "box_grid",
+              "items": [
+                {
+                  "text": "<strong>Saisonale Übertragbarkeit</strong><br>14 Monate reichen nicht, um Periode und Jahreszeit zu trennen."
+                },
+                {
+                  "text": "<strong>Flughafenfahrten</strong><br>Nur 25 von 15.657 Fahrten berühren ihn — nicht auswertbar, obwohl die Aufgabe ihn hervorhebt."
+                },
+                {
+                  "text": "<strong>Erwartungswert statt Median</strong><br>Eine Smearing-Korrektur nach der Rücktransformation wurde nicht angewandt."
+                },
+                {
+                  "text": "<strong>Die eigentliche Ursache</strong><br>Ohne Route und Verkehrslage bleibt der Boden bei 140 Sekunden, mit welchem Modell auch immer."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nav_label": "Empfehlungen",
+      "nav_tick_label": "Empfehlungen",
+      "slides": [
+        {
+          "title": "Empfehlungen",
+          "subtitle": "Drei betreffen das Produkt, eine das Data-Engineering-Team",
+          "content": [
+            {
+              "type": "recommendations",
+              "items": [
+                {
+                  "category": "Anzeige",
+                  "title": "Spanne statt Sekundenwert",
+                  "points": [
+                    "Ein Intervall, das mit der Fahrtdistanz breiter wird",
+                    "Der Fehler im längsten Quartil ist dreimal so gross wie im kürzesten"
+                  ]
+                },
+                {
+                  "category": "Zielfunktion",
+                  "title": "Auf das 80. Perzentil optimieren",
+                  "points": [
+                    "Eine Zusage, die in der Hälfte der Fälle zu niedrig ist, taugt nicht als Versprechen",
+                    "Kostet Kennzahl, gewinnt Verlässlichkeit"
+                  ]
+                },
+                {
+                  "category": "Datenbedarf",
+                  "title": "Fehlende Signale anfragen",
+                  "points": [
+                    "Gefahrene Route, Verkehrslage zum Fahrtzeitpunkt, Strassenkategorie",
+                    "Ohne sie ist der Boden bei 140 Sekunden nicht zu unterschreiten"
+                  ]
+                },
+                {
+                  "category": "Datenbasis",
+                  "title": "Mehrjährige Daten für Saison-Aussagen",
+                  "points": [
+                    "Ein temporaler Testabschnitt fällt sonst immer in eine Jahreszeit",
+                    "Im vorliegenden Fall in eine ohne einen einzigen Regenzeit-Tag"
+                  ]
                 }
               ]
             }
