@@ -15,7 +15,6 @@ Prio: `1` = hoch · `2` = mittel · `3` = niedrig
 | ~~4~~ | ~~`notebooks/exports/` aufräumen~~ — Ordner komplett gelöscht (finale Artefakte lagen bereits in `models/`, Auswertungs-Outputs in `04_evaluating.ipynb` eingebacken), erledigt Cleanup-Session 2026-07-11 | — | Fundament-Session 2026-07-11 |
 | ~~5~~ | ~~`pyproject.toml`: Package-Name-Typo~~ — erledigt Cleanup-Session 2026-07-11 (zusätzlich verirrtes Sonderzeichen am Dateiende entfernt) | — | Fundament-Session 2026-07-11 |
 | ~~6~~ | ~~Notebook-Nummerierung auf Workspace-Standard~~ — `00_introduction.ipynb` angelegt, erledigt 2026-08-28 (`3b7f9ed`) | — | Fundament-Session 2026-07-11 |
-| 7 | `src/wgnd/`-Fork-Kollision mit `wgnd-toolkit` — **nicht hier lösen**, gebündelt in Workspace-BACKLOG #24 | 3 | Fundament-Session 2026-07-11 |
 | ~~8~~ | ~~README.md generisch~~ — auf Portfolio-Standard gehoben (TL;DR, Where to start, Problem Statement, Dataset, Approach, Results, Setup), erledigt 2026-08-28 | — | Fundament-Session 2026-07-11 |
 | ~~9~~ | ~~`Initial-Models-Featrues-All.csv` liegt in `notebooks/` statt `data/`~~ — gelöscht 2026-08-29, abgelöst durch `data/processed/model_runs_*.csv` | — | Cleanup-Session 2026-07-11 |
 | ~~10~~ | ~~`public/`-Portfolio-Layer fehlt komplett~~ — Hub, drei Views, 14 Charts, `portfolio.md` und `slides.yaml` stehen; erledigt 2026-08-29 | — | project-case check 2026-07-11 |

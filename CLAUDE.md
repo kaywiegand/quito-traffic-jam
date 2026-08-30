@@ -52,9 +52,6 @@ Aufgabenstellung im Detail: `docs/info.md` und `docs/help.md` (StackFuel-Origina
 
 ## Bekannte Baustellen (Details → BACKLOG.md)
 
-- `src/wgnd/` ist ein lokaler Fork des `wgnd-toolkit` — kollidiert mit dem externen Package.
-  Konsolidierung ist als **Workspace-BACKLOG #24** gebündelt über mehrere Projekte erfasst,
-  hier **nicht** einzeln anfassen.
 - Sonst nichts Offenes von Gewicht: `src/` ist auf sechs Module konsolidiert, alle Notebooks
   laufen gegen dieselbe Pipeline (`src/pipeline.py`), jeder Chart in `public/img/` wird von
   einer Notebook-Zelle erzeugt.
