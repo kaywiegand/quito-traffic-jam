@@ -39,3 +39,4 @@ Prio: `1` = hoch · `2` = mittel · `3` = niedrig
 | ~~28~~ | ~~`taxi_champion_141.pkl` 230 MB~~ — abgelöst durch `wait_sec_pipeline.pkl` (2,25 MB), gelöscht 2026-08-29 | — | Pipeline-Session 2026-08-29 |
 | 29 | `src/utils_export.py` und `src/utils_tracker.py` gelöscht (2026-08-29, nirgends importiert) — falls der Tracker für spätere Sweeps wieder gebraucht wird, steht er in der Git-Historie | 3 | Cleanup-Session 2026-08-29 |
 | 30 | `.git` ist 38 MB, weil die alten grossen Blobs in der Historie bleiben. Nur durch History-Rewrite zu beheben — bewusst nicht gemacht, da das alle bisherigen Commit-IDs ändert | 3 | Cleanup-Session 2026-08-29 |
+| 31 | Kein Pages-Deploy verdrahtet — als einziges der sieben Hub-Projekte fehlt `.github/workflows/pages.yml`, der Hub geht damit nicht live. Workflow analog zu `zh-tram-flow` anlegen, danach in den Repo-Settings Pages auf "GitHub Actions" stellen | 2 | Padding-Fix-Session 2026-08-30 |
