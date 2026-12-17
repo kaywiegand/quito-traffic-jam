@@ -23,8 +23,8 @@
 
 ```
 1. /Users/kaywiegand/Workspace/CLAUDE.md                    globale Arbeitsanweisungen
-2. /Users/kaywiegand/Workspace/docs/personal/STYLE.md       Kommunikationsregeln (u. a. keine Emojis)
-3. /Users/kaywiegand/Workspace/docs/CONVENTIONS.md          Notebook-Konventionen, Zahlenformat nach Sprache
+2. ~/Claude-Workflow/docs/personal/STYLE.md       Kommunikationsregeln (u. a. keine Emojis)
+3. ~/Claude-Workflow/docs/CONVENTIONS.md          Notebook-Konventionen, Zahlenformat nach Sprache
 4. PROCESS_LOG.md                                           aktueller Stand und letzte Session
 5. ROADMAP.md                                               offene Phasen
 6. BACKLOG.md                                               offene Cleanup-Punkte
